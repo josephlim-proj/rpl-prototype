@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>RPL Applications — CSM Learner Portal</title>
+<title>RPL Applications — Learner Portal</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:#ECEEF2;color:#2d2d2d;font-size:13px;line-height:1.55}
@@ -435,10 +435,11 @@ textarea.ml-pending-ta:focus{outline:none;border-color:#E8A000}
 </style>
 </head>
 <body>
+<div style="background:#1a1a2e;color:#fff;text-align:center;padding:7px 12px;font-size:12px;font-family:system-ui,sans-serif">Portfolio prototype. All names, IDs and records shown are sample data.</div>
 <header>
   <div style="flex:1"></div>
-  <div class="portal-title">CSM Learner Portal</div>
-  <div style="flex:1;display:flex;justify-content:flex-end;font-size:12.5px;color:#888">Welcome, Sarah Tan Wei Lin &nbsp;·&nbsp; APA</div>
+  <div class="portal-title">Learner Portal</div>
+  <div style="flex:1;display:flex;justify-content:flex-end;font-size:12.5px;color:#888">Welcome, Sample Reviewer &nbsp;·&nbsp; APA</div>
 </header>
 <nav><div class="ni act">Assessments ▾</div><div class="ni">Student ▾</div><div class="ni">Report ▾</div></nav>
 
@@ -539,7 +540,7 @@ textarea.ml-pending-ta:focus{outline:none;border-color:#E8A000}
 
 <!-- REVIEW -->
 <div id="reviewView" class="page" style="display:none">
-  <div class="breadcrumb"><a onclick="showListing()">← RPL Applications</a><span>›</span><span id="reviewBreadcrumb">RPL #721 — Ashwin Dinesh</span></div>
+  <div class="breadcrumb"><a onclick="showListing()">← RPL Applications</a><span>›</span><span id="reviewBreadcrumb">RPL #721 — Sample Applicant 01</span></div>
 
   <div class="sec-hdr"><span class="sec-num">1</span>Application Details</div>
   <div class="card">
@@ -747,30 +748,30 @@ const STAGE_DL={'APA Review':new Date('2026-08-10'),'ML Review':new Date('2026-0
 
 /* ──────────────────────────────────────────────────────
    APPS ARRAY
-   Order: #721 Ashwin, #2344 David (2nd), #871 Lee Wei Ming, …
-   #722 Raj Kumar moved to position 9
-   #2430 Ho Jian Xiang → ML Review
-   #2344 David Lim Kah Wai → 2nd, PL Approved (stays)
+   Order: #721 Ashwin, #2344 David (2nd), #871 Sample Applicant 03, …
+   #722 Sample Applicant 10 moved to position 9
+   #2430 Sample Applicant 14 → ML Review
+   #2344 Sample Applicant 02 → 2nd, PL Approved (stays)
 ────────────────────────────────────────────────────── */
 const APPS=[
-  {id:721, name:'Ashwin Dinesh',       sid:'S20221001',term:2330,prog:'Computer Networking and Network Security',mc:'Computer Networking',       status:'APA Review',   aiStatus:'Completed',  progUsed:92, mcUsed:6, mcMax:9},
-  /* David Lim Kah Wai swapped to position 2 */
-  {id:2344,name:'David Lim Kah Wai',   sid:'S20221010',term:2330,prog:'Data Engineering',                        mc:'Data Pipeline Design',      status:'PL Approved',  aiStatus:'Completed',  progUsed:12, mcUsed:0, mcMax:9},
-  {id:871, name:'Lee Wei Ming',        sid:'S20221003',term:2330,prog:'Computer Networking and Network Security',mc:'Computer Networking',       status:'APA Review',   aiStatus:'Completed',  progUsed:12, mcUsed:0, mcMax:9},
-  {id:897, name:'Priya Sharma',        sid:'S20221004',term:2330,prog:'Computer Networking and Network Security',mc:'Computer Networking',       status:'APA Review',   aiStatus:'In-progress',progUsed:18, mcUsed:6, mcMax:9},
-  {id:2224,name:'Chen Jun Hao',        sid:'S20221005',term:2330,prog:'Cloud Architecting and Security',         mc:'Cloud Computing Foundation',status:'APA Review',   aiStatus:'Completed',  progUsed:6,  mcUsed:0, mcMax:9},
-  {id:2229,name:'Sarah Lim Mei Yi',    sid:'S20221006',term:2330,prog:'Cloud Architecting and Security',         mc:'Cloud Computing Foundation',status:'APA Review',   aiStatus:'Error',      progUsed:90, mcUsed:6, mcMax:9},
-  {id:2233,name:'Muhammad Faizal',     sid:'S20221007',term:2330,prog:'Cloud Architecting and Security',         mc:'Cloud Computing Foundation',status:'APA Review',   aiStatus:'Completed',  progUsed:12, mcUsed:0, mcMax:9},
-  {id:2275,name:'Tan Beng Huat',       sid:'S20221008',term:2330,prog:'Cloud Architecting and Security',         mc:'Cloud Computing',           status:'APA Review',   aiStatus:'In-progress',progUsed:40, mcUsed:4, mcMax:6},
-  {id:2301,name:'Nurul Huda Bte Amin', sid:'S20221009',term:2330,prog:'Cloud Architecting and Security',         mc:'Cloud Security',            status:'APA Review',   aiStatus:'Error',      progUsed:6,  mcUsed:0, mcMax:6},
-  /* Raj Kumar moved to position 10 */
-  {id:722, name:'Raj Kumar',           sid:'S20221002',term:2330,prog:'Computer Networking and Network Security',mc:'Network Security',           status:'APA Review',   aiStatus:'Error',      progUsed:95, mcUsed:0, mcMax:9},
-  {id:2378,name:'Siti Rahayu',         sid:'S20221011',term:2330,prog:'Data Engineering',                        mc:'Data Modelling',            status:'APA Review',   aiStatus:'In-progress',progUsed:24, mcUsed:6, mcMax:9},
-  {id:2401,name:'Kevin Ong Wei Jie',   sid:'S20221012',term:2330,prog:'Cybersecurity',                           mc:'Threat Analysis',           status:'ML Review',    aiStatus:'Completed',  progUsed:6,  mcUsed:0, mcMax:6},
-  {id:2415,name:'Amirah Binte Zaid',   sid:'S20221013',term:2330,prog:'Cybersecurity',                           mc:'Penetration Testing',       status:'APA Review',   aiStatus:'Error',      progUsed:110,mcUsed:0, mcMax:9},
-  /* Ho Jian Xiang changed to ML Review */
-  {id:2430,name:'Ho Jian Xiang',       sid:'S20221014',term:2330,prog:'Cybersecurity',                           mc:'Network Defence',           status:'ML Review',    aiStatus:'Completed',  progUsed:6,  mcUsed:0, mcMax:6},
-  {id:2455,name:'Wong Siew Ling',      sid:'S20221015',term:2330,prog:'Data Engineering',                        mc:'Big Data Analytics',        status:'APA Review',   aiStatus:'In-progress',progUsed:36, mcUsed:6, mcMax:9}
+  {id:721, name:'Sample Applicant 01',       sid:'DEMO-001',term:2330,prog:'Computer Networking and Network Security',mc:'Computer Networking',       status:'APA Review',   aiStatus:'Completed',  progUsed:92, mcUsed:6, mcMax:9},
+  /* Sample Applicant 02 swapped to position 2 */
+  {id:2344,name:'Sample Applicant 02',   sid:'DEMO-010',term:2330,prog:'Data Engineering',                        mc:'Data Pipeline Design',      status:'PL Approved',  aiStatus:'Completed',  progUsed:12, mcUsed:0, mcMax:9},
+  {id:871, name:'Sample Applicant 03',        sid:'DEMO-003',term:2330,prog:'Computer Networking and Network Security',mc:'Computer Networking',       status:'APA Review',   aiStatus:'Completed',  progUsed:12, mcUsed:0, mcMax:9},
+  {id:897, name:'Sample Applicant 04',        sid:'DEMO-004',term:2330,prog:'Computer Networking and Network Security',mc:'Computer Networking',       status:'APA Review',   aiStatus:'In-progress',progUsed:18, mcUsed:6, mcMax:9},
+  {id:2224,name:'Sample Applicant 05',        sid:'DEMO-005',term:2330,prog:'Cloud Architecting and Security',         mc:'Cloud Computing Foundation',status:'APA Review',   aiStatus:'Completed',  progUsed:6,  mcUsed:0, mcMax:9},
+  {id:2229,name:'Sample Applicant 06',    sid:'DEMO-006',term:2330,prog:'Cloud Architecting and Security',         mc:'Cloud Computing Foundation',status:'APA Review',   aiStatus:'Error',      progUsed:90, mcUsed:6, mcMax:9},
+  {id:2233,name:'Sample Applicant 07',     sid:'DEMO-007',term:2330,prog:'Cloud Architecting and Security',         mc:'Cloud Computing Foundation',status:'APA Review',   aiStatus:'Completed',  progUsed:12, mcUsed:0, mcMax:9},
+  {id:2275,name:'Sample Applicant 08',       sid:'DEMO-008',term:2330,prog:'Cloud Architecting and Security',         mc:'Cloud Computing',           status:'APA Review',   aiStatus:'In-progress',progUsed:40, mcUsed:4, mcMax:6},
+  {id:2301,name:'Sample Applicant 09', sid:'DEMO-009',term:2330,prog:'Cloud Architecting and Security',         mc:'Cloud Security',            status:'APA Review',   aiStatus:'Error',      progUsed:6,  mcUsed:0, mcMax:6},
+  /* Sample Applicant 10 moved to position 10 */
+  {id:722, name:'Sample Applicant 10',           sid:'DEMO-002',term:2330,prog:'Computer Networking and Network Security',mc:'Network Security',           status:'APA Review',   aiStatus:'Error',      progUsed:95, mcUsed:0, mcMax:9},
+  {id:2378,name:'Sample Applicant 11',         sid:'DEMO-011',term:2330,prog:'Data Engineering',                        mc:'Data Modelling',            status:'APA Review',   aiStatus:'In-progress',progUsed:24, mcUsed:6, mcMax:9},
+  {id:2401,name:'Sample Applicant 12',   sid:'DEMO-012',term:2330,prog:'Cybersecurity',                           mc:'Threat Analysis',           status:'ML Review',    aiStatus:'Completed',  progUsed:6,  mcUsed:0, mcMax:6},
+  {id:2415,name:'Sample Applicant 13',   sid:'DEMO-013',term:2330,prog:'Cybersecurity',                           mc:'Penetration Testing',       status:'APA Review',   aiStatus:'Error',      progUsed:110,mcUsed:0, mcMax:9},
+  /* Sample Applicant 14 changed to ML Review */
+  {id:2430,name:'Sample Applicant 14',       sid:'DEMO-014',term:2330,prog:'Cybersecurity',                           mc:'Network Defence',           status:'ML Review',    aiStatus:'Completed',  progUsed:6,  mcUsed:0, mcMax:6},
+  {id:2455,name:'Sample Applicant 15',      sid:'DEMO-015',term:2330,prog:'Data Engineering',                        mc:'Big Data Analytics',        status:'APA Review',   aiStatus:'In-progress',progUsed:36, mcUsed:6, mcMax:9}
 ];
 
 const BDG={pass:`<span class="bd bp">✓ Pass</span>`,warn:`<span class="bd bw">⚠ Warning</span>`,fail:`<span class="bd bf">✕ Fail</span>`};
@@ -788,21 +789,21 @@ let NOTIF_CONFIGS=[
 ════════════════════════════════════ */
 const VALIDITY_DATA={
   721:{rows:[
-    {ref:'Doc 1',file:'Resume_AshwinDinesh.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">&#10003; Resume submitted Oct 2024. No time-based expiry applicable for resume documents. Within validity window.</span>'},
-    {ref:'Doc 2',file:'StarHub_Employment_Letter.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">&#10003; Employment letter dated Oct 2024. Within the 5-year validity window.</span>'},
+    {ref:'Doc 1',file:'Resume_SampleApplicant01.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">&#10003; Resume submitted Oct 2024. No time-based expiry applicable for resume documents. Within validity window.</span>'},
+    {ref:'Doc 2',file:'Employment_Letter.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">&#10003; Employment letter dated Oct 2024. Within the 5-year validity window.</span>'},
     {ref:'Doc 3',file:'CCNA_Certificate.png',b1:'fail',cls:'vf',msg:'<strong style="color:#6E1219">&#10005; Certificate issued 2018. As of Oct 2024, this document is approximately 6 years old and exceeds the 5-year validity window. Cisco CCNA certifications also require 3-year recertification cycles. This expired certification cannot be accepted as evidence of current competency.</strong>'},
-    {ref:'Doc 4',file:'NTU_Transcript_AshwinDinesh.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">&#10003; Academic transcript awarded Jun 2022. Within the 5-year validity window as of Oct 2024.</span>'}
+    {ref:'Doc 4',file:'University_Transcript_SampleApplicant01.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">&#10003; Academic transcript awarded Jun 2022. Within the 5-year validity window as of Oct 2024.</span>'}
   ]},
   2344:{rows:[
-    {ref:'Doc 1',file:'Resume_DavidLimKahWai.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">&#10003; Resume submitted Jan 2025. No time-based expiry applicable for resume documents. Within validity window.</span>'},
+    {ref:'Doc 1',file:'Resume_SampleApplicant02.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">&#10003; Resume submitted Jan 2025. No time-based expiry applicable for resume documents. Within validity window.</span>'},
     {ref:'Doc 2',file:'AWS_DataAnalytics_Certificate.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">&#10003; AWS Certified Data Analytics Specialty — Issued Jan 2024, Valid until Jan 2027. Digitally verified. Within the 5-year validity window.</span>'},
-    {ref:'Doc 3',file:'Grab_Employment_Verification.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">&#10003; Employment letter confirms tenure from Jun 2021 to present (as of Jan 2025). Within the 5-year validity window.</span>'},
-    {ref:'Doc 4',file:'NTU_CompSci_Transcript.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">&#10003; Academic transcript awarded Jun 2023. Within the 5-year validity window as of Jan 2025.</span>'}
+    {ref:'Doc 3',file:'Employment_Verification.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">&#10003; Employment letter confirms tenure from Jun 2021 to present (as of Jan 2025). Within the 5-year validity window.</span>'},
+    {ref:'Doc 4',file:'University_CompSci_Transcript.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">&#10003; Academic transcript awarded Jun 2023. Within the 5-year validity window as of Jan 2025.</span>'}
   ]},
   2224:{rows:[
-    {ref:'Doc 1',file:'Resume_ChenJunHao.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">&#10003; Resume submitted Nov 2024. No time-based expiry applicable for resume documents. Within validity window.</span>'},
+    {ref:'Doc 1',file:'Resume_SampleApplicant05.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">&#10003; Resume submitted Nov 2024. No time-based expiry applicable for resume documents. Within validity window.</span>'},
     {ref:'Doc 2',file:'AWS_Developer_Certificate.jpeg',b1:'warn',cls:'vw',msg:'<strong>Validity &middot; Partial OCR</strong> Issue/completion date could not be fully determined from JPEG format. Estimated date is uncertain. Manual verification required to confirm whether the certificate is within the 5-year validity window.'},
-    {ref:'Doc 3',file:'NTU_Academic_Transcript_2023.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">&#10003; Academic transcript awarded Jun 2023. Within the 5-year validity window as of Nov 2024.</span>'},
+    {ref:'Doc 3',file:'University_Academic_Transcript_2023.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">&#10003; Academic transcript awarded Jun 2023. Within the 5-year validity window as of Nov 2024.</span>'},
     {ref:'Doc 4',file:'Reference_Letter_Manager.pdf',b1:'warn',cls:'vw',msg:'<strong>Validity &middot; Unreadable</strong> File is corrupted and cannot be opened. Validity check cannot be performed. Document must be resubmitted before validity can be assessed.'}
   ]}
 };
@@ -832,22 +833,22 @@ const HISTORICAL_OUTCOMES={
 const STRENGTHS_SOURCES={
   721:[
     {text:'Valid CCNA certification demonstrating foundational networking knowledge',src:'CCNA_Certificate.png — Certificate header confirms Cisco Certified Network Associate credential, p.1'},
-    {text:'Professional experience at Starhub (major telco) in a network operations capacity',src:'StarHub_Employment_Letter.pdf — "Ashwin has contributed to our network operations team, assisting with day-to-day infrastructure management", p.1'},
-    {text:'Academic transcript confirms networking modules completed with above-average grades',src:'NTU_Transcript_AshwinDinesh.pdf — Computer Networks (A), Network Administration (A\u2212), Routing & Switching (B+), pp.2\u20133'},
-    {text:'Resume demonstrates familiarity with TCP/IP protocols and network monitoring',src:'Resume_AshwinDinesh.pdf — "Network administration responsibilities including monitoring and maintaining network infrastructure at Starhub operations centre", p.2'}
+    {text:'Professional experience at Starhub (major telco) in a network operations capacity',src:'Employment_Letter.pdf — "Ashwin has contributed to our network operations team, assisting with day-to-day infrastructure management", p.1'},
+    {text:'Academic transcript confirms networking modules completed with above-average grades',src:'University_Transcript_SampleApplicant01.pdf — Computer Networks (A), Network Administration (A\u2212), Routing & Switching (B+), pp.2\u20133'},
+    {text:'Resume demonstrates familiarity with TCP/IP protocols and network monitoring',src:'Resume_SampleApplicant01.pdf — "Network administration responsibilities including monitoring and maintaining network infrastructure at Starhub operations centre", p.2'}
   ],
   2344:[
-    {text:'Production-scale pipeline experience (2M events/min) at Grab \u2014 strong, quantified evidence for LO1 (pipeline design)',src:'Resume_DavidLimKahWai.pdf — "Led design and implementation of real-time ingestion pipeline processing 2M+ events/minute using Apache Kafka and Apache Spark Streaming", p.1'},
-    {text:'Great Expectations and Confluent Schema Registry implementation directly evidences LO2 (data quality & schema management)',src:'Resume_DavidLimKahWai.pdf — "Introduced Great Expectations data quality framework across 14 upstream data sources, reducing data issues by 60%", p.2'},
-    {text:'AWS Redshift migration with measurable outcome (query latency 4h \u2192 15min) directly evidences LO3 (cloud infrastructure)',src:'Resume_DavidLimKahWai.pdf — "Led AWS Redshift migration from legacy on-premises DWH. Reduced query latency from 4\u20136 hours to <15 minutes for 90% of standard analytical queries", p.2'},
+    {text:'Production-scale pipeline experience (2M events/min) at a technology company \u2014 strong, quantified evidence for LO1 (pipeline design)',src:'Resume_SampleApplicant02.pdf — "Led design and implementation of real-time ingestion pipeline processing 2M+ events/minute using Apache Kafka and Apache Spark Streaming", p.1'},
+    {text:'Great Expectations and Confluent Schema Registry implementation directly evidences LO2 (data quality & schema management)',src:'Resume_SampleApplicant02.pdf — "Introduced Great Expectations data quality framework across 14 upstream data sources, reducing data issues by 60%", p.2'},
+    {text:'AWS Redshift migration with measurable outcome (query latency 4h \u2192 15min) directly evidences LO3 (cloud infrastructure)',src:'Resume_SampleApplicant02.pdf — "Led AWS Redshift migration from legacy on-premises DWH. Reduced query latency from 4\u20136 hours to <15 minutes for 90% of standard analytical queries", p.2'},
     {text:'Valid AWS Certified Data Analytics Specialty certification \u2014 issued Jan 2024, within 5-year validity window',src:'AWS_DataAnalytics_Certificate.pdf — "AWS Certified Data Analytics \u2013 Specialty. Issued: Jan 2024. Valid until: Jan 2027.", p.1'},
-    {text:'Strong academic foundation \u2014 Computer Science degree from NTU with relevant data and systems modules',src:'NTU_CompSci_Transcript.pdf — Multiple relevant CS and data engineering modules with A and A\u2212 grades, pp.1\u20133'}
+    {text:'Strong academic foundation \u2014 Computer Science degree from Sample University with relevant data and systems modules',src:'University_CompSci_Transcript.pdf — Multiple relevant CS and data engineering modules with A and A\u2212 grades, pp.1\u20133'}
   ],
   2224:[
-    {text:'Active JIRA usage for Agile sprint management in professional data engineering role \u2014 directly evidences LO1',src:'Resume_ChenJunHao.pdf — "Participate in bi-weekly sprint planning using JIRA; manage backlog, track deliverables, and facilitate retrospectives with the engineering team", p.1'},
-    {text:'Ansible and UV deployment automation documented in resume \u2014 directly evidences LO2 DevOps practice',src:'Resume_ChenJunHao.pdf — "Deploy environments using Ansible playbooks on VM infrastructure; automate Python script pipelines using UV internal tooling for CI/CD workflows", p.2'},
-    {text:'Academic grades: A in Agile Software Development, B+ in HCI',src:'NTU_Academic_Transcript_2023.pdf — "Agile Software Development (CSC3201) \u2014 A \xb7 Human-Computer Interaction (CSC2301) \u2014 B+", p.1'},
-    {text:'Iterative MVP development with client feedback cycles supports LO3 Lean UX claim',src:'Resume_ChenJunHao.pdf / Applicant Remarks \u2014 "applied Lean UX principles during final year diploma project; developed MVP through rapid prototype-feedback cycles with external client"'}
+    {text:'Active JIRA usage for Agile sprint management in professional data engineering role \u2014 directly evidences LO1',src:'Resume_SampleApplicant05.pdf — "Participate in bi-weekly sprint planning using JIRA; manage backlog, track deliverables, and facilitate retrospectives with the engineering team", p.1'},
+    {text:'Ansible and UV deployment automation documented in resume \u2014 directly evidences LO2 DevOps practice',src:'Resume_SampleApplicant05.pdf — "Deploy environments using Ansible playbooks on VM infrastructure; automate Python script pipelines using UV internal tooling for CI/CD workflows", p.2'},
+    {text:'Academic grades: A in Agile Software Development, B+ in HCI',src:'University_Academic_Transcript_2023.pdf — "Agile Software Development (CSC3201) \u2014 A \xb7 Human-Computer Interaction (CSC2301) \u2014 B+", p.1'},
+    {text:'Iterative MVP development with client feedback cycles supports LO3 Lean UX claim',src:'Resume_SampleApplicant05.pdf / Applicant Remarks \u2014 "applied Lean UX principles during final year diploma project; developed MVP through rapid prototype-feedback cycles with external client"'}
   ]
 };
 /* ════════════════════════════════════
@@ -855,7 +856,7 @@ const STRENGTHS_SOURCES={
 ════════════════════════════════════ */
 const TRANSCRIPT_DATA={
   721:{
-    file:'NTU_Transcript_AshwinDinesh.pdf',institution:'Nanyang Technological University (NTU)',
+    file:'University_Transcript_SampleApplicant01.pdf',institution:'Sample University',
     qualification:'Bachelor of Engineering (Computer Engineering)',period:'Jul 2019 – Jun 2022',
     totalModules:24,matchCount:6,matchLabel:'Computer Networking',
     pil:[
@@ -902,7 +903,7 @@ const TRANSCRIPT_DATA={
     ]
   },
   2224:{
-    file:'NTU_Academic_Transcript_2023.pdf',institution:'Nanyang Technological University (NTU)',
+    file:'University_Academic_Transcript_2023.pdf',institution:'Sample University',
     qualification:'Bachelor of Engineering (Information Technology)',period:'Jul 2020 – Jun 2023',
     totalModules:22,matchCount:5,matchLabel:'Cloud Computing Foundation',
     pil:[
@@ -959,17 +960,17 @@ const TRANSCRIPT_DATA={
 
 const EQUIV_ROUTES = {
   721: [
-    {type:'Formal Learning',typeCls:'ett-formal',status:'partial',statusLabel:'Partial',desc:'Successful completion of a prior degree, diploma, or equivalent programme from a recognised institution in Computer Networking, Network Engineering, or related IT disciplines.',reason:'Applicant holds a Bachelor of Engineering (Computer Engineering) from NTU, a recognised formal qualification in a relevant discipline. However, the programme networking modules cover foundational content only and do not fully correspond to the enterprise-level competencies required by this CU.',partial:'Condition partially met: academic programme is relevant but coverage of enterprise networking competencies is incomplete at the required level.'},
-    {type:'Non-formal Learning',typeCls:'ett-nonformal',status:'partial',statusLabel:'Partial',desc:'Relevant industry certifications or structured training programmes in Computer Networking or Network Security from a recognised body (e.g. Cisco, CompTIA, Juniper).',reason:'Applicant holds a CCNA (Cisco Certified Network Associate) certification, a recognised non-formal credential. However, the certificate was issued in 2018 and has exceeded the 5-year validity period required under SIT RPL policy. An expired certification cannot be treated as current evidence of competency.',partial:'Condition partially met: certification is relevant but outside the 5-year validity window as of application date (Oct 2024).'},
+    {type:'Formal Learning',typeCls:'ett-formal',status:'partial',statusLabel:'Partial',desc:'Successful completion of a prior degree, diploma, or equivalent programme from a recognised institution in Computer Networking, Network Engineering, or related IT disciplines.',reason:'Applicant holds a Bachelor of Engineering (Computer Engineering) from Sample University, a recognised formal qualification in a relevant discipline. However, the programme networking modules cover foundational content only and do not fully correspond to the enterprise-level competencies required by this CU.',partial:'Condition partially met: academic programme is relevant but coverage of enterprise networking competencies is incomplete at the required level.'},
+    {type:'Non-formal Learning',typeCls:'ett-nonformal',status:'partial',statusLabel:'Partial',desc:'Relevant industry certifications or structured training programmes in Computer Networking or Network Security from a recognised body (e.g. Cisco, CompTIA, Juniper).',reason:'Applicant holds a CCNA (Cisco Certified Network Associate) certification, a recognised non-formal credential. However, the certificate was issued in 2018 and has exceeded the 5-year validity period required under institutional RPL policy. An expired certification cannot be treated as current evidence of competency.',partial:'Condition partially met: certification is relevant but outside the 5-year validity window as of application date (Oct 2024).'},
     {type:'Informal Learning',typeCls:'ett-informal',status:'partial',statusLabel:'Partial',desc:'Relevant work experience (minimum 2 years) in a networking or IT infrastructure role, supported by employer verification, demonstrating practical application of network configuration, security protocols, and troubleshooting.',reason:'Applicant has professional experience as a Network Associate at Starhub, a relevant telco environment. However, submitted evidence is largely descriptive and lacks documentation of specific hands-on tasks such as router/switch configurations or firewall rule implementation. The employment letter confirms the role but does not substantiate the depth of competency required.',partial:'Condition partially met: work experience is relevant but evidence does not sufficiently demonstrate hands-on competency at the required enterprise level.'}
   ],
   2344: [
-    {type:'Formal Learning',typeCls:'ett-formal',status:'match',statusLabel:'Match',desc:'Successful completion of a degree or diploma from a recognised institution in Computer Science, Information Technology, Data Engineering, or related disciplines.',reason:'Applicant holds a Bachelor of Engineering (Computer Science) from NTU, a directly relevant formal qualification. The programme covers data systems, algorithms, and software engineering topics that map to the CU learning outcomes. Credential is within the validity window.',partial:null},
+    {type:'Formal Learning',typeCls:'ett-formal',status:'match',statusLabel:'Match',desc:'Successful completion of a degree or diploma from a recognised institution in Computer Science, Information Technology, Data Engineering, or related disciplines.',reason:'Applicant holds a Bachelor of Engineering (Computer Science) from Sample University, a directly relevant formal qualification. The programme covers data systems, algorithms, and software engineering topics that map to the CU learning outcomes. Credential is within the validity window.',partial:null},
     {type:'Non-formal Learning',typeCls:'ett-nonformal',status:'match',statusLabel:'Match',desc:'Relevant industry certifications in cloud computing, data analytics, or data engineering from recognised bodies (e.g. AWS, GCP, Azure, Databricks).',reason:'Applicant holds the AWS Certified Data Analytics Specialty certification (issued Jan 2024, valid until Jan 2027). This is a current, relevant non-formal credential directly aligned with the cloud-native data infrastructure component (LO3) of the CU. The digital certificate was verified with the AWS issuer.',partial:null},
-    {type:'Informal Learning',typeCls:'ett-informal',status:'match',statusLabel:'Match',desc:'Relevant work experience (minimum 2 years) as a data engineer or in a data infrastructure role, supported by employer verification, demonstrating practical application of pipeline design, data quality, and cloud infrastructure.',reason:'Applicant has been employed as a Senior Data Engineer at Grab since June 2021, over 3 years of directly relevant professional experience at production scale. The resume and employment letter substantiate hands-on application of Kafka/Spark pipelines (LO1), Great Expectations data quality frameworks (LO2), and AWS Redshift migration (LO3). All three CU learning outcomes are concretely evidenced.',partial:null}
+    {type:'Informal Learning',typeCls:'ett-informal',status:'match',statusLabel:'Match',desc:'Relevant work experience (minimum 2 years) as a data engineer or in a data infrastructure role, supported by employer verification, demonstrating practical application of pipeline design, data quality, and cloud infrastructure.',reason:'Applicant has been employed as a Senior Data Engineer at a technology company since June 2021, over 3 years of directly relevant professional experience at production scale. The resume and employment letter substantiate hands-on application of Kafka/Spark pipelines (LO1), Great Expectations data quality frameworks (LO2), and AWS Redshift migration (LO3). All three CU learning outcomes are concretely evidenced.',partial:null}
   ],
   2224: [
-    {type:'Formal Learning',typeCls:'ett-formal',status:'match',statusLabel:'Match',desc:'Successful completion of a degree or diploma from a recognised institution in Software Engineering, Information Technology, or related disciplines covering Agile, DevOps, or UX practices.',reason:'Applicant holds a Bachelor of Engineering (Information Technology) from NTU. The programme includes Agile Software Development (Grade A) and Human-Computer Interaction (Grade B+), which directly correspond to LO1 (Agile/Scrum) and LO3 (Lean UX) of this CU. The formal qualification is from a recognised institution and is within the validity window.',partial:null},
+    {type:'Formal Learning',typeCls:'ett-formal',status:'match',statusLabel:'Match',desc:'Successful completion of a degree or diploma from a recognised institution in Software Engineering, Information Technology, or related disciplines covering Agile, DevOps, or UX practices.',reason:'Applicant holds a Bachelor of Engineering (Information Technology) from Sample University. The programme includes Agile Software Development (Grade A) and Human-Computer Interaction (Grade B+), which directly correspond to LO1 (Agile/Scrum) and LO3 (Lean UX) of this CU. The formal qualification is from a recognised institution and is within the validity window.',partial:null},
     {type:'Non-formal Learning',typeCls:'ett-nonformal',status:'partial',statusLabel:'Partial',desc:'Relevant industry certifications in Agile, DevOps, cloud computing, or UX design from recognised bodies (e.g. AWS, Scrum Alliance, PMI, Google).',reason:'Applicant submitted an AWS Developer Certificate, a relevant non-formal credential covering DevOps and cloud deployment (LO2). However, the certificate was submitted as a JPEG image and could only be partially verified via OCR. Furthermore, the credential does not address Agile project management (LO1) or Lean UX methodologies (LO3).',partial:'Condition partially met: certification is relevant to LO2 (DevOps) only; LO1 and LO3 are not covered. Document verification is also incomplete due to file format.'},
     {type:'Informal Learning',typeCls:'ett-informal',status:'match',statusLabel:'Match',desc:'Relevant work or project experience demonstrating practical application of Agile methodologies, DevOps tooling, and UX research practices, supported by employer verification or project artefacts.',reason:'Applicant has active professional experience as a Data Engineer using JIRA for Agile sprint management, Git and Ansible for DevOps automation, and completed a UX-focused final year project with iterative prototype cycles and client feedback sessions. The experience is corroborated across resume, academic transcript, and applicant remarks.',partial:null}
   ]
@@ -978,33 +979,33 @@ const EQUIV_ROUTES = {
 const APP_DATA={
   721:{
     remarks:[
-      {comp:'Configure and manage network infrastructure including routers, switches, and VLANs in enterprise environments.',text:'I have hands-on experience with network infrastructure during my studies at NTU and at Starhub. As a Network Associate at Starhub, I worked with Cisco network equipment and assisted in managing VLAN configurations across multiple access points in our operations centre.'},
+      {comp:'Configure and manage network infrastructure including routers, switches, and VLANs in enterprise environments.',text:'I have hands-on experience with network infrastructure during my studies at Sample University and at Starhub. As a Network Associate at Starhub, I worked with Cisco network equipment and assisted in managing VLAN configurations across multiple access points in our operations centre.'},
       {comp:'Implement network security protocols and demonstrate knowledge of cybersecurity best practices within a networked environment.',text:'During my CCNA studies, I learned about network security protocols including ACLs, firewall configurations, and VPN setups. At Starhub, I assisted with security patch implementation and monitored network traffic for anomalies using our SIEM tooling.'}
     ],
     docs:[
-      {ref:'Doc 1',file:'Resume_AshwinDinesh.pdf',icon:'📄',cls:'',meta:'PDF · 287 KB · 15 Oct 2024',badges:[{lbl:'✓ All checks passed',cls:'bp'}]},
-      {ref:'Doc 2',file:'StarHub_Employment_Letter.pdf',icon:'📄',cls:'',meta:'PDF · 145 KB · 15 Oct 2024',badges:[{lbl:'✓ All checks passed',cls:'bp'}]},
+      {ref:'Doc 1',file:'Resume_SampleApplicant01.pdf',icon:'📄',cls:'',meta:'PDF · 287 KB · 15 Oct 2024',badges:[{lbl:'✓ All checks passed',cls:'bp'}]},
+      {ref:'Doc 2',file:'Employment_Letter.pdf',icon:'📄',cls:'',meta:'PDF · 145 KB · 15 Oct 2024',badges:[{lbl:'✓ All checks passed',cls:'bp'}]},
       {ref:'Doc 3',file:'CCNA_Certificate.png',icon:'🖼️',cls:'dr-warn',meta:'PNG · 92 KB · 15 Oct 2024',badges:[{lbl:'⚠ Corruption: Extension mismatch',cls:'bw'},{lbl:'⚠ Identity: Partial match',cls:'bw'}]},
-      {ref:'Doc 4',file:'NTU_Transcript_AshwinDinesh.pdf',icon:'📄',cls:'',meta:'PDF · 443 KB · 15 Oct 2024',badges:[{lbl:'✓ All checks passed',cls:'bp'}]}
+      {ref:'Doc 4',file:'University_Transcript_SampleApplicant01.pdf',icon:'📄',cls:'',meta:'PDF · 443 KB · 15 Oct 2024',badges:[{lbl:'✓ All checks passed',cls:'bp'}]}
     ],
     checks:{
       ct:{rows:[
-        {ref:'Doc 1',file:'Resume_AshwinDinesh.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ Genuine PDF. No corruption or tampering detected.</span>'},
-        {ref:'Doc 2',file:'StarHub_Employment_Letter.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ Genuine PDF. No corruption or tampering detected.</span>'},
+        {ref:'Doc 1',file:'Resume_SampleApplicant01.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ Genuine PDF. No corruption or tampering detected.</span>'},
+        {ref:'Doc 2',file:'Employment_Letter.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ Genuine PDF. No corruption or tampering detected.</span>'},
         {ref:'Doc 3',file:'CCNA_Certificate.png',b1:'warn',cls:'vw',msg:'<strong>Extension mismatch:</strong> Labelled <code>.png</code> but content is a scanned certificate image. Recommend manual verification.'},
-        {ref:'Doc 4',file:'NTU_Transcript_AshwinDinesh.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ Genuine PDF. No corruption or tampering detected.</span>'}
+        {ref:'Doc 4',file:'University_Transcript_SampleApplicant01.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ Genuine PDF. No corruption or tampering detected.</span>'}
       ]},
       rl:{compPass:true,compMsg:'All 4 documents returned readable content. Completeness: PASS.',rows:[
-        {ref:'Doc 1',file:'Resume_AshwinDinesh.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ 623 words extracted across 2 pages.</span>'},
-        {ref:'Doc 2',file:'StarHub_Employment_Letter.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ 412 words extracted across 1 page.</span>'},
+        {ref:'Doc 1',file:'Resume_SampleApplicant01.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ 623 words extracted across 2 pages.</span>'},
+        {ref:'Doc 2',file:'Employment_Letter.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ 412 words extracted across 1 page.</span>'},
         {ref:'Doc 3',file:'CCNA_Certificate.png',b1:'warn',cls:'vw',msg:'<strong>OCR scan — partial extraction only.</strong> 48 words extracted. Included with reduced confidence.'},
-        {ref:'Doc 4',file:'NTU_Transcript_AshwinDinesh.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ 1,087 words extracted across 3 pages.</span>'}
+        {ref:'Doc 4',file:'University_Transcript_SampleApplicant01.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ 1,087 words extracted across 3 pages.</span>'}
       ]},
-      id:{name:'Ashwin Dinesh',rows:[
-        {ref:'Doc 1',file:'Resume_AshwinDinesh.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ Full name "Ashwin Dinesh" confirmed on page 1. Identity matches system record.</span>'},
-        {ref:'Doc 2',file:'StarHub_Employment_Letter.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ Full name "Ashwin Dinesh" confirmed in letter salutation. Identity matches system record.</span>'},
+      id:{name:'Sample Applicant 01',rows:[
+        {ref:'Doc 1',file:'Resume_SampleApplicant01.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ Full name "Sample Applicant 01" confirmed on page 1. Identity matches system record.</span>'},
+        {ref:'Doc 2',file:'Employment_Letter.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ Full name "Sample Applicant 01" confirmed in letter salutation. Identity matches system record.</span>'},
         {ref:'Doc 3',file:'CCNA_Certificate.png',b1:'warn',cls:'vw',msg:'<strong>"A. Dinesh" extracted via OCR — initials only.</strong> Full first name not confirmed. Verify manually.'},
-        {ref:'Doc 4',file:'NTU_Transcript_AshwinDinesh.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ Full name "Ashwin Dinesh" confirmed in transcript header and every page footer.</span>'}
+        {ref:'Doc 4',file:'University_Transcript_SampleApplicant01.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ Full name "Sample Applicant 01" confirmed in transcript header and every page footer.</span>'}
       ]}
     },
     aiEval:{
@@ -1012,15 +1013,15 @@ const APP_DATA={
       narrative:'The available evidence does not sufficiently demonstrate the required competencies for the Computer Networking module. While the applicant holds a CCNA certification and has professional experience at Starhub, key gaps exist in hands-on documentation of enterprise-level network configuration, security protocol implementation, and structured network troubleshooting. Evidence is largely descriptive rather than demonstrative and does not specifically map to the CU learning outcomes.',
       criteria:[
         {name:'Relevance',desc:'The documentation is relevant to the learner\'s claims and provides clear evidence.',level:2,lvlCls:'lvl-warn',conf:65,barCls:'cb-warn',expl:'Submitted documents provide some evidence of networking exposure. However, evidence is largely descriptive — specific technical tasks are mentioned broadly without supporting artefacts.',sources:[
-          {doc:'Resume_AshwinDinesh.pdf',pg:2,pct:65,pctCls:'src-rel-med',quote:'"Network administration responsibilities including monitoring and maintaining network infrastructure at Starhub operations centre."'},
-          {doc:'StarHub_Employment_Letter.pdf',pg:1,pct:55,pctCls:'src-rel-med',quote:'"Ashwin has contributed to our network operations team, assisting with day-to-day infrastructure management and level-1 support resolution."'}
+          {doc:'Resume_SampleApplicant01.pdf',pg:2,pct:65,pctCls:'src-rel-med',quote:'"Network administration responsibilities including monitoring and maintaining network infrastructure at Starhub operations centre."'},
+          {doc:'Employment_Letter.pdf',pg:1,pct:55,pctCls:'src-rel-med',quote:'"Ashwin has contributed to our network operations team, assisting with day-to-day infrastructure management and level-1 support resolution."'}
         ]},
         {name:'Comparison with Competency Unit',desc:'The level allows for comparison with the competency unit\'s learning outcomes.',level:1,lvlCls:'lvl-fail',conf:48,barCls:'cb-fail',expl:'The submitted documents do not clearly show that the applicant can do what this module requires at the expected level. The CCNA certificate confirms that the applicant passed a networking exam, but a certificate on its own does not show how the skills were actually applied on the job. The employment letter from Starhub mentions network operations work in general terms, but does not describe specific tasks such as configuring routers or switches, setting up VLANs, or troubleshooting network faults. Without concrete examples of what the applicant actually did — step by step, in a real work setting — it is not possible to confirm that their experience matches what students learn and practise in this module. The gap is not about whether they have experience, but whether the evidence submitted is specific enough to make that comparison.',sources:[
           {doc:'CCNA_Certificate.png',pg:1,pct:70,pctCls:'src-rel-med',quote:'"Cisco Certified Network Associate — validates the ability to install, configure, operate and troubleshoot medium-size routed and switched networks."'},
-          {doc:'NTU_Transcript_AshwinDinesh.pdf',pg:2,pct:45,pctCls:'src-rel-low',quote:'"Computer Networks (ICT2401) — B+ ... Network Administration (ICT3201) — A-"'}
+          {doc:'University_Transcript_SampleApplicant01.pdf',pg:2,pct:45,pctCls:'src-rel-low',quote:'"Computer Networks (ICT2401) — B+ ... Network Administration (ICT3201) — A-"'}
         ]},
         {name:'Completeness',desc:'The documentation is sufficiently complete to assess the learner\'s competency claims.',level:1,lvlCls:'lvl-fail',conf:52,barCls:'cb-fail',expl:'The set of documents submitted covers only some of what is needed to make a full assessment. A resume and an employment letter describe what the applicant did, but both are written in broad, general language. There are no supporting documents that show the actual work — for example, a network diagram, a configuration script, a project report, or a log of tasks completed. The CCNA certificate (Doc 3) was also flagged as expired and could only be partially read due to file format issues. This means a significant portion of the claimed competency cannot be verified from the submitted documents alone. To reach a higher level, the applicant would need to provide evidence that is specific, traceable, and directly tied to the learning outcomes of this module.',sources:[
-          {doc:'Resume_AshwinDinesh.pdf',pg:2,pct:50,pctCls:'src-rel-low',quote:'"Experience: Assisted in network monitoring and helped resolve tier-1 support tickets related to connectivity issues."'}
+          {doc:'Resume_SampleApplicant01.pdf',pg:2,pct:50,pctCls:'src-rel-low',quote:'"Experience: Assisted in network monitoring and helped resolve tier-1 support tickets related to connectivity issues."'}
         ]}
       ],
       strengths:[
@@ -1030,76 +1031,76 @@ const APP_DATA={
         'Resume demonstrates familiarity with TCP/IP protocols and network monitoring'
       ],
       gaps:[
-        {title:'No hands-on documentation of enterprise router/switch configuration',gap:'No configuration files, topology diagrams, or lab evidence submitted to substantiate the competency claim.',comp:'ICT-Net-01',src:'Resume_AshwinDinesh.pdf p.2 — "network infrastructure management" mentioned broadly; no specific router/switch config tasks documented.'},
-        {title:'Missing evidence of network security protocol implementation in production',gap:'No documentation of practical application of ACLs, firewall rules, VPN configuration, or intrusion detection in a real environment.',comp:'ICT-Net-02',src:'CCNA_Certificate.png — theoretical only; StarHub_Employment_Letter.pdf does not confirm specific security tasks performed.'},
-        {title:'CCNA Certificate is outside the 5-year validity period',gap:'The submitted CCNA certification (CCNA_Certificate.png) was issued in 2018 and has exceeded the acceptable validity window. Cisco CCNA certifications expire after 3 years and require recertification to remain valid. As of the application date (Oct 2024), the certificate has been expired for approximately 3 years. An expired certification cannot be accepted as evidence of current competency.',comp:'ICT-Net-Cert',src:'CCNA_Certificate.png — issue date extracted via OCR indicates 2018; per SIT RPL policy, professional certifications must be within 5 years of application date to be considered as supporting evidence.'}
+        {title:'No hands-on documentation of enterprise router/switch configuration',gap:'No configuration files, topology diagrams, or lab evidence submitted to substantiate the competency claim.',comp:'ICT-Net-01',src:'Resume_SampleApplicant01.pdf p.2 — "network infrastructure management" mentioned broadly; no specific router/switch config tasks documented.'},
+        {title:'Missing evidence of network security protocol implementation in production',gap:'No documentation of practical application of ACLs, firewall rules, VPN configuration, or intrusion detection in a real environment.',comp:'ICT-Net-02',src:'CCNA_Certificate.png — theoretical only; Employment_Letter.pdf does not confirm specific security tasks performed.'},
+        {title:'CCNA Certificate is outside the 5-year validity period',gap:'The submitted CCNA certification (CCNA_Certificate.png) was issued in 2018 and has exceeded the acceptable validity window. Cisco CCNA certifications expire after 3 years and require recertification to remain valid. As of the application date (Oct 2024), the certificate has been expired for approximately 3 years. An expired certification cannot be accepted as evidence of current competency.',comp:'ICT-Net-Cert',src:'CCNA_Certificate.png — issue date extracted via OCR indicates 2018; per institutional RPL policy, professional certifications must be within 5 years of application date to be considered as supporting evidence.'}
       ]
     },
     loComps:[
       {name:'Configure and Manage Network Infrastructure (Routers, Switches, VLANs)',aiResult:'Not Supported',aiCls:'bf',conf:45},
       {name:'Implement Network Security Protocols and Cybersecurity Best Practices',aiResult:'Partially Supported',aiCls:'bw',conf:62}
     ],
-    wf:{apa:{name:'Sarah Tan Wei Lin',status:'Pending Review',remarks:'',date:'—'},ml:null,mcl:null,pl:null}
+    wf:{apa:{name:'Sample Reviewer',status:'Pending Review',remarks:'',date:'—'},ml:null,mcl:null,pl:null}
   },
 
   /* ─── DAVID LIM KAH WAI — Full faculty decisions ─── */
   2344:{
     remarks:[
-      {comp:'Design and build scalable data pipeline architectures for batch and real-time ingestion use cases.',text:'At my current role as a Senior Data Engineer at Grab, I designed and implemented a multi-source data ingestion pipeline using Apache Kafka and Apache Spark. The pipeline processes approximately 2 million events per minute at peak load and feeds our real-time analytics dashboard used by operations teams across Southeast Asia.'},
+      {comp:'Design and build scalable data pipeline architectures for batch and real-time ingestion use cases.',text:'At my current role as a Senior Data Engineer at a technology company, I designed and implemented a multi-source data ingestion pipeline using Apache Kafka and Apache Spark. The pipeline processes approximately 2 million events per minute at peak load and feeds our real-time analytics dashboard used by operations teams across Southeast Asia.'},
       {comp:'Apply data engineering best practices including data quality checks, lineage tracking, and schema management.',text:'I introduced a data quality framework using Great Expectations to validate incoming data from 14 upstream systems. I also implemented schema registry with Confluent Schema Registry to enforce schema governance across all Kafka topics, reducing downstream data issues by over 60% within 3 months of deployment.'},
       {comp:'Implement and manage cloud-native data infrastructure on major cloud platforms (AWS, GCP, or Azure).',text:'I hold an AWS Certified Data Analytics Specialty certification and have hands-on production experience with Amazon Redshift, AWS Glue, S3, and Lambda. I led the migration of our legacy on-premises data warehouse to Redshift, cutting query latency from 4–6 hours to under 15 minutes for 90% of standard analytical queries.'}
     ],
     docs:[
-      {ref:'Doc 1',file:'Resume_DavidLimKahWai.pdf',icon:'📄',cls:'',meta:'PDF · 312 KB · 3 Jan 2025',badges:[{lbl:'✓ All checks passed',cls:'bp'}]},
+      {ref:'Doc 1',file:'Resume_SampleApplicant02.pdf',icon:'📄',cls:'',meta:'PDF · 312 KB · 3 Jan 2025',badges:[{lbl:'✓ All checks passed',cls:'bp'}]},
       {ref:'Doc 2',file:'AWS_DataAnalytics_Certificate.pdf',icon:'📄',cls:'',meta:'PDF · 210 KB · 3 Jan 2025',badges:[{lbl:'✓ All checks passed',cls:'bp'}]},
-      {ref:'Doc 3',file:'Grab_Employment_Verification.pdf',icon:'📄',cls:'',meta:'PDF · 98 KB · 3 Jan 2025',badges:[{lbl:'✓ All checks passed',cls:'bp'}]},
-      {ref:'Doc 4',file:'NTU_CompSci_Transcript.pdf',icon:'📄',cls:'',meta:'PDF · 504 KB · 3 Jan 2025',badges:[{lbl:'✓ All checks passed',cls:'bp'}]}
+      {ref:'Doc 3',file:'Employment_Verification.pdf',icon:'📄',cls:'',meta:'PDF · 98 KB · 3 Jan 2025',badges:[{lbl:'✓ All checks passed',cls:'bp'}]},
+      {ref:'Doc 4',file:'University_CompSci_Transcript.pdf',icon:'📄',cls:'',meta:'PDF · 504 KB · 3 Jan 2025',badges:[{lbl:'✓ All checks passed',cls:'bp'}]}
     ],
     checks:{
       ct:{rows:[
-        {ref:'Doc 1',file:'Resume_DavidLimKahWai.pdf',   b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ Genuine PDF. No corruption or tampering detected.</span>'},
+        {ref:'Doc 1',file:'Resume_SampleApplicant02.pdf',   b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ Genuine PDF. No corruption or tampering detected.</span>'},
         {ref:'Doc 2',file:'AWS_DataAnalytics_Certificate.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ Genuine PDF. Digital certificate verified with AWS issuer. Issued Jan 2024, valid until Jan 2027.</span>'},
-        {ref:'Doc 3',file:'Grab_Employment_Verification.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ Genuine PDF. No corruption or tampering detected.</span>'},
-        {ref:'Doc 4',file:'NTU_CompSci_Transcript.pdf',  b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ Genuine PDF. No corruption or tampering detected.</span>'}
+        {ref:'Doc 3',file:'Employment_Verification.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ Genuine PDF. No corruption or tampering detected.</span>'},
+        {ref:'Doc 4',file:'University_CompSci_Transcript.pdf',  b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ Genuine PDF. No corruption or tampering detected.</span>'}
       ]},
       rl:{compPass:true,compMsg:'All 4 documents returned readable content. Completeness: PASS.',rows:[
-        {ref:'Doc 1',file:'Resume_DavidLimKahWai.pdf',   b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ 784 words extracted across 2 pages. Fully readable and ready for AI evaluation.</span>'},
+        {ref:'Doc 1',file:'Resume_SampleApplicant02.pdf',   b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ 784 words extracted across 2 pages. Fully readable and ready for AI evaluation.</span>'},
         {ref:'Doc 2',file:'AWS_DataAnalytics_Certificate.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ 312 words extracted across 2 pages. Certificate details and competency scope clearly readable.</span>'},
-        {ref:'Doc 3',file:'Grab_Employment_Verification.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ 221 words extracted across 1 page. Employment dates and role confirmed.</span>'},
-        {ref:'Doc 4',file:'NTU_CompSci_Transcript.pdf',  b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ 1,341 words extracted across 4 pages. Fully readable and ready for AI evaluation.</span>'}
+        {ref:'Doc 3',file:'Employment_Verification.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ 221 words extracted across 1 page. Employment dates and role confirmed.</span>'},
+        {ref:'Doc 4',file:'University_CompSci_Transcript.pdf',  b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ 1,341 words extracted across 4 pages. Fully readable and ready for AI evaluation.</span>'}
       ]},
-      id:{name:'David Lim Kah Wai',rows:[
-        {ref:'Doc 1',file:'Resume_DavidLimKahWai.pdf',   b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ Full name "David Lim Kah Wai" confirmed on page 1 header and contact section. Identity matches system record.</span>'},
-        {ref:'Doc 2',file:'AWS_DataAnalytics_Certificate.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ Full name "David Lim Kah Wai" on certificate name field. Identity matches system record.</span>'},
-        {ref:'Doc 3',file:'Grab_Employment_Verification.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ Full name "David Lim Kah Wai" confirmed in letter header. Identity matches system record.</span>'},
-        {ref:'Doc 4',file:'NTU_CompSci_Transcript.pdf',  b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ Full name "David Lim Kah Wai" confirmed in transcript header and every page. Identity matches system record.</span>'}
+      id:{name:'Sample Applicant 02',rows:[
+        {ref:'Doc 1',file:'Resume_SampleApplicant02.pdf',   b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ Full name "Sample Applicant 02" confirmed on page 1 header and contact section. Identity matches system record.</span>'},
+        {ref:'Doc 2',file:'AWS_DataAnalytics_Certificate.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ Full name "Sample Applicant 02" on certificate name field. Identity matches system record.</span>'},
+        {ref:'Doc 3',file:'Employment_Verification.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ Full name "Sample Applicant 02" confirmed in letter header. Identity matches system record.</span>'},
+        {ref:'Doc 4',file:'University_CompSci_Transcript.pdf',  b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ Full name "Sample Applicant 02" confirmed in transcript header and every page. Identity matches system record.</span>'}
       ]}
     },
     aiEval:{
       recCls:'rec-approve',recLabel:'Approve',conf:91,rubric:'V1.1_2026-08-11',hasTranscript:false,
-      narrative:'Strongly recommend approval for the Data Pipeline Design module. David Lim Kah Wai presents an exceptionally well-evidenced application. His professional experience as a Senior Data Engineer at Grab, combined with a valid AWS Certified Data Analytics Specialty certification and a relevant Computer Science degree from NTU, collectively provide comprehensive coverage of all three CU learning outcomes. The specificity and scale of the pipeline work (2 million events/minute, 14 upstream systems) goes well beyond the threshold required for exemption. All documents passed integrity and identity checks. No material gaps identified.',
+      narrative:'Strongly recommend approval for the Data Pipeline Design module. Sample Applicant 02 presents an exceptionally well-evidenced application. His professional experience as a Senior Data Engineer at a technology company, combined with a valid AWS Certified Data Analytics Specialty certification and a relevant Computer Science degree from Sample University, collectively provide comprehensive coverage of all three CU learning outcomes. The specificity and scale of the pipeline work (2 million events/minute, 14 upstream systems) goes well beyond the threshold required for exemption. All documents passed integrity and identity checks. No material gaps identified.',
       criteria:[
-        {name:'Relevance',desc:'The documentation is relevant to the learner\'s claims and provides clear evidence.',level:3,lvlCls:'lvl-pass',conf:95,barCls:'cb-pass',expl:'All submitted documents directly support the competency claims. Resume provides specific technical detail on pipeline architecture (Kafka, Spark), data quality frameworks (Great Expectations, Confluent Schema Registry), and cloud migration outcomes. AWS certification validates cloud competency. Employment letter confirms tenure and seniority at Grab.',sources:[
-          {doc:'Resume_DavidLimKahWai.pdf',pg:1,pct:95,pctCls:'src-rel-high',quote:'"Senior Data Engineer — Grab Technology Pte Ltd (2021 – present). Led design and implementation of real-time ingestion pipeline processing 2M+ events/minute using Apache Kafka and Apache Spark Streaming."'},
+        {name:'Relevance',desc:'The documentation is relevant to the learner\'s claims and provides clear evidence.',level:3,lvlCls:'lvl-pass',conf:95,barCls:'cb-pass',expl:'All submitted documents directly support the competency claims. Resume provides specific technical detail on pipeline architecture (Kafka, Spark), data quality frameworks (Great Expectations, Confluent Schema Registry), and cloud migration outcomes. AWS certification validates cloud competency. Employment letter confirms tenure and seniority at a technology company.',sources:[
+          {doc:'Resume_SampleApplicant02.pdf',pg:1,pct:95,pctCls:'src-rel-high',quote:'"Senior Data Engineer — Sample Employer Pte Ltd (2021 – present). Led design and implementation of real-time ingestion pipeline processing 2M+ events/minute using Apache Kafka and Apache Spark Streaming."'},
           {doc:'AWS_DataAnalytics_Certificate.pdf',pg:1,pct:90,pctCls:'src-rel-high',quote:'"AWS Certified Data Analytics – Specialty. Validates technical expertise in designing and building BI solutions using AWS services. Issued: Jan 2024. Valid until: Jan 2027."'}
         ]},
         {name:'Comparison with Competency Unit',desc:'The level allows for comparison with the competency unit\'s learning outcomes.',level:3,lvlCls:'lvl-pass',conf:89,barCls:'cb-pass',expl:'Evidence maps cleanly to all three CU learning outcomes. LO1 (pipeline design) is strongly evidenced by the Kafka/Spark implementation. LO2 (data quality and governance) is directly addressed by the Great Expectations framework and schema registry implementation. LO3 (cloud infrastructure) is evidenced by the Redshift migration project and AWS certification.',sources:[
-          {doc:'Resume_DavidLimKahWai.pdf',pg:2,pct:88,pctCls:'src-rel-high',quote:'"Introduced Great Expectations data quality framework across 14 upstream data sources. Implemented Confluent Schema Registry for all Kafka topics, reducing data issues by 60% in Q1 2024."'},
-          {doc:'Resume_DavidLimKahWai.pdf',pg:2,pct:85,pctCls:'src-rel-high',quote:'"Led AWS Redshift migration from legacy on-premises DWH. Reduced query latency from 4–6 hours to <15 minutes for 90% of standard analytical queries."'}
+          {doc:'Resume_SampleApplicant02.pdf',pg:2,pct:88,pctCls:'src-rel-high',quote:'"Introduced Great Expectations data quality framework across 14 upstream data sources. Implemented Confluent Schema Registry for all Kafka topics, reducing data issues by 60% in Q1 2024."'},
+          {doc:'Resume_SampleApplicant02.pdf',pg:2,pct:85,pctCls:'src-rel-high',quote:'"Led AWS Redshift migration from legacy on-premises DWH. Reduced query latency from 4–6 hours to <15 minutes for 90% of standard analytical queries."'}
         ]},
         {name:'Completeness',desc:'The documentation is sufficiently complete to assess the learner\'s competency claims.',level:3,lvlCls:'lvl-pass',conf:90,barCls:'cb-pass',expl:'Four documents submitted, all intact, readable, and identity-verified. Coverage across all LOs is thorough with quantified outcomes provided for each major competency claim. No material gaps identified.',sources:[
-          {doc:'Grab_Employment_Verification.pdf',pg:1,pct:82,pctCls:'src-rel-high',quote:'"This is to certify that David Lim Kah Wai has been employed with Grab Technology Pte Ltd as Senior Data Engineer since 15 June 2021 to present. His role involves designing, building and maintaining data infrastructure at enterprise scale."'}
+          {doc:'Employment_Verification.pdf',pg:1,pct:82,pctCls:'src-rel-high',quote:'"This is to certify that Sample Applicant 02 has been employed with Sample Employer Pte Ltd as Senior Data Engineer since 15 June 2021 to present. His role involves designing, building and maintaining data infrastructure at enterprise scale."'}
         ]}
       ],
       strengths:[
-        'Production-scale pipeline experience (2M events/min) at Grab — strong, quantified evidence for LO1 (pipeline design)',
+        'Production-scale pipeline experience (2M events/min) at a technology company — strong, quantified evidence for LO1 (pipeline design)',
         'Great Expectations and Confluent Schema Registry implementation directly evidences LO2 (data quality & schema management)',
         'AWS Redshift migration with measurable outcome (query latency 4h → 15min) directly evidences LO3 (cloud infrastructure)',
         'Valid AWS Certified Data Analytics Specialty certification — issued Jan 2024, within 5-year validity window',
-        'Strong academic foundation — Computer Science degree from NTU with relevant data and systems modules'
+        'Strong academic foundation — Computer Science degree from Sample University with relevant data and systems modules'
       ],
       gaps:[
-        {title:'Real-time vs batch pipeline balance not explicitly evidenced',gap:'The CU learning outcome specifies both batch and real-time ingestion patterns. While the Kafka/Spark pipeline clearly covers real-time, no explicit batch pipeline example (e.g., Airflow DAG, Glue ETL job) is documented.',comp:'ICT-DE-01',src:'Resume_DavidLimKahWai.pdf p.1 — only real-time pipeline described in detail; AWS Glue mentioned in skills list but no specific batch use-case documented.'}
+        {title:'Real-time vs batch pipeline balance not explicitly evidenced',gap:'The CU learning outcome specifies both batch and real-time ingestion patterns. While the Kafka/Spark pipeline clearly covers real-time, no explicit batch pipeline example (e.g., Airflow DAG, Glue ETL job) is documented.',comp:'ICT-DE-01',src:'Resume_SampleApplicant02.pdf p.1 — only real-time pipeline described in detail; AWS Glue mentioned in skills list but no specific batch use-case documented.'}
       ]
     },
     loComps:[
@@ -1110,7 +1111,7 @@ const APP_DATA={
     /* Complete faculty workflow decisions */
     wf:{
       apa:{
-        name:'Sarah Tan Wei Lin',
+        name:'Sample Reviewer',
         status:'Approve (APA Verified)',
         remarks:'All 4 documents verified — genuine, readable, and identity-confirmed across all checks. AI pre-assessment returned Pass with 91% confidence. No integrity issues or identity discrepancies detected. Application approved and routed to Module Lead.',
         date:'5 Jan 2025 · 2:14 PM'
@@ -1133,7 +1134,7 @@ const APP_DATA={
         name:'Ho Mei Ling',
         status:'Approve (PL Approved Application)',
         basis:'Agreed with MCL Recommendation',
-        remarks:'Reviewed all faculty recommendations and supporting evidence. Both Module Lead and MC Lead have independently assessed and supported this application. The applicant\'s professional background at Grab, combined with a valid AWS certification and strong academic credentials, provides comprehensive and well-evidenced coverage of all CU learning outcomes. RPL exemption granted for Data Pipeline Design. Well done to the applicant.',
+        remarks:'Reviewed all faculty recommendations and supporting evidence. Both Module Lead and MC Lead have independently assessed and supported this application. The applicant\'s professional background at a technology company, combined with a valid AWS certification and strong academic credentials, provides comprehensive and well-evidenced coverage of all CU learning outcomes. RPL exemption granted for Data Pipeline Design. Well done to the applicant.',
         date:'11 Jan 2025 · 9:22 AM'
       }
     }
@@ -1147,28 +1148,28 @@ const APP_DATA={
       {comp:'Apply Lean UX principles and methodologies through research activities within Agile environments.',text:'I applied Lean UX principles during my final year diploma project, where my team developed a rewards programme for sustainable efforts. Working in an Agile environment, we conducted quick iterations to design low-fidelity prototypes.'}
     ],
     docs:[
-      {ref:'Doc 1',file:'Resume_ChenJunHao.pdf',icon:'📄',cls:'',meta:'PDF · 342 KB · 10 Nov 2024',badges:[{lbl:'✓ All checks passed',cls:'bp'}]},
+      {ref:'Doc 1',file:'Resume_SampleApplicant05.pdf',icon:'📄',cls:'',meta:'PDF · 342 KB · 10 Nov 2024',badges:[{lbl:'✓ All checks passed',cls:'bp'}]},
       {ref:'Doc 2',file:'AWS_Developer_Certificate.jpeg',icon:'🖼️',cls:'dr-warn',meta:'JPEG · 188 KB · 10 Nov 2024',badges:[{lbl:'⚠ Corruption: Extension mismatch',cls:'bw'},{lbl:'⚠ Identity: Partial match',cls:'bw'}]},
-      {ref:'Doc 3',file:'NTU_Academic_Transcript_2023.pdf',icon:'📄',cls:'',meta:'PDF · 521 KB · 10 Nov 2024',badges:[{lbl:'✓ All checks passed',cls:'bp'}]},
+      {ref:'Doc 3',file:'University_Academic_Transcript_2023.pdf',icon:'📄',cls:'',meta:'PDF · 521 KB · 10 Nov 2024',badges:[{lbl:'✓ All checks passed',cls:'bp'}]},
       {ref:'Doc 4',file:'Reference_Letter_Manager.pdf',icon:'⛔',cls:'dr-fail',meta:'PDF · Unknown size · 10 Nov 2024',badges:[{lbl:'✕ Corruption: File unreadable',cls:'bf'},{lbl:'⚠ Identity: Blocked',cls:'bw'}]}
     ],
     checks:{
       ct:{rows:[
-        {ref:'Doc 1',file:'Resume_ChenJunHao.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ Genuine PDF. No corruption detected.</span>'},
+        {ref:'Doc 1',file:'Resume_SampleApplicant05.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ Genuine PDF. No corruption detected.</span>'},
         {ref:'Doc 2',file:'AWS_Developer_Certificate.jpeg',b1:'warn',cls:'vw',msg:'<strong>Extension mismatch:</strong> Labelled <code>.jpeg</code> but content is a scanned image. Recommend manual verification.'},
-        {ref:'Doc 3',file:'NTU_Academic_Transcript_2023.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ Genuine PDF. No corruption detected.</span>'},
-        {ref:'Doc 4',file:'<span style="color:#DC3545">Reference_Letter_Manager.pdf</span>',b1:'fail',cls:'vf',msg:'<strong style="color:#6E1219">✕ File corrupted — cannot be opened.</strong> Contact applicant S20221005 to re-upload Doc 4 immediately.'}
+        {ref:'Doc 3',file:'University_Academic_Transcript_2023.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ Genuine PDF. No corruption detected.</span>'},
+        {ref:'Doc 4',file:'<span style="color:#DC3545">Reference_Letter_Manager.pdf</span>',b1:'fail',cls:'vf',msg:'<strong style="color:#6E1219">✕ File corrupted — cannot be opened.</strong> Contact applicant DEMO-005 to re-upload Doc 4 immediately.'}
       ]},
       rl:{compPass:false,compMsg:'2 of 4 documents fully readable. Doc 2 partial OCR only; Doc 4 entirely unreadable. Completeness passes only when ALL documents return readable content.',rows:[
-        {ref:'Doc 1',file:'Resume_ChenJunHao.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ 847 words extracted across 2 pages.</span>'},
+        {ref:'Doc 1',file:'Resume_SampleApplicant05.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ 847 words extracted across 2 pages.</span>'},
         {ref:'Doc 2',file:'AWS_Developer_Certificate.jpeg',b1:'warn',cls:'vw',msg:'<strong>OCR scan — partial extraction only.</strong> 62 words extracted. Included with reduced confidence.'},
-        {ref:'Doc 3',file:'NTU_Academic_Transcript_2023.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ 1,243 words extracted across 4 pages.</span>'},
+        {ref:'Doc 3',file:'University_Academic_Transcript_2023.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ 1,243 words extracted across 4 pages.</span>'},
         {ref:'Doc 4',file:'<span style="color:#DC3545">Reference_Letter_Manager.pdf</span>',b1:'fail',cls:'vf',msg:'<strong style="color:#6E1219">✕ Zero content extracted — file unreadable.</strong> Excluded from AI evaluation.'}
       ]},
-      id:{name:'Chen Jun Hao',rows:[
-        {ref:'Doc 1',file:'Resume_ChenJunHao.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ Full name "Chen Jun Hao" confirmed on page 1. Identity matches system record.</span>'},
+      id:{name:'Sample Applicant 05',rows:[
+        {ref:'Doc 1',file:'Resume_SampleApplicant05.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ Full name "Sample Applicant 05" confirmed on page 1. Identity matches system record.</span>'},
         {ref:'Doc 2',file:'AWS_Developer_Certificate.jpeg',b1:'warn',cls:'vw',msg:'<strong>"C. J. Hao" extracted via OCR — initials only.</strong> Full name not confirmed. Verify manually.'},
-        {ref:'Doc 3',file:'NTU_Academic_Transcript_2023.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ Full name "Chen Jun Hao" confirmed in transcript header and every page footer.</span>'},
+        {ref:'Doc 3',file:'University_Academic_Transcript_2023.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ Full name "Sample Applicant 05" confirmed in transcript header and every page footer.</span>'},
         {ref:'Doc 4',file:'<span style="color:#DC3545">Reference_Letter_Manager.pdf</span>',b1:'warn',cls:'vw',msg:'<strong>Blocked — file unreadable.</strong> Identity check will re-run once a valid file is uploaded.'}
       ]}
     },
@@ -1177,14 +1178,14 @@ const APP_DATA={
       narrative:'Recommend approval for the Agile Development, DevOps &amp; Lean UX module. The student\'s work experience as a Data Engineer demonstrates strong alignment with Agile and DevOps practices. Evidence of JIRA usage, Git workflows, Ansible deployments, and iterative MVP development provides concrete support. Note: Doc 4 was unreadable and excluded.',
       criteria:[
         {name:'Relevance',desc:'The documentation is relevant to the learner\'s claims and provides clear evidence.',level:3,lvlCls:'lvl-pass',conf:87,barCls:'cb-pass',expl:'Evidence clearly maps to Agile and DevOps learning outcomes with specific tools (JIRA, Git, Ansible, Trello) referenced with contextual industry detail.',sources:[
-          {doc:'Resume_ChenJunHao.pdf',pg:1,pct:90,pctCls:'src-rel-high',quote:'"Agile Development: Participate in bi-weekly sprint planning using JIRA; manage backlog, track deliverables, and facilitate retrospectives with the engineering team."'},
-          {doc:'Resume_ChenJunHao.pdf',pg:2,pct:85,pctCls:'src-rel-high',quote:'"DevOps &amp; Automation: Deploy environments using Ansible playbooks on VM infrastructure; automate Python script pipelines using UV internal tooling for CI/CD workflows."'}
+          {doc:'Resume_SampleApplicant05.pdf',pg:1,pct:90,pctCls:'src-rel-high',quote:'"Agile Development: Participate in bi-weekly sprint planning using JIRA; manage backlog, track deliverables, and facilitate retrospectives with the engineering team."'},
+          {doc:'Resume_SampleApplicant05.pdf',pg:2,pct:85,pctCls:'src-rel-high',quote:'"DevOps &amp; Automation: Deploy environments using Ansible playbooks on VM infrastructure; automate Python script pipelines using UV internal tooling for CI/CD workflows."'}
         ]},
         {name:'Comparison with Competency Unit',desc:'The level allows for comparison with the competency unit\'s learning outcomes.',level:2,lvlCls:'lvl-warn',conf:75,barCls:'cb-warn',expl:'Strong alignment for LO1 (Kanban/Scrum) and LO2 (DevOps). LO3 (Lean UX) is partially supported — iterative prototyping described but no formal UX research methodology documented.',sources:[
-          {doc:'NTU_Academic_Transcript_2023.pdf',pg:1,pct:80,pctCls:'src-rel-high',quote:'"Agile Software Development (CSC3201) — A &nbsp;·&nbsp; Human-Computer Interaction (CSC2301) — B+"'}
+          {doc:'University_Academic_Transcript_2023.pdf',pg:1,pct:80,pctCls:'src-rel-high',quote:'"Agile Software Development (CSC3201) — A &nbsp;·&nbsp; Human-Computer Interaction (CSC2301) — B+"'}
         ]},
         {name:'Completeness',desc:'Documentation is sufficiently complete to assess competency claims.',level:2,lvlCls:'lvl-warn',conf:61,barCls:'cb-warn',expl:'Documentation covers LO1 and LO2 comprehensively. LO3 evidence is present but thin. Doc 4 unreadable and excluded.',sources:[
-          {doc:'Resume_ChenJunHao.pdf',pg:1,pct:75,pctCls:'src-rel-med',quote:'"Lean UX: Applied iterative design thinking in diploma final year project; developed MVP through rapid prototype-feedback cycles with external client."'}
+          {doc:'Resume_SampleApplicant05.pdf',pg:1,pct:75,pctCls:'src-rel-med',quote:'"Lean UX: Applied iterative design thinking in diploma final year project; developed MVP through rapid prototype-feedback cycles with external client."'}
         ]}
       ],
       strengths:[
@@ -1203,7 +1204,7 @@ const APP_DATA={
       {name:'DevOps Concepts, Tools &amp; Industry Best Practices',aiResult:'Supported',aiCls:'bp',conf:72},
       {name:'Lean UX Principles &amp; Agile Research Methodologies',aiResult:'Partially Supported',aiCls:'bw',conf:61}
     ],
-    wf:{apa:{name:'Sarah Tan Wei Lin',status:'Pending Review',remarks:'',date:'—'},ml:null,mcl:null,pl:null}
+    wf:{apa:{name:'Sample Reviewer',status:'Pending Review',remarks:'',date:'—'},ml:null,mcl:null,pl:null}
   }
 };
 
@@ -1230,7 +1231,7 @@ function getAppData(app){
       gaps:[{title:'Competency-to-evidence mapping not provided',gap:'Direct mapping between work experience and CU learning outcomes would strengthen the application.',comp:'Module-specific',src:'Across all submitted documents.'}]
     },
     loComps:[{name:app.mc+' — Core Competency',aiResult:'Supported',aiCls:'bp',conf:78}],
-    wf:{apa:{name:'Sarah Tan Wei Lin',status:'Pending Review',remarks:'',date:'—'},ml:null,mcl:null,pl:null}
+    wf:{apa:{name:'Sample Reviewer',status:'Pending Review',remarks:'',date:'—'},ml:null,mcl:null,pl:null}
   };
 }
 
@@ -1321,7 +1322,7 @@ function viewApp(idx){
 
   /* APA approval override */
   if(app._apaApproved){
-    d.wf.apa={name:'Sarah Tan Wei Lin',status:'Approve (APA Verified)',remarks:app._apaRemarksOverride||'Documents verified by AI pre-assessment system for File Corruption & Tampering, Readability & Completeness, and Identity Match. Application approved and routed to faculty for evaluation.',date:app._apaDate};
+    d.wf.apa={name:'Sample Reviewer',status:'Approve (APA Verified)',remarks:app._apaRemarksOverride||'Documents verified by AI pre-assessment system for File Corruption & Tampering, Readability & Completeness, and Identity Match. Application approved and routed to faculty for evaluation.',date:app._apaDate};
     if(!APP_DATA[app.id]){d.wf.ml=null;d.wf.mcl=null;d.wf.pl=null;}
   }
 
@@ -1487,7 +1488,7 @@ function buildWorkflowHTML(wf,app){
       <div class="wf-col-lbl">Name</div><div class="wf-col-lbl">Approval Status</div><div class="wf-col-lbl">Remarks</div><div class="wf-col-lbl">Updated On</div>
     </div>
     <div style="display:grid;grid-template-columns:150px 200px 1fr 145px;gap:10px 14px;padding:12px 14px;align-items:start">
-      <div><div class="wf-name">Sarah Tan Wei Lin</div></div>
+      <div><div class="wf-name">Sample Reviewer</div></div>
       <div><select class="wf-sel" id="wf-apa-status" onchange="wfStatusChanged('apa')">${mkOpts(APA_OPTS,wf.apa.status)}</select></div>
       <div><textarea class="wf-ta" id="wf-apa-remarks">${wf.apa.remarks}</textarea><div id="wfunlock-apa" style="display:${wf.apa.status==='Unlock to Student (Request Resubmission)'?'block':'none'};margin-top:6px"><div style="font-size:10.5px;font-weight:700;color:#7A4800;margin-bottom:4px">&#x1F513; Reason for returning to student:</div><textarea class="wf-ta" id="wf-apa-unlock-reason" placeholder="Describe what the student needs to address or resubmit…" style="min-height:52px;border-color:#FFD166">${wf.apa.unlockReason||''}</textarea></div></div>
       <div><div class="wf-ts" id="wf-apa-date">${wf.apa.date}</div></div>
