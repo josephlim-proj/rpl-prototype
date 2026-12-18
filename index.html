@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>RPL Applications — CSM Learner Portal</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:#ECEEF2;color:#2d2d2d;font-size:13px;line-height:1.55}
+header{background:#fff;border-bottom:1px solid #ddd;display:flex;align-items:center;justify-content:space-between;padding:0 32px;min-height:56px;position:sticky;top:0;z-index:200;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.portal-title{font-size:20px;font-weight:700;color:#222;flex:1;text-align:center}
+nav{background:#fff;border-bottom:1px solid #e0e0e0;padding:0 32px;display:flex}
+.ni{padding:10px 15px;cursor:pointer;color:#555;font-size:13px;border-bottom:3px solid transparent}
+.ni:hover{color:#B82020}.ni.act{border-bottom-color:#B82020;color:#B82020;font-weight:600}
+.page{max-width:1500px;margin:0 auto;padding:14px 20px 60px}
+.breadcrumb{font-size:12px;color:#aaa;margin-bottom:12px;display:flex;align-items:center;gap:5px}
+.breadcrumb a{color:#B82020;text-decoration:none;cursor:pointer}.breadcrumb a:hover{text-decoration:underline}
+.bd{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:10px;font-size:11px;font-weight:700;border:1.5px solid;white-space:nowrap}
+.bp{background:#EDFAF1;color:#145523;border-color:#A8DDB6}.bw{background:#FFF8E6;color:#7A4800;border-color:#FFD166}
+.bf{background:#FFF0F0;color:#6E1219;border-color:#F5A8AF}.bi{background:#EFF6FF;color:#1e40af;border-color:#BFDBFE}.bn{background:#F5F5F5;color:#666;border-color:#ddd}
+.btn{padding:7px 14px;border:none;border-radius:6px;cursor:pointer;font-size:12.5px;font-weight:600;transition:filter .15s;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover:not(:disabled){filter:brightness(.9)}.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn-primary{background:#1a1a2e;color:#fff}.btn-success{background:#27A845;color:#fff}
+.btn-danger{background:#DC3545;color:#fff}.btn-ghost{background:#ebebeb;color:#555;border:1px solid #ddd}
+.btn-dark{background:#1a1a2e;color:#fff}.btn-sm{padding:5px 11px;font-size:11.5px}.btn-xs{padding:3px 9px;font-size:11px}
+.toast{position:fixed;bottom:22px;right:22px;padding:10px 18px;border-radius:6px;font-size:12.5px;font-weight:600;color:#fff;opacity:0;transform:translateY(8px);transition:opacity .28s,transform .28s;z-index:10000;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.22);max-width:360px}
+.toast.tshow{opacity:1;transform:translateY(0)}.t-ok{background:#27A845}.t-info{background:#1a1a2e}.t-warn{background:#E8A000}
+/* LISTING */
+.stats-row{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px}
+.stat-card{background:#fff;border:1.5px solid #e4e4e4;border-radius:8px;padding:11px 14px;cursor:pointer;transition:all .15s;display:flex;align-items:center;gap:11px}
+.stat-card:hover{border-color:#aaa;transform:translateY(-1px);box-shadow:0 3px 10px rgba(0,0,0,.07)}
+.stat-card.active{border-color:#1a1a2e;background:#f0f1ff;box-shadow:0 2px 8px rgba(26,26,46,.12)}
+.stat-icon{font-size:22px;flex-shrink:0}.stat-num{font-size:22px;font-weight:800;color:#1a1a2e;line-height:1}.stat-lbl{font-size:11px;color:#888;margin-top:1px}
+.stat-card.sc-danger .stat-num{color:#DC3545}.stat-card.sc-warn .stat-num{color:#E8A000}.stat-card.sc-ok .stat-num{color:#27A845}.stat-card.sc-pass .stat-num{color:#145523}
+.toolbar{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.mass-bar{display:none;align-items:center;gap:10px;background:#EFF6FF;border:1.5px solid #BFDBFE;border-radius:8px;padding:9px 14px;margin-bottom:10px}
+.mass-bar.visible{display:flex}.mass-bar-txt{font-size:12.5px;font-weight:600;color:#1e40af}
+.dl-panel{display:none;background:#fff;border:1.5px solid #1a1a2e;border-radius:10px;margin-bottom:14px;box-shadow:0 4px 18px rgba(26,26,46,.1)}
+.dl-panel.open{display:block}
+.dl-tab-nav{display:flex;background:#f5f6f8;border-bottom:1.5px solid #e0e0e0;border-radius:10px 10px 0 0;overflow:hidden}
+.dl-tab-btn{padding:10px 18px;font-size:12.5px;font-weight:600;color:#888;background:none;border:none;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+.dl-tab-btn.don{color:#1a1a2e;border-bottom-color:#1a1a2e;background:#fff}
+.dl-tab-pane{display:none;padding:20px 24px}.dl-tab-pane.dtp-open{display:block}
+.dl-title{font-size:14px;font-weight:700;color:#1a1a2e;margin-bottom:14px}
+.dl-scope-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;background:#f8f9fb;border:1px solid #e4e4e4;border-radius:8px;margin-bottom:18px}
+.dl-scope-lbl{font-size:11.5px;font-weight:700;color:#555;white-space:nowrap}
+.dl-scope-sel{padding:6px 10px;border:1.5px solid #ddd;border-radius:6px;font-size:12.5px;background:#fff;min-width:120px}
+.dl-deadlines-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px;margin-bottom:18px}
+.dl-sec-label{font-size:11px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.4px;grid-column:1/-1;padding-bottom:8px;border-bottom:1px solid #f0f0f0}
+.dl-field-lbl{font-size:12px;font-weight:600;color:#444;margin-bottom:4px}
+.dl-field-sub{font-size:10.5px;color:#aaa;margin-bottom:4px}
+.dl-date-inp{padding:7px 10px;border:1.5px solid #ddd;border-radius:6px;font-size:12.5px;color:#1a1a2e;font-weight:600;background:#fff;width:100%;max-width:200px}
+.dl-rem-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.dl-rem-box{background:#fff;border:1px solid #e0e0e0;border-radius:6px;padding:10px 12px}
+.dl-rem-box-lbl{font-size:10px;font-weight:700;color:#aaa;text-transform:uppercase;letter-spacing:.3px;margin-bottom:4px}
+.dl-rem-date{font-size:13px;font-weight:700;color:#1a1a2e}.dl-rem-sub{font-size:10.5px;color:#bbb;margin-top:2px}
+.dl-notif-title{font-size:11px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.4px;padding-bottom:8px;border-bottom:1px solid #f0f0f0;margin-bottom:12px}
+.toggle-wrap{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.toggle-wrap:last-child{margin-bottom:0}
+.sw{display:inline-flex;align-items:center;cursor:pointer;flex-shrink:0}
+.sw input{display:none}
+.sw-track{width:44px;height:24px;background:#ccc;border-radius:12px;position:relative;transition:background .25s;border:1.5px solid #bbb}
+.sw input:checked~.sw-track{background:#27A845;border-color:#1f8f38}
+.sw-thumb{position:absolute;top:2px;left:2px;width:18px;height:18px;background:#fff;border-radius:50%;transition:transform .25s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.sw input:checked~.sw-track .sw-thumb{transform:translateX(20px)}
+.sw-lbl{font-size:12.5px;color:#444;cursor:pointer}
+.tgl-cell{display:flex;align-items:center;justify-content:center;gap:6px}
+.tgl-cell .sw-track{width:42px;height:22px}
+.tgl-cell .sw-thumb{width:16px;height:16px;top:2px;left:2px}
+.tgl-cell .sw input:checked~.sw-track .sw-thumb{transform:translateX(19px)}
+.tgl-on-lbl{font-size:10.5px;font-weight:700;color:#27A845}
+.tgl-off-lbl{font-size:10.5px;font-weight:700;color:#aaa}
+.dl-footer{display:flex;align-items:center;gap:10px;padding:14px 24px;border-top:1px solid #f0f0f0;background:#fafafa;border-radius:0 0 10px 10px}
+.dl-saved{font-size:11.5px;color:#27A845}
+.notif-tbl{width:100%;border-collapse:collapse;font-size:12px}
+.notif-tbl th{background:#f5f6f8;padding:8px 12px;text-align:left;font-size:11px;font-weight:700;color:#888;border-bottom:1.5px solid #e4e4e4;white-space:nowrap}
+.notif-tbl td{padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:middle;color:#444}
+.notif-tbl tr:last-child td{border-bottom:none}.notif-tbl tr:hover td{background:#f8f9ff}
+.notif-prog-tag{display:inline-block;padding:2px 8px;background:#EFF6FF;color:#1D4ED8;border:1px solid #BFDBFE;border-radius:6px;font-size:10.5px;font-weight:600}
+.notif-stage-tag{display:inline-block;padding:2px 8px;background:#F3E8FF;color:#5B21B6;border:1px solid #C4B5FD;border-radius:6px;font-size:10.5px;font-weight:600}
+.notif-del-btn{background:none;border:none;color:#ccc;font-size:13px;cursor:pointer;padding:2px 5px;border-radius:4px}
+.notif-del-btn:hover{color:#DC3545;background:#FFF0F0}
+.tbl-wrap{background:#fff;border:1px solid #e0e0e0;border-radius:10px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.tbl-meta{display:flex;align-items:center;justify-content:space-between;padding:9px 16px;border-bottom:1px solid #f0f0f0;background:#fafafa;flex-wrap:wrap;gap:8px}
+.filter-tag{display:inline-flex;align-items:center;gap:5px;background:#1a1a2e;color:#fff;border-radius:12px;padding:2px 9px;font-size:11px;font-weight:600}
+.filter-tag-x{cursor:pointer;opacity:.7}.filter-tag-x:hover{opacity:1}
+table.lst-tbl{width:100%;border-collapse:collapse;min-width:1180px}
+table.lst-tbl thead tr{background:#f5f6f8;border-bottom:2px solid #e4e4e4}
+table.lst-tbl th{padding:8px 10px;text-align:left;font-size:11.5px;font-weight:700;color:#555;white-space:nowrap}
+table.lst-tbl td{padding:0;border-bottom:1px solid #f3f4f6;vertical-align:middle}
+.td-in{padding:7px 10px}
+table.lst-tbl tr:last-child td{border-bottom:none}
+tr.t-row{cursor:pointer;transition:background .12s}
+tr.t-row:hover td{background:#f8f9ff!important}
+tr.r-overdue td{background:#fff9f9}
+tr.t-row:nth-child(even) td{background:#fafbfc}
+.cb-col{width:38px;text-align:center;padding:0 6px!important}
+input[type=checkbox].row-cb{width:15px;height:15px;accent-color:#1a1a2e;cursor:pointer}
+input[type=checkbox].row-cb:disabled{opacity:.3;cursor:not-allowed}
+.n-main{font-size:12.5px;font-weight:700;color:#1a1a2e}.n-sub{font-size:10.5px;color:#bbb;margin-top:1px}
+.ai-stat-row{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:8px;font-size:11px;font-weight:600;border:1px solid}
+.ais-done{background:#EDFAF1;color:#145523;border-color:#A8DDB6}.ais-prog{background:#FFF8E6;color:#7A4800;border-color:#FFD166}.ais-err{background:#FFF0F0;color:#6E1219;border-color:#F5A8AF}
+.ai-dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex-shrink:0}
+.dot-done{background:#27A845}.dot-prog{background:#E8A000;animation:blink 1.2s ease-in-out infinite}.dot-err{background:#DC3545}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.ai-err-detail{font-size:10.5px;color:#DC3545;margin-top:3px;line-height:1.4;max-width:200px}
+.ai-res-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:8px;font-size:11.5px;font-weight:700;border:1.5px solid}
+.ar-pass{background:#EDFAF1;color:#145523;border-color:#A8DDB6}.ar-warn{background:#FFF8E6;color:#7A4800;border-color:#FFD166}.ar-fail{background:#FFF0F0;color:#6E1219;border-color:#F5A8AF}.ar-na{color:#ccc;font-size:11px;font-style:italic}
+.cr-row{margin-bottom:5px}.cr-row:last-child{margin-bottom:0}
+.cr-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:2px}
+.cr-hd span:first-child{font-size:10px;color:#bbb}.cr-hd span:last-child{font-size:10.5px;font-weight:700}
+.cr-ok{color:#27A845}.cr-wa{color:#E8A000}.cr-er{color:#DC3545}
+.mini-bar{height:5px;background:#eee;border-radius:3px;overflow:hidden}
+.mini-fill{height:100%;border-radius:3px}.mf-ok{background:#27A845}.mf-wa{background:#E8A000}.mf-er{background:#DC3545}
+.pager-bar{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;border-top:1px solid #f0f0f0;background:#fafafa}
+.pager-l{display:flex;align-items:center;gap:4px}
+.pgr{width:28px;height:28px;border:1px solid #ddd;background:#fff;border-radius:5px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:12px;color:#666}
+.pgr.act{background:#1a1a2e;color:#fff;border-color:#1a1a2e;font-weight:700}.pgr:disabled{opacity:.35;cursor:default}
+/* REVIEW */
+.sec-hdr{font-size:14px;font-weight:700;color:#111;margin:20px 0 10px;display:flex;align-items:center;gap:9px}
+.sec-hdr::after{content:'';flex:1;height:1px;background:#d4d4d4}
+.sec-num{width:24px;height:24px;border-radius:50%;background:#1a1a2e;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.card-hdr{padding:11px 18px;border-bottom:1px solid #f0f0f0;display:flex;align-items:center;justify-content:space-between;background:#fafafa;border-radius:8px 8px 0 0;flex-wrap:wrap;gap:6px}
+.card-hdr-l{display:flex;align-items:center;gap:8px}
+.ch-icon{font-size:15px}.ch-title{font-size:13px;font-weight:700;color:#111}.ch-sub{font-size:11px;color:#bbb;margin-left:5px}
+.card-body{padding:16px 18px}
+.si-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 20px}
+.si-lbl{font-size:10.5px;color:#aaa;text-transform:uppercase;letter-spacing:.3px;margin-bottom:3px}
+.si-val{font-size:13px;font-weight:600;color:#111}
+.cr-row2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 20px;margin-top:14px;padding-top:14px;border-top:1px solid #f0f0f0}
+.rm-tbl{width:100%;border-collapse:collapse}
+.rm-tbl th{background:#f7f7f7;padding:8px 14px;text-align:left;font-size:11.5px;font-weight:600;color:#666;border-bottom:1px solid #e8e8e8}
+.rm-tbl td{padding:11px 14px;border-bottom:1px solid #f5f5f5;font-size:12.5px;color:#444;vertical-align:top;line-height:1.6}
+.rm-tbl tr:last-child td{border-bottom:none}
+.rm-tbl td:first-child{width:30%;background:#fafafa;border-right:1px solid #f0f0f0;font-size:12px;color:#555}
+.doc-row{display:flex;align-items:flex-start;gap:11px;padding:8px 12px;border:1px solid #e8e8e8;border-radius:6px;background:#fafafa;margin-bottom:6px}
+.doc-row.dr-warn{border-color:#FFD166;background:#FFFBF0}.doc-row.dr-fail{border-color:#F5A8AF;background:#FFF8F8}
+.doc-ico{font-size:20px;flex-shrink:0;margin-top:2px}.doc-name{font-size:12.5px;font-weight:600;color:#1a5ca8}
+.doc-meta{font-size:11px;color:#ccc;margin-top:1px}.doc-bs{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.tab-nav{display:flex;background:#f5f5f5;border-bottom:1px solid #e8e8e8;padding:0 18px}
+.tab-btn{padding:9px 14px;font-size:12px;font-weight:600;color:#999;background:none;border:none;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.tab-btn:hover{color:#555}.tab-btn.ton{color:#1a1a2e;border-bottom-color:#1a1a2e}
+.tab-pane{display:none}.tab-pane.top{display:block}
+.tab-leg{padding:7px 18px;font-size:11px;color:#aaa;background:#fff;border-bottom:1px solid #f5f5f5}
+.vtbl{width:100%;border-collapse:collapse;font-size:12px}
+.vtbl th{background:#f9f9f9;padding:8px 12px;text-align:left;font-size:11px;font-weight:700;color:#888;border-bottom:1px solid #e8e8e8;white-space:nowrap}
+.vtbl td{padding:8px 12px;border-bottom:1px solid #f7f7f7;vertical-align:middle}
+.vtbl tr.vdata:last-child td{border-bottom:none}
+.vtbl tr.vp td{background:#FAFFFE}.vtbl tr.vw td{background:#FFFCF5}.vtbl tr.vf td{background:#FFF8F8}
+.vref{display:inline-block;background:#1a1a2e;color:#fff;border-radius:3px;padding:1px 7px;font-size:10px;font-weight:700}
+.vdoc{font-size:11.5px;color:#555;margin-top:2px;font-weight:500}
+.vmsg{font-size:11.5px;color:#666;line-height:1.5}.vmsg strong{color:#333}
+code{background:#f0f0f0;padding:1px 5px;border-radius:3px;font-size:11px;font-family:monospace}
+.note-box{padding:9px 13px;border-radius:5px;font-size:12px;margin-bottom:10px}
+.note-blue{background:#EFF6FF;border:1px solid #BFDBFE;color:#1e40af}
+.comp-box{margin:10px 18px 6px;padding:10px 14px;border-radius:7px;border:1.5px solid;display:flex;align-items:flex-start;gap:10px}
+.comp-icon{font-size:18px;flex-shrink:0;margin-top:1px}.comp-title{font-size:12.5px;font-weight:700}.comp-sub{font-size:11.5px;margin-top:3px;line-height:1.55}
+/* Multi-select */
+.ms-wrap{position:relative}
+.ms-trigger{display:flex;align-items:center;justify-content:space-between;padding:7px 10px;border:1.5px solid #ddd;border-radius:6px;background:#fff;cursor:pointer;min-height:36px;font-size:12px;color:#333;transition:border-color .15s;user-select:none}
+.ms-trigger:hover{border-color:#aaa}.ms-trigger.open{border-color:#1a1a2e}
+.ms-trigger-lbl{flex:1;color:#888;font-size:12px}.ms-trigger-count{font-size:10.5px;font-weight:700;background:#1a1a2e;color:#fff;padding:1px 7px;border-radius:10px;margin-right:6px;display:none}
+.ms-arrow{font-size:9px;color:#bbb;transition:transform .2s;flex-shrink:0}.ms-arrow.up{transform:rotate(180deg)}
+.ms-dropdown{display:none;position:fixed;background:#fff;border:1.5px solid #1a1a2e;border-radius:7px;box-shadow:0 8px 28px rgba(0,0,0,.18);z-index:9998;max-height:220px;overflow-y:scroll;overscroll-behavior:contain}
+.ms-dropdown.open{display:block}
+.ms-opt{display:flex;align-items:flex-start;gap:8px;padding:9px 12px;cursor:pointer;transition:background .1s;border-bottom:1px solid #f5f5f5}
+.ms-opt:last-child{border-bottom:none}.ms-opt:hover{background:#f5f6ff}
+.ms-opt input[type=checkbox]{width:14px;height:14px;accent-color:#1a1a2e;flex-shrink:0;margin-top:2px;cursor:pointer}
+.ms-opt-lbl{font-size:12px;color:#333;line-height:1.4;cursor:pointer}
+.ms-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;min-height:0}
+.ms-tag{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;background:#EFF6FF;color:#1e40af;border:1px solid #BFDBFE;border-radius:8px;font-size:11px;font-weight:600}
+.ms-tag-x{cursor:pointer;opacity:.7;font-size:12px;line-height:1}.ms-tag-x:hover{opacity:1}
+/* Feedback */
+.fb-sec{margin:14px 18px 16px;padding:14px 16px;background:#F8F9FF;border:1.5px solid #D0D7FF;border-radius:8px}
+.fb-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.fb-title{font-size:12px;font-weight:700;color:#1a1a2e}.fb-hint{font-size:11px;color:#aaa;margin-top:2px}
+.fb-thumb-grp{display:flex;gap:6px}
+.fb-tb{width:34px;height:34px;border:1.5px solid #e0e0e0;border-radius:6px;background:#fff;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.fb-tb:hover{transform:scale(1.1)}.fb-tb.tup-on{background:#EDFAF1;border-color:#A8DDB6}.fb-tb.tdn-on{background:#FFF0F0;border-color:#F5A8AF}
+.fb-form{display:none;margin-top:12px;padding-top:12px;border-top:1px dashed #D0D7FF}.fb-form.open{display:block}
+.fb-thumb-label{font-size:11px;background:#EDFAF1;color:#145523;border:1px solid #A8DDB6;padding:2px 9px;border-radius:8px;font-weight:600}
+.fb-thumb-label.neg{background:#FFF0F0;color:#6E1219;border-color:#F5A8AF}
+.fb-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fb-lbl{font-size:10.5px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.3px;margin-bottom:6px}
+textarea.fb-ta{width:100%;padding:7px 9px;border:1px solid #ddd;border-radius:5px;font-size:12px;font-family:inherit;min-height:70px;resize:vertical}
+.fb-save-row{display:flex;align-items:center;gap:10px;margin-top:10px;padding-top:10px;border-top:1px dashed #D0D7FF}
+.fb-saved-msg{font-size:11px;color:#27A845}
+.fac-fb-card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;margin-bottom:8px}
+.fac-fb-card-hdr{padding:12px 16px;background:#fafafa;border-bottom:1px solid #f0f0f0;border-radius:8px 8px 0 0}
+.fac-comp-title{font-size:12.5px;font-weight:700;color:#222}
+.fac-ai-row{display:flex;align-items:center;gap:8px;margin-top:3px;flex-wrap:wrap}
+.fac-fb-body{padding:12px 16px}
+.fac-thumb-row{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.fac-tg{display:flex;gap:6px;flex-shrink:0}
+.ftb{width:34px;height:34px;border:1.5px solid #e0e0e0;border-radius:6px;background:#fff;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.ftb:hover{transform:scale(1.1)}.ftb.fup-on{background:#EDFAF1;border-color:#A8DDB6}.ftb.fdn-on{background:#FFF0F0;border-color:#F5A8AF}
+.fac-fb-form{display:none;padding-top:10px;border-top:1px dashed #e8e8e8}.fac-fb-form.open{display:block}
+.fac-fb-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fac-fb-lbl{font-size:10.5px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.3px;margin-bottom:6px}
+textarea.fac-fbt{width:100%;padding:6px 9px;border:1px solid #ddd;border-radius:5px;font-size:12px;font-family:inherit;min-height:58px;resize:vertical}
+.fac-save-row{display:flex;align-items:center;gap:10px;margin-top:10px;padding-top:10px;border-top:1px dashed #e8e8e8}
+.fac-saved-msg{font-size:11px;color:#27A845}
+/* AI Eval */
+.ai-sum-card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:20px 24px;margin-bottom:10px}
+.ai-sum-meta{display:flex;align-items:flex-start;gap:28px;margin-bottom:16px;flex-wrap:wrap}
+.ai-meta-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#888;margin-bottom:6px}
+.rec-badge{display:inline-block;padding:5px 14px;border-radius:7px;font-weight:700;font-size:13px;color:#fff}
+.rec-approve{background:#27A845}.rec-partial{background:#E8A000}.rec-reject{background:#DC3545}
+.conf-big{font-size:26px;font-weight:800;color:#222}
+.ai-narr-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#888;margin-bottom:8px}
+.ai-narr{font-size:12.5px;color:#444;line-height:1.65;background:#f8f9fa;padding:12px 14px;border-radius:6px;border:1px solid #e8e8e8}
+.tr-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;background:#1a1a2e;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:12px;font-weight:600;transition:filter .15s}
+.tr-btn:hover{filter:brightness(1.3)}
+.tr-btn-na{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;background:#f5f5f5;color:#bbb;border:1px dashed #ddd;border-radius:6px;cursor:not-allowed;font-size:12px;font-weight:600}
+.rubric-card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:16px 18px;margin-bottom:10px}
+.rubric-card-title{font-size:13px;font-weight:700;color:#1a1a2e;margin-bottom:12px}
+.crit-item{border:1px solid #e8e8e8;border-radius:7px;margin-bottom:8px}
+.crit-item:last-child{margin-bottom:0}
+.crit-header{display:flex;align-items:center;gap:12px;padding:12px 14px;background:#fafafa;cursor:pointer;border-radius:7px}
+.crit-header:hover{background:#f5f5f5}
+.crit-name-wrap{flex:1}.crit-name{font-size:13px;font-weight:700;color:#222}.crit-desc{font-size:11.5px;color:#888;margin-top:2px}
+.crit-right{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.lvl-pass{color:#27A845;font-weight:700;font-size:13px}.lvl-warn{color:#E8A000;font-weight:700;font-size:13px}.lvl-fail{color:#DC3545;font-weight:700;font-size:13px}
+.crit-conf{font-size:12px;color:#888}
+.crit-arrow{font-size:11px;color:#bbb;transition:transform .2s;width:18px;text-align:center}.crit-arrow.open{transform:rotate(180deg)}
+.crit-body{display:none;padding:14px 16px;border-top:1px solid #f0f0f0;background:#fff;border-radius:0 0 7px 7px}.crit-body.open{display:block}
+.conf-bar-wrap{height:6px;background:#eee;border-radius:3px;overflow:hidden;margin-bottom:4px}
+.conf-bar-fill{height:100%;border-radius:3px;transition:width .5s}
+.cb-pass{background:#27A845}.cb-warn{background:#E8A000}.cb-fail{background:#DC3545}
+.conf-bar-lbl{font-size:10.5px;color:#999;margin-top:2px;margin-bottom:12px}
+.ai-expl-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#888;margin-bottom:8px}
+.ai-expl-text{font-size:12px;color:#444;line-height:1.65;margin-bottom:12px}
+.src-evid-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#888;margin-bottom:8px}
+.src-evid-item{border:1px solid #e0e0e0;border-radius:6px;padding:10px 12px;margin-bottom:8px;background:#fafafa}
+.src-evid-item:last-child{margin-bottom:0}
+.src-hdr{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.src-doc{font-size:11.5px;font-weight:600;color:#1a5ca8}.src-page{font-size:11px;color:#888}
+.src-rel{display:inline-block;padding:1px 7px;border-radius:4px;font-size:10.5px;font-weight:700}
+.src-rel-high{background:#27A845;color:#fff}.src-rel-med{background:#E8A000;color:#fff}.src-rel-low{background:#aaa;color:#fff}
+.src-quote{font-size:12px;color:#444;line-height:1.65;font-style:italic;border-left:3px solid #e0e0e0;padding-left:10px}
+.sg-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.sg-card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:16px 18px}
+.sg-title{font-size:13px;font-weight:700;color:#1a1a2e;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #f0f0f0}
+.str-item{display:flex;align-items:flex-start;gap:8px;margin-bottom:10px;font-size:12.5px;color:#444;line-height:1.5}
+.str-item:last-child{margin-bottom:0}.str-chk{color:#27A845;font-weight:700;flex-shrink:0;margin-top:1px}
+.gap-item{margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid #f5f5f5}
+.gap-item:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none}
+.gap-title{font-size:12.5px;font-weight:700;color:#6E1219;display:flex;gap:6px;align-items:flex-start;margin-bottom:8px}
+.gap-x{flex-shrink:0}.gap-fields{padding-left:16px}
+.gap-fld{font-size:11.5px;color:#555;margin-bottom:5px;line-height:1.55}.gap-fld strong{color:#333;font-weight:600;display:inline-block;min-width:100px}
+/* Workflow */
+.wf-section{margin-bottom:16px;background:#fff;border:1px solid #e0e0e0;border-radius:8px}
+.wf-hdr{font-size:14px;font-weight:700;color:#1a1a2e;padding:12px 18px;border-bottom:2px solid #e4e4e4;background:#fafafa;border-radius:8px 8px 0 0}
+.wf-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.wf-tbl th{text-align:left;padding:8px 14px;font-size:11px;font-weight:700;color:#888;border-bottom:1px solid #e8e8e8;background:#f9f9f9;white-space:nowrap}
+.wf-tbl td{padding:10px 14px;border-bottom:1px solid #f5f5f5;vertical-align:top}
+.wf-tbl tr:last-child td{border-bottom:none}
+.wf-name{font-size:13px;font-weight:600;color:#1a1a2e}
+select.wf-sel{width:100%;padding:7px 9px;border:1.5px solid #ddd;border-radius:5px;font-size:12.5px;font-family:inherit;background:#fff}
+select.wf-sel:focus{outline:none;border-color:#1a1a2e}
+textarea.wf-ta{width:100%;padding:7px 9px;border:1.5px solid #ddd;border-radius:5px;font-size:12px;min-height:60px;resize:vertical;font-family:inherit}
+textarea.wf-ta:focus{outline:none;border-color:#1a1a2e}
+.wf-ts{font-size:11px;color:#aaa;white-space:nowrap}
+.wf-save-row{display:flex;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid #f5f5f5;background:#fafafa;border-radius:0 0 8px 8px}
+.wf-saved-msg{font-size:11px;color:#27A845}
+/* Modals */
+.modal-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:800;align-items:center;justify-content:center}
+.modal-ov.open{display:flex}
+.modal{background:#fff;border-radius:12px;box-shadow:0 16px 48px rgba(0,0,0,.22);width:100%;max-height:90vh;overflow-y:auto;animation:fadeUp .2s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.modal-hdr{display:flex;align-items:flex-start;justify-content:space-between;padding:18px 22px 14px;border-bottom:1px solid #f0f0f0;position:sticky;top:0;background:#fff;z-index:2}
+.modal-title{font-size:15px;font-weight:700;color:#1a1a2e}.modal-sub{font-size:12px;color:#aaa;margin-top:3px}
+.modal-close{background:none;border:none;font-size:18px;color:#bbb;cursor:pointer;padding:3px 7px;border-radius:5px}
+.modal-close:hover{background:#f5f5f5;color:#555}
+.modal-body{padding:18px 22px}.modal-foot{padding:14px 22px;border-top:1px solid #f0f0f0;display:flex;align-items:center;gap:10px;background:#fafafa;border-radius:0 0 12px 12px}
+.field-lbl{font-size:11.5px;font-weight:700;color:#555;margin-bottom:6px;display:block}
+textarea.field-ta{width:100%;padding:9px 11px;border:1.5px solid #ddd;border-radius:6px;font-size:12px;min-height:80px;resize:vertical;font-family:inherit}
+select.field-sel{width:100%;padding:8px 10px;border:1.5px solid #ddd;border-radius:6px;font-size:12.5px;font-family:inherit;background:#fff;margin-bottom:12px}
+.mass-list{max-height:200px;overflow-y:auto;border:1px solid #e8e8e8;border-radius:6px;padding:8px 0;margin-bottom:14px}
+.mass-list-item{display:flex;align-items:center;gap:10px;padding:6px 12px;font-size:12px;border-bottom:1px solid #f5f5f5}
+.mass-list-item:last-child{border-bottom:none}
+.ml-name{font-weight:600;color:#1a1a2e;flex:1}.ml-id{color:#aaa;font-size:11px}
+/* Transcript modal */
+.tr-modal-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1000;align-items:flex-start;justify-content:center;padding:20px;overflow-y:auto}
+.tr-modal-ov.open{display:flex}
+.tr-modal{background:#fff;border-radius:10px;width:100%;max-width:880px;margin:auto;box-shadow:0 20px 60px rgba(0,0,0,.3);animation:fadeUp .2s ease;flex-shrink:0}
+.tr-hdr{background:#1a1a2e;color:#fff;padding:16px 22px;border-radius:10px 10px 0 0;display:flex;align-items:flex-start;justify-content:space-between}
+.tr-hdr-title{font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px}
+.tr-hdr-src{font-size:11.5px;color:#8898cc;margin-top:5px;line-height:1.5}
+.tr-hdr-close{background:none;border:none;color:#8898cc;cursor:pointer;font-size:20px;padding:2px 6px;border-radius:4px;line-height:1;flex-shrink:0}
+.tr-hdr-close:hover{background:rgba(255,255,255,.15);color:#fff}
+.tr-match-banner{display:flex;align-items:center;gap:10px;padding:12px 20px;background:#EDFAF1;border-bottom:1.5px solid #A8DDB6;cursor:pointer;user-select:none;transition:background .15s}
+.tr-match-banner:hover{background:#ddf6e7}
+.tr-match-check{font-size:16px;color:#27A845;flex-shrink:0}
+.tr-match-txt{font-size:13px;font-weight:700;color:#145523;flex:1}
+.tr-match-arrow{font-size:12px;color:#27A845;transition:transform .22s;flex-shrink:0}
+.tr-match-arrow.up{transform:rotate(180deg)}
+.tr-pil-section{display:none;border-bottom:1.5px solid #e4e4e4;background:#fafffe}
+.tr-pil-section.open{display:block}
+.tr-pil-inner{padding:16px 20px}
+.tr-pil-title{font-size:13.5px;font-weight:700;color:#1a1a2e;margin-bottom:5px}
+.tr-pil-desc{font-size:12px;color:#888;margin-bottom:14px;line-height:1.6;max-width:820px}
+.pil-tbl{width:100%;border-collapse:collapse;font-size:12px;border:1px solid #e0e0e0;border-radius:6px;overflow:hidden;margin-bottom:10px}
+.pil-tbl th{background:#f5f6f8;padding:8px 14px;text-align:left;font-size:11px;font-weight:700;color:#777;border-bottom:1.5px solid #e4e4e4}
+.pil-tbl td{padding:9px 14px;border-bottom:1px solid #f0f0f0;vertical-align:middle}
+.pil-tbl tr:last-child td{border-bottom:none}
+.pil-tbl tr.pil-matched td{background:#F0FFF4}
+.pil-code{font-family:monospace;font-size:12px;font-weight:700;color:#1a1a2e}
+.pil-match-dot{display:inline-block;width:8px;height:8px;background:#27A845;border-radius:50%;margin-right:5px;vertical-align:middle}
+.pil-note{font-size:11px;color:#777;background:#fff;border:1px solid #e4e4e4;border-radius:5px;padding:7px 12px;display:flex;align-items:flex-start;gap:8px}
+.pil-note-swatch{width:14px;height:14px;background:#F0FFF4;border:1px solid #A8DDB6;border-radius:2px;flex-shrink:0;margin-top:1px}
+.tr-grade-section{padding:0}
+.grade-tbl{width:100%;border-collapse:collapse;font-size:12px}
+.grade-tbl th{background:#f5f6f8;padding:9px 16px;text-align:left;font-size:11px;font-weight:700;color:#777;border-bottom:1.5px solid #e4e4e4;border-top:1.5px solid #e4e4e4;position:sticky;top:0}
+.grade-tbl th:nth-last-child(2),.grade-tbl td:nth-last-child(2){text-align:center;width:80px}
+.grade-tbl th:last-child,.grade-tbl td:last-child{text-align:center;width:70px}
+.grade-tbl td{padding:9px 16px;border-bottom:1px solid #f3f4f6;vertical-align:middle}
+.grade-tbl tr:last-child td{border-bottom:none}
+.grade-tbl tr.sem-hdr td{background:#EFF6FF;color:#1D4ED8;font-size:12px;font-weight:700;padding:8px 16px}
+.grade-tbl tr.g-matched td{background:#F0FFF4}
+.g-code{font-family:monospace;font-size:12px;font-weight:700;color:#1a1a2e}
+.pil-tag{display:inline-flex;align-items:center;gap:3px;background:#EDFAF1;color:#145523;border:1px solid #A8DDB6;border-radius:4px;padding:1px 7px;font-size:10.5px;font-weight:700;margin-left:8px;white-space:nowrap}
+
+.ml-pending-wrap{margin-top:12px;padding-top:12px;border-top:1px solid #f0f0f0}
+.ml-pending-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.ml-pending-cb{width:16px;height:16px;accent-color:#1a1a2e;cursor:pointer;flex-shrink:0}
+.ml-pending-lbl{font-size:12.5px;color:#444;cursor:pointer;font-weight:600}
+.ml-pending-detail{display:none;padding:12px 14px;background:#FFF8E6;border:1.5px solid #FFD166;border-radius:7px;margin-top:6px}
+.ml-pending-detail.open{display:block}
+.ml-pending-sub{font-size:11px;font-weight:700;color:#7A4800;text-transform:uppercase;letter-spacing:.3px;margin-bottom:8px}
+select.ml-pending-sel{width:100%;padding:7px 9px;border:1.5px solid #FFD166;border-radius:5px;font-size:12.5px;font-family:inherit;background:#fff;color:#333;margin-bottom:8px}
+select.ml-pending-sel:focus{outline:none;border-color:#E8A000}
+textarea.ml-pending-ta{width:100%;padding:7px 9px;border:1.5px solid #FFD166;border-radius:5px;font-size:12px;min-height:52px;resize:vertical;font-family:inherit;background:#fff}
+textarea.ml-pending-ta:focus{outline:none;border-color:#E8A000}
+.ml-pending-other{display:none;margin-top:6px}
+.ml-pending-other.open{display:block}
+
+
+/* Basis of Decision multi-select in workflow */
+.wf-ms-wrap{position:relative}
+.wf-ms-trigger{display:flex;align-items:center;justify-content:space-between;padding:7px 9px;border:1.5px solid #ddd;border-radius:5px;background:#fff;cursor:pointer;min-height:36px;font-size:12px;color:#333;transition:border-color .15s;user-select:none;width:100%}
+.wf-ms-trigger:hover{border-color:#aaa}.wf-ms-trigger.open{border-color:#1a1a2e}
+.wf-ms-trigger-lbl{flex:1;color:#888;font-size:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.wf-ms-count{font-size:10.5px;font-weight:700;background:#1a1a2e;color:#fff;padding:1px 6px;border-radius:8px;margin-right:5px;display:none;flex-shrink:0}
+.wf-ms-arrow{font-size:9px;color:#bbb;transition:transform .2s;flex-shrink:0}
+.wf-ms-arrow.up{transform:rotate(180deg)}
+.wf-ms-dropdown{display:none;position:fixed;background:#fff;border:1.5px solid #1a1a2e;border-radius:7px;box-shadow:0 8px 28px rgba(0,0,0,.18);z-index:9997;max-height:220px;overflow-y:scroll;overscroll-behavior:contain}
+.wf-ms-dropdown.open{display:block}
+.wf-ms-opt{display:flex;align-items:flex-start;gap:8px;padding:8px 12px;cursor:pointer;transition:background .1s;border-bottom:1px solid #f5f5f5}
+.wf-ms-opt:last-child{border-bottom:none}.wf-ms-opt:hover{background:#f5f6ff}
+.wf-ms-opt input[type=checkbox]{width:14px;height:14px;accent-color:#1a1a2e;flex-shrink:0;margin-top:2px;cursor:pointer}
+.wf-ms-opt-lbl{font-size:12px;color:#333;line-height:1.4;cursor:pointer}
+.wf-ms-tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}
+.wf-ms-tag{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;background:#EFF6FF;color:#1e40af;border:1px solid #BFDBFE;border-radius:7px;font-size:11px;font-weight:600}
+.wf-ms-tag-x{cursor:pointer;opacity:.7;font-size:11px;line-height:1}.wf-ms-tag-x:hover{opacity:1}
+
+
+/* Full-width guarantee */
+html,body{width:100%;min-width:0}
+/* Equivalence Routes */
+.equiv-section{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:20px 22px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.equiv-title{font-size:13px;font-weight:700;color:#1a1a2e;margin-bottom:16px}
+.equiv-route{border:1px solid #e4e4e4;border-radius:8px;padding:16px 18px;margin-bottom:12px}
+.equiv-route:last-child{margin-bottom:0}
+.equiv-route.er-match{border-color:#A8DDB6;background:#FAFFFE}
+.equiv-route.er-partial{border-color:#FFD166;background:#FFFDF5}
+.equiv-route.er-nomatch{border-color:#e4e4e4;background:#fafafa}
+.equiv-route-hdr{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.equiv-route-num{font-size:11px;font-weight:700;color:#aaa;letter-spacing:.3px;flex-shrink:0}
+.equiv-type-tag{font-size:11.5px;font-weight:600;padding:2px 10px;border-radius:12px;border:1.5px solid;flex-shrink:0}
+.ett-formal{background:#EFF6FF;color:#1e40af;border-color:#BFDBFE}
+.ett-nonformal{background:#F3E8FF;color:#5B21B6;border-color:#C4B5FD}
+.ett-informal{background:#FFF8E6;color:#7A4800;border-color:#FFD166}
+.equiv-status{margin-left:auto;font-size:13px;font-weight:700;white-space:nowrap;flex-shrink:0}
+.es-match{color:#27A845}.es-partial{color:#E8A000}.es-nomatch{color:#DC3545}
+.equiv-criteria{font-size:13px;font-weight:600;color:#222;line-height:1.6;margin-bottom:6px}
+.equiv-reason{font-size:12.5px;color:#666;line-height:1.6}
+.equiv-partial-reason{font-size:12px;color:#E8A000;font-weight:600;margin-top:6px}
+/* Workflow — CSS grid layout (replaces wf-tbl table to fix cramped remarks) */
+.wf-grid{display:grid;grid-template-columns:150px 200px 220px 1fr 145px;gap:10px 14px;align-items:start;padding:12px 14px}
+.wf-grid-hdr{display:grid;grid-template-columns:150px 200px 220px 1fr 145px;gap:10px 14px;padding:8px 14px;background:#f9f9f9;border-bottom:1px solid #e8e8e8}
+.wf-col-lbl{font-size:11px;font-weight:700;color:#888}
+.wf-grid-hdr .wf-col-lbl{margin:0}
+textarea.wf-ta{width:100%;padding:7px 9px;border:1.5px solid #ddd;border-radius:5px;font-size:12px;min-height:80px;resize:vertical;font-family:inherit}
+textarea.wf-ta:focus{outline:none;border-color:#1a1a2e}
+/* ML Pending Review */
+.ml-pending-wrap{margin-top:0;padding:10px 14px;border-top:1px solid #f0f0f0;background:#fafafa}
+.ml-pending-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.ml-pending-cb{width:16px;height:16px;accent-color:#1a1a2e;cursor:pointer;flex-shrink:0}
+.ml-pending-lbl{font-size:12.5px;color:#444;cursor:pointer;font-weight:600}
+.ml-pending-detail{display:none;padding:12px 14px;background:#FFF8E6;border:1.5px solid #FFD166;border-radius:7px;margin-top:6px}
+.ml-pending-detail.open{display:block}
+.ml-pending-sub{font-size:11px;font-weight:700;color:#7A4800;text-transform:uppercase;letter-spacing:.3px;margin-bottom:8px}
+select.ml-pending-sel{width:100%;max-width:320px;padding:7px 9px;border:1.5px solid #FFD166;border-radius:5px;font-size:12.5px;font-family:inherit;background:#fff;color:#333;margin-bottom:8px}
+select.ml-pending-sel:focus{outline:none;border-color:#E8A000}
+textarea.ml-pending-ta{width:100%;max-width:480px;padding:7px 9px;border:1.5px solid #FFD166;border-radius:5px;font-size:12px;min-height:52px;resize:vertical;font-family:inherit;background:#fff}
+textarea.ml-pending-ta:focus{outline:none;border-color:#E8A000}
+.ml-pending-other{display:none;margin-top:6px}.ml-pending-other.open{display:block}
+
+
+/* ===== V1.3 additions ===== */
+.tooltip-info{display:inline-flex;align-items:center;justify-content:center;background:#1a1a2e;color:#fff;border-radius:50%;width:16px;height:16px;font-size:10px;font-weight:700;cursor:help;margin-left:4px;position:relative;vertical-align:middle;flex-shrink:0}
+.tooltip-info::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:#1a1a2e;color:#fff;padding:8px 11px;border-radius:6px;font-size:11px;font-weight:400;width:260px;text-align:left;line-height:1.6;box-shadow:0 4px 16px rgba(0,0,0,.28);display:none;z-index:10000;pointer-events:none;white-space:normal}
+.tooltip-info:hover::after{display:block}
+.hist-rpl-section{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:16px 18px;margin-bottom:10px}
+.hist-rpl-title{font-size:13px;font-weight:700;color:#1a1a2e;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #f0f0f0}
+.hist-rpl-card{border:1px solid #e4e4e4;border-radius:7px;padding:12px 16px;margin-bottom:8px;background:#fafafa;transition:background .12s}
+.hist-rpl-card:last-child{margin-bottom:0}
+.hist-rpl-card:hover{background:#f5f5f5}
+.hist-rpl-hdr{display:flex;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:4px}
+.hist-rpl-id{font-size:12.5px;font-weight:700;color:#1a5ca8;cursor:pointer;text-decoration:none}
+.hist-rpl-id:hover{text-decoration:underline}
+.hist-rpl-mod{font-size:11px;background:#EFF6FF;color:#1e40af;border:1px solid #BFDBFE;padding:1px 7px;border-radius:6px;font-weight:600;margin-left:6px}
+.hist-outcome-approved{font-size:12.5px;font-weight:700;color:#27A845;margin-left:auto;white-space:nowrap}
+.hist-outcome-rejected{font-size:12.5px;font-weight:700;color:#DC3545;margin-left:auto;white-space:nowrap}
+.hist-rpl-remarks{font-size:12px;color:#555;font-style:italic;margin-bottom:5px;line-height:1.55}
+.hist-rpl-date{font-size:11px;color:#bbb}
+.str-item{display:flex;align-items:flex-start;gap:8px;margin-bottom:12px;font-size:12.5px;color:#444;line-height:1.5}
+.str-item:last-child{margin-bottom:0}
+.str-chk{color:#27A845;font-weight:700;flex-shrink:0;margin-top:2px}
+.str-src{font-size:11px;color:#888;margin-top:4px;line-height:1.45;padding-left:6px;border-left:2px solid #e0e0e0}
+.val-counts-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.val-count-box{border-radius:8px;padding:16px;text-align:center;border:1.5px solid}
+.val-count-num{font-size:28px;font-weight:800;line-height:1.1}
+.val-count-lbl{font-size:12px;margin-top:4px;font-weight:600}
+.narr-expanded{display:none;margin-top:8px;font-size:12px;color:#444;line-height:1.7;background:#f0f4ff;padding:14px 16px;border-radius:6px;border:1px solid #c7d2fe}
+.narr-expand-btn{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;background:#f0f4ff;color:#1a1a2e;border:1px solid #c7d2fe;border-radius:10px;cursor:pointer;font-size:11px;font-weight:600;margin-left:8px;vertical-align:middle;transition:background .15s}
+.narr-expand-btn:hover{background:#e0e7ff}
+.doc-dl-wrap{border:1px solid #e8e8e8;border-radius:6px;overflow:hidden;background:#fff}
+.doc-dl-row{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid #f5f5f5}
+.doc-dl-row:last-child{border-bottom:none}
+.doc-dl-link{font-size:12.5px;font-weight:600;color:#1a5ca8;text-decoration:none;display:inline-flex;align-items:center;gap:7px}
+.doc-dl-link:hover{text-decoration:underline}
+.doc-dl-date{font-size:11px;color:#aaa}
+</style>
+</head>
+<body>
+<header>
+  <div style="flex:1"></div>
+  <div class="portal-title">CSM Learner Portal</div>
+  <div style="flex:1;display:flex;justify-content:flex-end;font-size:12.5px;color:#888">Welcome, Sarah Tan Wei Lin &nbsp;·&nbsp; APA</div>
+</header>
+<nav><div class="ni act">Assessments ▾</div><div class="ni">Student ▾</div><div class="ni">Report ▾</div></nav>
+
+<!-- LISTING -->
+<div id="listingView" class="page">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+    <h1 style="font-size:20px;font-weight:800;color:#1a1a2e">RPL Applications</h1>
+    <span style="font-size:11.5px;color:#aaa">Last refreshed: 11 Aug 2026, 10:07 SGT &nbsp;·&nbsp; <a style="color:#1a1a2e;font-weight:600;cursor:pointer" onclick="toast('Refreshing…','info')">Refresh ↻</a></span>
+  </div>
+  <div class="stats-row">
+    <div class="stat-card active" onclick="filterStat('all',this)"><div class="stat-icon">📋</div><div><div class="stat-num" id="cnt-all">15</div><div class="stat-lbl">Total Applications</div></div></div>
+    <div class="stat-card sc-ok" onclick="filterStat('routed',this)"><div class="stat-icon">🎓</div><div><div class="stat-num" id="cnt-routed">0</div><div class="stat-lbl">Routed to Faculty</div></div></div>
+    <div class="stat-card sc-danger" onclick="filterStat('intervention',this)"><div class="stat-icon">🔴</div><div><div class="stat-num" id="cnt-intervention">0</div><div class="stat-lbl">Needs Intervention</div></div></div>
+    <div class="stat-card sc-warn" onclick="filterStat('overdue',this)"><div class="stat-icon">⏰</div><div><div class="stat-num" id="cnt-overdue">0</div><div class="stat-lbl">Overdue</div></div></div>
+    <div class="stat-card sc-pass" onclick="filterStat('aipass',this)"><div class="stat-icon">✅</div><div><div class="stat-num" id="cnt-aipass">0</div><div class="stat-lbl">AI Pre-Assessment Pass</div></div></div>
+  </div>
+  <div class="mass-bar" id="massBar">
+    <div class="mass-bar-txt" id="massBarTxt">0 selected</div>
+    <button class="btn btn-success btn-sm" onclick="openMassApprove()">✓ Mass Approve Selected</button>
+    <button class="btn btn-ghost btn-sm" onclick="clearSelection()">✕ Clear</button>
+  </div>
+  <div class="toolbar">
+    <button class="btn btn-ghost btn-sm">⬇ Export to Excel</button>
+    <button class="btn btn-ghost btn-sm">📎 Download Attachments</button>
+    <button class="btn btn-dark btn-sm" onclick="toggleDLPanel()">⚙ Deadline &amp; Notification Settings</button>
+    <div style="margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12.5px;color:#777"><span>Term:</span><select style="padding:6px 10px;border:1.5px solid #ddd;border-radius:6px;font-size:12.5px;background:#fff;min-width:185px"><option>2025/26 Trimester 3</option><option>2025/26 Trimester 2</option></select></div>
+  </div>
+
+  <!-- Deadline Panel -->
+  <div class="dl-panel" id="dlPanel">
+    <div class="dl-tab-nav">
+      <button class="dl-tab-btn don" onclick="switchDLTab('config',this)">⚙ Configure Deadlines &amp; Notifications</button>
+      <button class="dl-tab-btn" onclick="switchDLTab('list',this)">📋 Scheduled Notifications <span id="notifCountBadge" style="background:#B82020;color:#fff;border-radius:8px;padding:1px 7px;font-size:10px;font-weight:700;margin-left:4px">4</span></button>
+    </div>
+    <div class="dl-tab-pane dtp-open" id="dlp-config">
+      <div class="dl-title">Set Stage Deadlines &amp; Email Notification Preferences</div>
+      <div class="dl-scope-row">
+        <span class="dl-scope-lbl">📌 Scope:</span>
+        <div style="display:flex;align-items:center;gap:5px"><label style="font-size:11.5px;color:#888">Year</label><select class="dl-scope-sel" id="scopeYear"><option selected>2025/26</option><option>2024/25</option></select></div>
+        <div style="display:flex;align-items:center;gap:5px"><label style="font-size:11.5px;color:#888">Trimester</label><select class="dl-scope-sel" id="scopeTri"><option>Trimester 1</option><option>Trimester 2</option><option selected>Trimester 3</option></select></div>
+        <div style="display:flex;align-items:center;gap:5px"><label style="font-size:11.5px;color:#888">Programme</label><select class="dl-scope-sel" id="scopeProg" style="min-width:220px"><option value="all">All Programmes</option><option value="CNNS">Comp. Networking &amp; Network Security</option><option value="CAS">Cloud Architecting &amp; Security</option><option value="DE">Data Engineering</option><option value="CS">Cybersecurity</option></select></div>
+      </div>
+      <div class="dl-deadlines-grid">
+        <div class="dl-sec-label">📅 Stage Deadline Dates</div>
+        <div><div class="dl-field-lbl">APA Pre-Assessment Deadline</div><div class="dl-field-sub">Last date for APA to complete pre-assessment validation</div><input type="date" class="dl-date-inp" id="dlAPA" value="2026-08-10" oninput="recalcReminders()"></div>
+        <div><div class="dl-field-lbl">Module Lead Review Deadline</div><div class="dl-field-sub">Last date for Module Lead to submit evaluation</div><input type="date" class="dl-date-inp" id="dlML" value="2026-08-17" oninput="recalcReminders()"></div>
+        <div><div class="dl-field-lbl">MC Lead Review Deadline</div><div class="dl-field-sub">Last date for MC Lead to complete review</div><input type="date" class="dl-date-inp" id="dlMCL" value="2026-08-22" oninput="recalcReminders()"></div>
+        <div><div class="dl-field-lbl">Programme Lead Decision Deadline</div><div class="dl-field-sub">Last date for Programme Lead to submit final decision</div><input type="date" class="dl-date-inp" id="dlPL" value="2026-08-29" oninput="recalcReminders()"></div>
+      </div>
+      <div style="background:#f8f9fb;border:1.5px solid #e4e4e4;border-radius:8px;padding:14px 18px;margin-bottom:18px">
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px"><div><div class="dl-field-lbl">Send reminder email</div><div class="dl-field-sub">Auto-calculated from deadline above</div></div><div style="margin-left:auto;display:flex;align-items:center;gap:8px"><input type="number" id="reminderDays" value="3" min="1" max="30" style="width:64px;padding:6px 9px;border:1.5px solid #ddd;border-radius:6px;font-size:15px;font-weight:700;color:#1a1a2e;text-align:center" oninput="recalcReminders()"/><span style="font-size:13px;color:#555;font-weight:600">days before each deadline</span></div></div>
+        <div class="dl-rem-row">
+          <div class="dl-rem-box"><div class="dl-rem-box-lbl">APA Reminder</div><div class="dl-rem-date" id="dispAPArem">07 Aug 2026</div><div class="dl-rem-sub" id="subAPArem">3 days before 10 Aug</div></div>
+          <div class="dl-rem-box"><div class="dl-rem-box-lbl">Module Lead Reminder</div><div class="dl-rem-date" id="dispMLrem">14 Aug 2026</div><div class="dl-rem-sub" id="subMLrem">3 days before 17 Aug</div></div>
+          <div class="dl-rem-box"><div class="dl-rem-box-lbl">MC Lead Reminder</div><div class="dl-rem-date" id="dispMCLrem">19 Aug 2026</div><div class="dl-rem-sub" id="subMCLrem">3 days before 22 Aug</div></div>
+          <div class="dl-rem-box"><div class="dl-rem-box-lbl">Programme Lead Reminder</div><div class="dl-rem-date" id="dispPLrem">26 Aug 2026</div><div class="dl-rem-sub" id="subPLrem">3 days before 29 Aug</div></div>
+        </div>
+      </div>
+      <div class="dl-notif-title">📬 Enable Email Reminders Per Role</div>
+      <div>
+        <div class="toggle-wrap"><label class="sw" for="togAPA"><input type="checkbox" id="togAPA" checked><div class="sw-track"><div class="sw-thumb"></div></div></label><span class="sw-lbl" onclick="document.getElementById('togAPA').click()">APA — pre-assessment validation reminders</span></div>
+        <div class="toggle-wrap"><label class="sw" for="togML"><input type="checkbox" id="togML" checked><div class="sw-track"><div class="sw-thumb"></div></div></label><span class="sw-lbl" onclick="document.getElementById('togML').click()">Module Lead — evaluation review reminders</span></div>
+        <div class="toggle-wrap"><label class="sw" for="togMCL"><input type="checkbox" id="togMCL" checked><div class="sw-track"><div class="sw-thumb"></div></div></label><span class="sw-lbl" onclick="document.getElementById('togMCL').click()">Micro-credential Lead — review reminders</span></div>
+        <div class="toggle-wrap"><label class="sw" for="togPL"><input type="checkbox" id="togPL" checked><div class="sw-track"><div class="sw-thumb"></div></div></label><span class="sw-lbl" onclick="document.getElementById('togPL').click()">Programme Lead — final decision reminders</span></div>
+      </div>
+    </div>
+    <div class="dl-tab-pane" id="dlp-list">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px"><div class="dl-title" style="margin-bottom:0">Scheduled Notifications</div><span style="font-size:11.5px;color:#aaa">Toggle to enable/disable individual reminders</span></div>
+      <div style="overflow-x:auto"><table class="notif-tbl"><thead><tr><th>Year</th><th>Trimester</th><th>Programme</th><th>Stage</th><th>Role</th><th>Reminder Date</th><th>Deadline</th><th>Enabled</th><th style="width:40px"></th></tr></thead><tbody id="notifTbody"></tbody></table><div id="notifEmpty" style="display:none;padding:32px;text-align:center;color:#ccc;font-size:12px">No notifications configured yet.</div></div>
+    </div>
+    <div class="dl-footer">
+      <button class="btn btn-dark" onclick="saveDL()">💾 Save &amp; Schedule Notifications</button>
+      <button class="btn btn-ghost" onclick="toggleDLPanel()">Close</button>
+      <span class="dl-saved" id="dlSaved" style="display:none">✓ Saved and scheduled</span>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="tbl-wrap">
+    <div class="tbl-meta"><div style="display:flex;align-items:center;gap:10px;font-size:12px;color:#888;flex-wrap:wrap"><span id="filterTagWrap"></span></div><div style="font-size:12px;color:#999" id="showingCount">Showing 15 of 15</div></div>
+    <div style="overflow-x:auto">
+      <table class="lst-tbl">
+        <thead><tr>
+          <th class="cb-col"><input type="checkbox" id="selectAllCb" onchange="toggleSelectAll(this)"></th>
+          <th style="min-width:135px">Name</th><th style="min-width:70px">RPL ID</th><th style="min-width:90px">Student ID</th><th style="min-width:65px">Term ID</th>
+          <th style="min-width:240px">Micro-Credential/Programme Component</th><th style="min-width:140px">Module</th><th style="min-width:130px">Application Status</th>
+          <th style="min-width:190px">AI Processing</th><th style="min-width:115px">AI Pre-Assessment</th><th style="min-width:165px">Credit Utilisation</th><th style="min-width:105px">Actions</th>
+        </tr></thead>
+        <tbody id="tBody"></tbody>
+      </table>
+    </div>
+    <div class="pager-bar">
+      <div class="pager-l"><button class="pgr" disabled>⟨⟨</button><button class="pgr" disabled>⟨</button><button class="pgr act">1</button><button class="pgr">⟩</button><button class="pgr">⟩⟩</button><div style="display:flex;align-items:center;gap:6px;margin-left:10px;font-size:12px;color:#777"><select style="padding:4px 7px;border:1px solid #ddd;border-radius:4px;font-size:12px"><option>100</option><option>50</option><option>25</option></select><span>per page</span></div></div>
+      <div style="font-size:12px;color:#888;font-weight:500" id="pagerTot">Total Applications: 15</div>
+    </div>
+  </div>
+</div><!-- /listingView -->
+
+<!-- REVIEW -->
+<div id="reviewView" class="page" style="display:none">
+  <div class="breadcrumb"><a onclick="showListing()">← RPL Applications</a><span>›</span><span id="reviewBreadcrumb">RPL #721 — Ashwin Dinesh</span></div>
+
+  <div class="sec-hdr"><span class="sec-num">1</span>Application Details</div>
+  <div class="card">
+    <div class="card-hdr"><div class="card-hdr-l"><span class="ch-icon">👤</span><span class="ch-title">Student Information &amp; Credit Utilisation</span></div></div>
+    <div class="card-body">
+      <div class="si-grid">
+        <div><div class="si-lbl">Student ID</div><div class="si-val" id="rv-sid"></div></div>
+        <div><div class="si-lbl">Name</div><div class="si-val" id="rv-name"></div></div>
+        <div><div class="si-lbl">Micro-Credential/Programme Component</div><div class="si-val" id="rv-prog"></div></div>
+        <div><div class="si-lbl">Module</div><div class="si-val" id="rv-cu"></div></div>
+      </div>
+      <div class="cr-row2">
+        <div><div class="si-lbl">Total Credits Utilised / Total Credits for Programme</div><div class="si-val" id="rv-cr-main"></div></div>
+        <div><div class="si-lbl">Credits Utilised / Total Credits for Micro-Credential</div><div class="si-val" id="rv-mc"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-hdr"><div class="card-hdr-l"><span class="ch-icon">📝</span><span class="ch-title">Component Remarks</span><span class="ch-sub">Written by applicant</span></div></div>
+    <table class="rm-tbl"><thead><tr><th style="width:30%">Component</th><th>Remarks</th></tr></thead><tbody id="rvRemarksTbody"></tbody></table>
+  </div>
+
+  <div class="card">
+    <div class="card-hdr"><div class="card-hdr-l"><span class="ch-icon">📂</span><span class="ch-title">Supporting Documents</span><span class="ch-sub" id="rvDocMeta"></span></div></div>
+    <div class="card-body" id="rvDocList"></div>
+  </div>
+
+  <div class="sec-hdr"><span class="sec-num">2</span>AI Pre-Assessment Validation &amp; APA Feedback</div>
+  <div id="validationSection">
+    <div id="validationCountsRow" class="val-counts-row" style="display:none"></div>
+    <div class="note-box note-blue"><strong>💡 APA Feedback Guidance:</strong> One overall feedback per check (E1/E2/E3). Both 👍 and 👎 open the form — select categories, add notes, then save.</div>
+    <div class="card">
+      <div class="card-hdr"><div class="card-hdr-l"><span class="ch-icon">🤖</span><span class="ch-title">Validation Checks</span></div><span style="font-size:11px;color:#bbb">Generated 11 Aug 2026, 09:30 SGT</span></div>
+      <div class="tab-nav">
+        <button class="tab-btn ton" id="tab-ct-btn" onclick="switchTab('ct',this)">E1 — File Corruption &amp; Tampering</button>
+        <button class="tab-btn" id="tab-rl-btn" onclick="switchTab('rl',this)">E2 — Readability</button>
+        <button class="tab-btn" id="tab-id-btn" onclick="switchTab('id',this)">E3 — Identity Match</button><button class="tab-btn" id="tab-dv-btn" onclick="switchTab('dv',this)">E4 — Document Validity</button>
+      </div>
+      <div id="tab-ct" class="tab-pane top">
+        <div class="tab-leg">Pass = file intact &nbsp;·&nbsp; Warning = extension mismatch &nbsp;·&nbsp; Fail = corrupted</div>
+        <table class="vtbl" id="tbl-ct"></table>
+        <div class="fb-sec"><div class="fb-hdr"><div><div class="fb-title">🗒 APA Feedback — E1: File Corruption &amp; Tampering</div><div class="fb-hint">Both 👍 and 👎 open the form.</div></div><div class="fb-thumb-grp"><div class="fb-tb" id="fbtb-ct-up" onclick="setApaThumb('ct','up')">👍</div><div class="fb-tb" id="fbtb-ct-dn" onclick="setApaThumb('ct','down')">👎</div></div></div>
+          <div class="fb-form" id="fbform-ct"><div style="margin-bottom:8px" id="fblabel-ct"></div>
+            <div class="fb-grid">
+              <div><div class="fb-lbl">Feedback Categories</div>
+                <div class="ms-wrap" id="msw-ct"><div class="ms-trigger" onclick="toggleMS('msw-ct',event)"><span class="ms-trigger-lbl" id="mstl-ct">— Select categories —</span><div style="display:flex;align-items:center;gap:6px"><span class="ms-trigger-count" id="mstc-ct">0</span><span class="ms-arrow" id="msarr-ct">▼</span></div></div>
+                  <div class="ms-dropdown" id="msd-ct">
+                    <label class="ms-opt"><input type="checkbox" value="Confirmed Accurate — No Issues" onchange="msChanged('ct')"><span class="ms-opt-lbl">Confirmed Accurate — No Issues</span></label>
+                    <label class="ms-opt"><input type="checkbox" value="Confirmed with Minor Note" onchange="msChanged('ct')"><span class="ms-opt-lbl">Confirmed with Minor Note</span></label>
+                    <label class="ms-opt"><input type="checkbox" value="False Positive — File is Genuine" onchange="msChanged('ct')"><span class="ms-opt-lbl">False Positive — File is Genuine</span></label>
+                    <label class="ms-opt"><input type="checkbox" value="Confirmed — File Corrupted" onchange="msChanged('ct')"><span class="ms-opt-lbl">Confirmed — File Corrupted</span></label>
+                    <label class="ms-opt"><input type="checkbox" value="Confirmed — Certificate Tampered" onchange="msChanged('ct')"><span class="ms-opt-lbl">Confirmed — Certificate Tampered</span></label>
+                    <label class="ms-opt"><input type="checkbox" value="Manually Verified as Acceptable" onchange="msChanged('ct')"><span class="ms-opt-lbl">Manually Verified as Acceptable</span></label>
+                    <label class="ms-opt"><input type="checkbox" value="Cannot Verify — Escalate" onchange="msChanged('ct')"><span class="ms-opt-lbl">Cannot Verify — Escalate</span></label>
+                    <label class="ms-opt"><input type="checkbox" value="Other" onchange="msChanged('ct')"><span class="ms-opt-lbl">Other</span></label>
+                  </div>
+                </div><div class="ms-tags" id="mstags-ct"></div>
+              </div>
+              <div><div class="fb-lbl">Notes</div><textarea class="fb-ta" id="fbnote-ct" placeholder="Note which document you are commenting on…"></textarea></div>
+            </div>
+            <div class="fb-save-row"><button class="btn btn-primary btn-sm" onclick="saveApafb('ct')">💾 Save Feedback</button><span class="fb-saved-msg" id="fbsaved-ct"></span></div>
+          </div>
+        </div>
+      </div>
+      <div id="tab-rl" class="tab-pane">
+        <div class="tab-leg">Pass = text extracted &nbsp;·&nbsp; Warning = OCR partial &nbsp;·&nbsp; Fail = no content</div>
+        
+        <table class="vtbl" id="tbl-rl" style="margin-top:4px"></table>
+        <div class="fb-sec"><div class="fb-hdr"><div><div class="fb-title">🗒 APA Feedback — E2: Readability &amp; Completeness</div><div class="fb-hint">Both 👍 and 👎 open the form.</div></div><div class="fb-thumb-grp"><div class="fb-tb" id="fbtb-rl-up" onclick="setApaThumb('rl','up')">👍</div><div class="fb-tb" id="fbtb-rl-dn" onclick="setApaThumb('rl','down')">👎</div></div></div>
+          <div class="fb-form" id="fbform-rl"><div style="margin-bottom:8px" id="fblabel-rl"></div>
+            <div class="fb-grid">
+              <div><div class="fb-lbl">Feedback Categories</div>
+                <div class="ms-wrap" id="msw-rl"><div class="ms-trigger" onclick="toggleMS('msw-rl',event)"><span class="ms-trigger-lbl" id="mstl-rl">— Select categories —</span><div style="display:flex;align-items:center;gap:6px"><span class="ms-trigger-count" id="mstc-rl">0</span><span class="ms-arrow" id="msarr-rl">▼</span></div></div>
+                  <div class="ms-dropdown" id="msd-rl">
+                    <label class="ms-opt"><input type="checkbox" value="Confirmed Accurate — No Issues" onchange="msChanged('rl')"><span class="ms-opt-lbl">Confirmed Accurate — No Issues</span></label>
+                    <label class="ms-opt"><input type="checkbox" value="Confirmed with Minor Note" onchange="msChanged('rl')"><span class="ms-opt-lbl">Confirmed with Minor Note</span></label>
+                    <label class="ms-opt"><input type="checkbox" value="False Positive — File is Readable" onchange="msChanged('rl')"><span class="ms-opt-lbl">False Positive — File is Readable</span></label>
+                    <label class="ms-opt"><input type="checkbox" value="Confirmed — File Unreadable" onchange="msChanged('rl')"><span class="ms-opt-lbl">Confirmed — File Unreadable</span></label>
+                    <label class="ms-opt"><input type="checkbox" value="Completeness Override — APA Accepts Partial" onchange="msChanged('rl')"><span class="ms-opt-lbl">Completeness Override — APA Accepts Partial</span></label>
+                    <label class="ms-opt"><input type="checkbox" value="File Already Resubmitted by Student" onchange="msChanged('rl')"><span class="ms-opt-lbl">File Already Resubmitted by Student</span></label>
+                    <label class="ms-opt"><input type="checkbox" value="Cannot Verify — Escalate" onchange="msChanged('rl')"><span class="ms-opt-lbl">Cannot Verify — Escalate</span></label>
+                    <label class="ms-opt"><input type="checkbox" value="Other" onchange="msChanged('rl')"><span class="ms-opt-lbl">Other</span></label>
+                  </div>
+                </div><div class="ms-tags" id="mstags-rl"></div>
+              </div>
+              <div><div class="fb-lbl">Notes</div><textarea class="fb-ta" id="fbnote-rl" placeholder="Note which document(s) you are commenting on…"></textarea></div>
+            </div>
+            <div class="fb-save-row"><button class="btn btn-primary btn-sm" onclick="saveApafb('rl')">💾 Save Feedback</button><span class="fb-saved-msg" id="fbsaved-rl"></span></div>
+          </div>
+        </div>
+      </div>
+      <div id="tab-id" class="tab-pane">
+        <div class="tab-leg">Pass = full name found &nbsp;·&nbsp; Warning = partial match &nbsp;·&nbsp; Fail = zero tokens</div>
+        <div class="note-box note-blue" style="margin:10px 18px 0">System record name: <strong id="rv-id-name"></strong> &nbsp;(<span id="rv-id-sid"></span>)</div>
+        <table class="vtbl" id="tbl-id" style="margin-top:8px"></table>
+        <div class="fb-sec"><div class="fb-hdr"><div><div class="fb-title">🗒 APA Feedback — E3: Identity Match</div><div class="fb-hint">Both 👍 and 👎 open the form.</div></div><div class="fb-thumb-grp"><div class="fb-tb" id="fbtb-id-up" onclick="setApaThumb('id','up')">👍</div><div class="fb-tb" id="fbtb-id-dn" onclick="setApaThumb('id','down')">👎</div></div></div>
+          <div class="fb-form" id="fbform-id"><div style="margin-bottom:8px" id="fblabel-id"></div>
+            <div class="fb-grid">
+              <div><div class="fb-lbl">Feedback Categories</div>
+                <div class="ms-wrap" id="msw-id"><div class="ms-trigger" onclick="toggleMS('msw-id',event)"><span class="ms-trigger-lbl" id="mstl-id">— Select categories —</span><div style="display:flex;align-items:center;gap:6px"><span class="ms-trigger-count" id="mstc-id">0</span><span class="ms-arrow" id="msarr-id">▼</span></div></div>
+                  <div class="ms-dropdown" id="msd-id">
+                    <label class="ms-opt"><input type="checkbox" value="Confirmed Accurate — No Issues" onchange="msChanged('id')"><span class="ms-opt-lbl">Confirmed Accurate — No Issues</span></label>
+                    <label class="ms-opt"><input type="checkbox" value="Identity Confirmed — Acceptable Variation" onchange="msChanged('id')"><span class="ms-opt-lbl">Identity Confirmed — Acceptable Variation</span></label>
+                    <label class="ms-opt"><input type="checkbox" value="Manually Verified Match" onchange="msChanged('id')"><span class="ms-opt-lbl">Manually Verified Match</span></label>
+                    <label class="ms-opt"><input type="checkbox" value="Identity Mismatch Confirmed" onchange="msChanged('id')"><span class="ms-opt-lbl">Identity Mismatch Confirmed</span></label>
+                    <label class="ms-opt"><input type="checkbox" value="Name Format Issue (maiden name / initials)" onchange="msChanged('id')"><span class="ms-opt-lbl">Name Format Issue (maiden name / initials)</span></label>
+                    <label class="ms-opt"><input type="checkbox" value="Cannot Verify — Escalate" onchange="msChanged('id')"><span class="ms-opt-lbl">Cannot Verify — Escalate</span></label>
+                    <label class="ms-opt"><input type="checkbox" value="Other" onchange="msChanged('id')"><span class="ms-opt-lbl">Other</span></label>
+                  </div>
+                </div><div class="ms-tags" id="mstags-id"></div>
+              </div>
+              <div><div class="fb-lbl">Notes</div><textarea class="fb-ta" id="fbnote-id" placeholder="State which document and your finding…"></textarea></div>
+            </div>
+            <div class="fb-save-row"><button class="btn btn-primary btn-sm" onclick="saveApafb('id')">💾 Save Feedback</button><span class="fb-saved-msg" id="fbsaved-id"></span></div>
+          </div>
+        </div>
+      </div>
+      <div id="tab-dv" class="tab-pane">
+        <div class="tab-leg">Pass = within validity window &nbsp;&middot;&nbsp; Warning = no date / unknown &nbsp;&middot;&nbsp; Fail = expired or exceeds 5-year validity window</div>
+        <table class="vtbl" id="tbl-dv"></table>
+        <div class="fb-sec"><div class="fb-hdr"><div><div class="fb-title">&#x1F5D2; APA Feedback &mdash; E4: Document Validity</div><div class="fb-hint">Both &#x1F44D; and &#x1F44E; open the form.</div></div><div class="fb-thumb-grp"><div class="fb-tb" id="fbtb-dv-up" onclick="setApaThumb('dv','up')">&#x1F44D;</div><div class="fb-tb" id="fbtb-dv-dn" onclick="setApaThumb('dv','down')">&#x1F44E;</div></div></div>
+          <div class="fb-form" id="fbform-dv"><div style="margin-bottom:8px" id="fblabel-dv"></div>
+            <div class="fb-grid">
+              <div><div class="fb-lbl">Feedback Categories</div>
+                <div class="ms-wrap" id="msw-dv"><div class="ms-trigger" onclick="toggleMS('msw-dv',event)"><span class="ms-trigger-lbl" id="mstl-dv">&mdash; Select categories &mdash;</span><div style="display:flex;align-items:center;gap:6px"><span class="ms-trigger-count" id="mstc-dv">0</span><span class="ms-arrow" id="msarr-dv">&#9660;</span></div></div>
+                  <div class="ms-dropdown" id="msd-dv">
+                    <label class="ms-opt"><input type="checkbox" value="Confirmed Valid - Within Validity Window" onchange="msChanged('dv')"><span class="ms-opt-lbl">Confirmed Valid &mdash; Within Validity Window</span></label>
+                    <label class="ms-opt"><input type="checkbox" value="Confirmed Expired - Exceeds 5-Year Window" onchange="msChanged('dv')"><span class="ms-opt-lbl">Confirmed Expired &mdash; Exceeds 5-Year Window</span></label>
+                    <label class="ms-opt"><input type="checkbox" value="False Positive - Document Recently Renewed" onchange="msChanged('dv')"><span class="ms-opt-lbl">False Positive &mdash; Document Recently Renewed</span></label>
+                    <label class="ms-opt"><input type="checkbox" value="Manually Verified as Current" onchange="msChanged('dv')"><span class="ms-opt-lbl">Manually Verified as Current</span></label>
+                    <label class="ms-opt"><input type="checkbox" value="Validity Not Applicable for Document Type" onchange="msChanged('dv')"><span class="ms-opt-lbl">Validity Not Applicable for Document Type</span></label>
+                    <label class="ms-opt"><input type="checkbox" value="Request Student Resubmission" onchange="msChanged('dv')"><span class="ms-opt-lbl">Request Student Resubmission</span></label>
+                    <label class="ms-opt"><input type="checkbox" value="Cannot Verify - Escalate" onchange="msChanged('dv')"><span class="ms-opt-lbl">Cannot Verify &mdash; Escalate</span></label>
+                    <label class="ms-opt"><input type="checkbox" value="Other" onchange="msChanged('dv')"><span class="ms-opt-lbl">Other</span></label>
+                  </div>
+                </div><div class="ms-tags" id="mstags-dv"></div>
+              </div>
+              <div><div class="fb-lbl">Notes</div><textarea class="fb-ta" id="fbnote-dv" placeholder="Note which document(s) you are commenting on&hellip;"></textarea></div>
+            </div>
+            <div class="fb-save-row"><button class="btn btn-primary btn-sm" onclick="saveApafb('dv')">&#x1F4BE; Save Feedback</button><span class="fb-saved-msg" id="fbsaved-dv"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div><!-- /validationSection -->
+
+  <div class="sec-hdr"><span class="sec-num">3</span>AI Evaluation Output &amp; Faculty Reviewer Feedback</div>
+  <div id="aiEvalSection"></div>
+  <div class="sec-hdr"><span class="sec-num">4</span>Review Workflow</div>
+  <div id="workflowSection"></div>
+</div>
+
+<!-- Transcript Modal -->
+<div class="tr-modal-ov" id="transcriptModal" onclick="closeTranscriptModal(event)">
+  <div class="tr-modal" onclick="event.stopPropagation()">
+    <div class="tr-hdr"><div style="flex:1;min-width:0"><div class="tr-hdr-title">📄 Transcript Grade Extraction</div><div class="tr-hdr-src" id="trSrc"></div></div><button class="tr-hdr-close" onclick="closeTranscriptModal()">✕</button></div>
+    <div class="tr-match-banner" id="trMatchBanner" onclick="togglePIL()"><span class="tr-match-check">✓</span><span class="tr-match-txt" id="trMatchTxt">Loading...</span><span class="tr-match-arrow" id="trMatchArrow">▾</span></div>
+    <div class="tr-pil-section" id="trPILSection">
+      <div class="tr-pil-inner"><div class="tr-pil-title">Pre-Identified List (PIL) — Exemption-Eligible Modules</div><div class="tr-pil-desc" id="trPILDesc"></div>
+        <table class="pil-tbl"><thead><tr><th style="width:130px">Module Code</th><th>Module Name</th><th>Eligible to Exempt</th></tr></thead><tbody id="trPILTbody"></tbody></table>
+        <div class="pil-note" id="trPILNote"><div class="pil-note-swatch"></div><span></span></div>
+      </div>
+    </div>
+    <div class="tr-grade-section"><table class="grade-tbl"><thead><tr><th style="width:130px">Module Code</th><th>Module Name</th><th>Credits</th><th>Grade</th></tr></thead><tbody id="trGradeTbody"></tbody></table></div>
+  </div>
+</div>
+
+<!-- Reject Modal -->
+<div class="modal-ov" id="rejectModal" onclick="closeModal('rejectModal')">
+  <div class="modal" style="max-width:480px" onclick="event.stopPropagation()">
+    <div class="modal-hdr"><div><div class="modal-title">Reject Application</div><div class="modal-sub" id="rejectModalSub"></div></div><button class="modal-close" onclick="closeModal('rejectModal')">✕</button></div>
+    <div class="modal-body"><label class="field-lbl">Rejection Reason *</label><select class="field-sel" id="rejectReason"><option value="">— Select reason —</option><option>Insufficient evidence submitted</option><option>Evidence does not meet CU requirements</option><option>File integrity issues</option><option>Evidence does not demonstrate competency</option><option>Other</option></select><label class="field-lbl">Additional Remarks</label><textarea class="field-ta" id="rejectRemarks" placeholder="Provide details to the applicant…"></textarea></div>
+    <div class="modal-foot"><button class="btn btn-danger" onclick="saveReject()">✕ Confirm Rejection</button><button class="btn btn-ghost" onclick="closeModal('rejectModal')">Cancel</button></div>
+  </div>
+</div>
+<!-- Mass Approve Modal -->
+<div class="modal-ov" id="massModal" onclick="closeModal('massModal')">
+  <div class="modal" style="max-width:500px" onclick="event.stopPropagation()">
+    <div class="modal-hdr"><div><div class="modal-title">Mass Approve — AI Pre-Assessment Pass</div><div class="modal-sub" id="massModalSub"></div></div><button class="modal-close" onclick="closeModal('massModal')">✕</button></div>
+    <div class="modal-body"><div class="note-box note-blue" style="margin-bottom:12px"><strong>These applications passed AI Pre-Assessment.</strong> Approving will route them to the Module Lead for review.</div><div class="mass-list" id="massModalList"></div><label class="field-lbl">APA Remarks — Optional</label><textarea class="field-ta" id="massRemarks" placeholder="e.g. All documents verified. Proceeding to faculty review."></textarea></div>
+    <div class="modal-foot"><button class="btn btn-success" onclick="confirmMassApprove()">✓ Approve All &amp; Route to Faculty</button><button class="btn btn-ghost" onclick="closeModal('massModal')">Cancel</button></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ════════════════════════════════════
+   DATA
+════════════════════════════════════ */
+const PROG_DATA={
+  'Computer Networking and Network Security':{total:180,exemptionCap:90},
+  'Cloud Architecting and Security':{total:180,exemptionCap:90},
+  'Data Engineering':{total:200,exemptionCap:100},
+  'Cybersecurity':{total:210,exemptionCap:105}
+};
+const AI_ERRORS={
+  722:'Error — Document unreadable after multiple processing attempts',
+  2229:'Error — Validation service timeout. Please retry.',
+  2301:'Error — File format not supported (encrypted PDF)',
+  2415:'Error — Unable to extract text from scanned image documents'
+};
+const TODAY_SIM=new Date('2026-08-11');
+const STAGE_DL={'APA Review':new Date('2026-08-10'),'ML Review':new Date('2026-08-17'),'MCL Review':new Date('2026-08-22')};
+
+/* ──────────────────────────────────────────────────────
+   APPS ARRAY
+   Order: #721 Ashwin, #2344 David (2nd), #871 Lee Wei Ming, …
+   #722 Raj Kumar moved to position 9
+   #2430 Ho Jian Xiang → ML Review
+   #2344 David Lim Kah Wai → 2nd, PL Approved (stays)
+────────────────────────────────────────────────────── */
+const APPS=[
+  {id:721, name:'Ashwin Dinesh',       sid:'S20221001',term:2330,prog:'Computer Networking and Network Security',mc:'Computer Networking',       status:'APA Review',   aiStatus:'Completed',  progUsed:92, mcUsed:6, mcMax:9},
+  /* David Lim Kah Wai swapped to position 2 */
+  {id:2344,name:'David Lim Kah Wai',   sid:'S20221010',term:2330,prog:'Data Engineering',                        mc:'Data Pipeline Design',      status:'PL Approved',  aiStatus:'Completed',  progUsed:12, mcUsed:0, mcMax:9},
+  {id:871, name:'Lee Wei Ming',        sid:'S20221003',term:2330,prog:'Computer Networking and Network Security',mc:'Computer Networking',       status:'APA Review',   aiStatus:'Completed',  progUsed:12, mcUsed:0, mcMax:9},
+  {id:897, name:'Priya Sharma',        sid:'S20221004',term:2330,prog:'Computer Networking and Network Security',mc:'Computer Networking',       status:'APA Review',   aiStatus:'In-progress',progUsed:18, mcUsed:6, mcMax:9},
+  {id:2224,name:'Chen Jun Hao',        sid:'S20221005',term:2330,prog:'Cloud Architecting and Security',         mc:'Cloud Computing Foundation',status:'APA Review',   aiStatus:'Completed',  progUsed:6,  mcUsed:0, mcMax:9},
+  {id:2229,name:'Sarah Lim Mei Yi',    sid:'S20221006',term:2330,prog:'Cloud Architecting and Security',         mc:'Cloud Computing Foundation',status:'APA Review',   aiStatus:'Error',      progUsed:90, mcUsed:6, mcMax:9},
+  {id:2233,name:'Muhammad Faizal',     sid:'S20221007',term:2330,prog:'Cloud Architecting and Security',         mc:'Cloud Computing Foundation',status:'APA Review',   aiStatus:'Completed',  progUsed:12, mcUsed:0, mcMax:9},
+  {id:2275,name:'Tan Beng Huat',       sid:'S20221008',term:2330,prog:'Cloud Architecting and Security',         mc:'Cloud Computing',           status:'APA Review',   aiStatus:'In-progress',progUsed:40, mcUsed:4, mcMax:6},
+  {id:2301,name:'Nurul Huda Bte Amin', sid:'S20221009',term:2330,prog:'Cloud Architecting and Security',         mc:'Cloud Security',            status:'APA Review',   aiStatus:'Error',      progUsed:6,  mcUsed:0, mcMax:6},
+  /* Raj Kumar moved to position 10 */
+  {id:722, name:'Raj Kumar',           sid:'S20221002',term:2330,prog:'Computer Networking and Network Security',mc:'Network Security',           status:'APA Review',   aiStatus:'Error',      progUsed:95, mcUsed:0, mcMax:9},
+  {id:2378,name:'Siti Rahayu',         sid:'S20221011',term:2330,prog:'Data Engineering',                        mc:'Data Modelling',            status:'APA Review',   aiStatus:'In-progress',progUsed:24, mcUsed:6, mcMax:9},
+  {id:2401,name:'Kevin Ong Wei Jie',   sid:'S20221012',term:2330,prog:'Cybersecurity',                           mc:'Threat Analysis',           status:'ML Review',    aiStatus:'Completed',  progUsed:6,  mcUsed:0, mcMax:6},
+  {id:2415,name:'Amirah Binte Zaid',   sid:'S20221013',term:2330,prog:'Cybersecurity',                           mc:'Penetration Testing',       status:'APA Review',   aiStatus:'Error',      progUsed:110,mcUsed:0, mcMax:9},
+  /* Ho Jian Xiang changed to ML Review */
+  {id:2430,name:'Ho Jian Xiang',       sid:'S20221014',term:2330,prog:'Cybersecurity',                           mc:'Network Defence',           status:'ML Review',    aiStatus:'Completed',  progUsed:6,  mcUsed:0, mcMax:6},
+  {id:2455,name:'Wong Siew Ling',      sid:'S20221015',term:2330,prog:'Data Engineering',                        mc:'Big Data Analytics',        status:'APA Review',   aiStatus:'In-progress',progUsed:36, mcUsed:6, mcMax:9}
+];
+
+const BDG={pass:`<span class="bd bp">✓ Pass</span>`,warn:`<span class="bd bw">⚠ Warning</span>`,fail:`<span class="bd bf">✕ Fail</span>`};
+
+let NOTIF_CONFIGS=[
+  {id:1,year:'2025/26',tri:'Trimester 3',prog:'All Programmes',stage:'APA Pre-Assessment',    role:'APA',           reminderDate:'2026-08-07',deadline:'2026-08-10',enabled:true},
+  {id:2,year:'2025/26',tri:'Trimester 3',prog:'All Programmes',stage:'Module Lead Review',    role:'Module Lead',   reminderDate:'2026-08-14',deadline:'2026-08-17',enabled:true},
+  {id:3,year:'2025/26',tri:'Trimester 3',prog:'All Programmes',stage:'MC Lead Review',        role:'MC Lead',       reminderDate:'2026-08-19',deadline:'2026-08-22',enabled:true},
+  {id:4,year:'2025/26',tri:'Trimester 3',prog:'All Programmes',stage:'Programme Lead Decision',role:'Programme Lead',reminderDate:'2026-08-26',deadline:'2026-08-29',enabled:false}
+];
+
+
+/* ════════════════════════════════════
+   VALIDITY DATA (E4 – Document Validity)
+════════════════════════════════════ */
+const VALIDITY_DATA={
+  721:{rows:[
+    {ref:'Doc 1',file:'Resume_AshwinDinesh.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">&#10003; Resume submitted Oct 2024. No time-based expiry applicable for resume documents. Within validity window.</span>'},
+    {ref:'Doc 2',file:'StarHub_Employment_Letter.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">&#10003; Employment letter dated Oct 2024. Within the 5-year validity window.</span>'},
+    {ref:'Doc 3',file:'CCNA_Certificate.png',b1:'fail',cls:'vf',msg:'<strong style="color:#6E1219">&#10005; Certificate issued 2018. As of Oct 2024, this document is approximately 6 years old and exceeds the 5-year validity window. Cisco CCNA certifications also require 3-year recertification cycles. This expired certification cannot be accepted as evidence of current competency.</strong>'},
+    {ref:'Doc 4',file:'NTU_Transcript_AshwinDinesh.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">&#10003; Academic transcript awarded Jun 2022. Within the 5-year validity window as of Oct 2024.</span>'}
+  ]},
+  2344:{rows:[
+    {ref:'Doc 1',file:'Resume_DavidLimKahWai.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">&#10003; Resume submitted Jan 2025. No time-based expiry applicable for resume documents. Within validity window.</span>'},
+    {ref:'Doc 2',file:'AWS_DataAnalytics_Certificate.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">&#10003; AWS Certified Data Analytics Specialty — Issued Jan 2024, Valid until Jan 2027. Digitally verified. Within the 5-year validity window.</span>'},
+    {ref:'Doc 3',file:'Grab_Employment_Verification.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">&#10003; Employment letter confirms tenure from Jun 2021 to present (as of Jan 2025). Within the 5-year validity window.</span>'},
+    {ref:'Doc 4',file:'NTU_CompSci_Transcript.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">&#10003; Academic transcript awarded Jun 2023. Within the 5-year validity window as of Jan 2025.</span>'}
+  ]},
+  2224:{rows:[
+    {ref:'Doc 1',file:'Resume_ChenJunHao.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">&#10003; Resume submitted Nov 2024. No time-based expiry applicable for resume documents. Within validity window.</span>'},
+    {ref:'Doc 2',file:'AWS_Developer_Certificate.jpeg',b1:'warn',cls:'vw',msg:'<strong>Validity &middot; Partial OCR</strong> Issue/completion date could not be fully determined from JPEG format. Estimated date is uncertain. Manual verification required to confirm whether the certificate is within the 5-year validity window.'},
+    {ref:'Doc 3',file:'NTU_Academic_Transcript_2023.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">&#10003; Academic transcript awarded Jun 2023. Within the 5-year validity window as of Nov 2024.</span>'},
+    {ref:'Doc 4',file:'Reference_Letter_Manager.pdf',b1:'warn',cls:'vw',msg:'<strong>Validity &middot; Unreadable</strong> File is corrupted and cannot be opened. Validity check cannot be performed. Document must be resubmitted before validity can be assessed.'}
+  ]}
+};
+/* ════════════════════════════════════
+   HISTORICAL RPL OUTCOMES
+════════════════════════════════════ */
+const HISTORICAL_OUTCOMES={
+  721:[
+    {id:28056,module:'ICT-NET-01',outcome:'Approved',remarks:'RPL in-line with CUL recommendation. Applicant held a valid AWS Certified Cloud Practitioner alongside relevant network operations work experience.',date:'18 Aug 2026'},
+    {id:82860,module:'ICT-NET-01',outcome:'Rejected',remarks:'No relevant networking certifications found. Portfolio projects referenced were not at enterprise networking level and could not be counted.',date:'18 Aug 2026'},
+    {id:93780,module:'ICT-NET-01',outcome:'Rejected',remarks:'Self-learning projects and courses from Temasek Polytechnic. Not aligned with enterprise networking requirements in the module profile.',date:'18 Aug 2026'}
+  ],
+  2344:[
+    {id:11204,module:'ICT-DE-01',outcome:'Approved',remarks:'Strong evidence of scalable data pipeline design with production-grade experience at a major technology company. AWS certification current and relevant.',date:'12 Mar 2026'},
+    {id:19876,module:'ICT-DE-01',outcome:'Approved',remarks:'AWS certified with demonstrated Kafka and Spark proficiency. Production pipeline experience at relevant scale substantiated all three CU learning outcomes.',date:'12 Mar 2026'},
+    {id:22145,module:'ICT-DE-01',outcome:'Rejected',remarks:'Academic project evidence was insufficient. No production-grade pipeline work demonstrated. Professional certifications submitted had expired.',date:'12 Mar 2026'}
+  ],
+  2224:[
+    {id:15302,module:'ICT2503C',outcome:'Approved',remarks:'Strong DevOps and Agile experience backed by professional certifications and verifiable work history spanning all three learning outcomes.',date:'05 May 2026'},
+    {id:18799,module:'ICT2503C',outcome:'Rejected',remarks:'No formal Lean UX evidence submitted. Agile experience alone was insufficient to meet the full module competency requirements.',date:'05 May 2026'},
+    {id:31450,module:'ICT2503C',outcome:'Approved',remarks:'UX portfolio with iterative design evidence accepted alongside Agile and DevOps documentation from professional role.',date:'05 May 2026'}
+  ]
+};
+/* ════════════════════════════════════
+   STRENGTHS WITH SOURCES
+════════════════════════════════════ */
+const STRENGTHS_SOURCES={
+  721:[
+    {text:'Valid CCNA certification demonstrating foundational networking knowledge',src:'CCNA_Certificate.png — Certificate header confirms Cisco Certified Network Associate credential, p.1'},
+    {text:'Professional experience at Starhub (major telco) in a network operations capacity',src:'StarHub_Employment_Letter.pdf — "Ashwin has contributed to our network operations team, assisting with day-to-day infrastructure management", p.1'},
+    {text:'Academic transcript confirms networking modules completed with above-average grades',src:'NTU_Transcript_AshwinDinesh.pdf — Computer Networks (A), Network Administration (A\u2212), Routing & Switching (B+), pp.2\u20133'},
+    {text:'Resume demonstrates familiarity with TCP/IP protocols and network monitoring',src:'Resume_AshwinDinesh.pdf — "Network administration responsibilities including monitoring and maintaining network infrastructure at Starhub operations centre", p.2'}
+  ],
+  2344:[
+    {text:'Production-scale pipeline experience (2M events/min) at Grab \u2014 strong, quantified evidence for LO1 (pipeline design)',src:'Resume_DavidLimKahWai.pdf — "Led design and implementation of real-time ingestion pipeline processing 2M+ events/minute using Apache Kafka and Apache Spark Streaming", p.1'},
+    {text:'Great Expectations and Confluent Schema Registry implementation directly evidences LO2 (data quality & schema management)',src:'Resume_DavidLimKahWai.pdf — "Introduced Great Expectations data quality framework across 14 upstream data sources, reducing data issues by 60%", p.2'},
+    {text:'AWS Redshift migration with measurable outcome (query latency 4h \u2192 15min) directly evidences LO3 (cloud infrastructure)',src:'Resume_DavidLimKahWai.pdf — "Led AWS Redshift migration from legacy on-premises DWH. Reduced query latency from 4\u20136 hours to <15 minutes for 90% of standard analytical queries", p.2'},
+    {text:'Valid AWS Certified Data Analytics Specialty certification \u2014 issued Jan 2024, within 5-year validity window',src:'AWS_DataAnalytics_Certificate.pdf — "AWS Certified Data Analytics \u2013 Specialty. Issued: Jan 2024. Valid until: Jan 2027.", p.1'},
+    {text:'Strong academic foundation \u2014 Computer Science degree from NTU with relevant data and systems modules',src:'NTU_CompSci_Transcript.pdf — Multiple relevant CS and data engineering modules with A and A\u2212 grades, pp.1\u20133'}
+  ],
+  2224:[
+    {text:'Active JIRA usage for Agile sprint management in professional data engineering role \u2014 directly evidences LO1',src:'Resume_ChenJunHao.pdf — "Participate in bi-weekly sprint planning using JIRA; manage backlog, track deliverables, and facilitate retrospectives with the engineering team", p.1'},
+    {text:'Ansible and UV deployment automation documented in resume \u2014 directly evidences LO2 DevOps practice',src:'Resume_ChenJunHao.pdf — "Deploy environments using Ansible playbooks on VM infrastructure; automate Python script pipelines using UV internal tooling for CI/CD workflows", p.2'},
+    {text:'Academic grades: A in Agile Software Development, B+ in HCI',src:'NTU_Academic_Transcript_2023.pdf — "Agile Software Development (CSC3201) \u2014 A \xb7 Human-Computer Interaction (CSC2301) \u2014 B+", p.1'},
+    {text:'Iterative MVP development with client feedback cycles supports LO3 Lean UX claim',src:'Resume_ChenJunHao.pdf / Applicant Remarks \u2014 "applied Lean UX principles during final year diploma project; developed MVP through rapid prototype-feedback cycles with external client"'}
+  ]
+};
+/* ════════════════════════════════════
+   TRANSCRIPT DATA
+════════════════════════════════════ */
+const TRANSCRIPT_DATA={
+  721:{
+    file:'NTU_Transcript_AshwinDinesh.pdf',institution:'Nanyang Technological University (NTU)',
+    qualification:'Bachelor of Engineering (Computer Engineering)',period:'Jul 2019 – Jun 2022',
+    totalModules:24,matchCount:6,matchLabel:'Computer Networking',
+    pil:[
+      {code:'CN101',name:'Introduction to Computer Networks',   cu:'ICT-NET-01 — Computer Networking',matched:true},
+      {code:'CN102',name:'Network Protocols & Standards',       cu:'ICT-NET-01 — Computer Networking',matched:true},
+      {code:'CN201',name:'Network Security Fundamentals',       cu:'ICT-NET-02 — Network Security',   matched:true},
+      {code:'CN202',name:'Routing and Switching Technologies',  cu:'ICT-NET-01 — Computer Networking',matched:true},
+      {code:'CN301',name:'Network Administration & Management', cu:'ICT-NET-01 — Computer Networking',matched:true},
+      {code:'CN302',name:'Wireless Networks',                   cu:'ICT-NET-01 — Computer Networking',matched:false},
+      {code:'CN401',name:'Network Design & Capstone Project',   cu:'ICT-NET-01 — Computer Networking',matched:true},
+      {code:'CS210',name:'Network Programming Applications',    cu:'ICT-NET-03 — Network Applications',matched:false}
+    ],
+    semesters:[
+      {label:'Year 1 — Semester 1',modules:[
+        {code:'EG101',name:'Engineering Mathematics 1',         credits:4,grade:'A', pil:null},
+        {code:'CS101',name:'Programming Fundamentals',          credits:4,grade:'B+',pil:null},
+        {code:'CN101',name:'Introduction to Computer Networks', credits:4,grade:'A', pil:'ICT-NET-01'},
+        {code:'EG102',name:'Technical Communication',           credits:2,grade:'A', pil:null}
+      ]},
+      {label:'Year 1 — Semester 2',modules:[
+        {code:'CS102',name:'Data Structures & Algorithms',      credits:4,grade:'B+',pil:null},
+        {code:'CN102',name:'Network Protocols & Standards',     credits:3,grade:'A', pil:'ICT-NET-01'},
+        {code:'EG201',name:'Engineering Mathematics 2',         credits:3,grade:'B+',pil:null},
+        {code:'CS103',name:'Operating Systems',                 credits:3,grade:'A', pil:null}
+      ]},
+      {label:'Year 2 — Semester 1',modules:[
+        {code:'CN201',name:'Network Security Fundamentals',     credits:4,grade:'A-',pil:'ICT-NET-02'},
+        {code:'CS201',name:'Database Systems',                  credits:3,grade:'B+',pil:null},
+        {code:'EG301',name:'Engineering Design',                credits:3,grade:'A', pil:null},
+        {code:'CN202',name:'Routing and Switching Technologies',credits:4,grade:'B+',pil:'ICT-NET-01'}
+      ]},
+      {label:'Year 2 — Semester 2',modules:[
+        {code:'CN301',name:'Network Administration & Management',credits:3,grade:'A', pil:'ICT-NET-01'},
+        {code:'CS202',name:'Software Engineering',              credits:4,grade:'A-',pil:null},
+        {code:'EG302',name:'Engineering Ethics',                credits:2,grade:'A', pil:null},
+        {code:'CN302',name:'Wireless Networks',                 credits:3,grade:'B', pil:null}
+      ]},
+      {label:'Year 3 — Final Semester',modules:[
+        {code:'CS301',name:'Systems Programming',               credits:4,grade:'B+',pil:null},
+        {code:'CN401',name:'Network Design & Capstone Project', credits:6,grade:'A', pil:'ICT-NET-01'},
+        {code:'CS210',name:'Network Programming Applications',  credits:3,grade:'A-',pil:null},
+        {code:'EG401',name:'Engineering Capstone & Ethics',     credits:6,grade:'A-',pil:null}
+      ]}
+    ]
+  },
+  2224:{
+    file:'NTU_Academic_Transcript_2023.pdf',institution:'Nanyang Technological University (NTU)',
+    qualification:'Bachelor of Engineering (Information Technology)',period:'Jul 2020 – Jun 2023',
+    totalModules:22,matchCount:5,matchLabel:'Cloud Computing Foundation',
+    pil:[
+      {code:'IT205',name:'IT Project Management',          cu:'ICT2503C — Agile Development, DevOps & Lean UX',matched:true},
+      {code:'IT206',name:'Agile Software Development',     cu:'ICT2503C — Agile Development, DevOps & Lean UX',matched:false},
+      {code:'IT301',name:'Software Engineering',           cu:'ICT2503C — Agile Development, DevOps & Lean UX',matched:true},
+      {code:'IT302',name:'Cloud Computing',                cu:'ICT2503C — Agile Development, DevOps & Lean UX',matched:true},
+      {code:'IT305',name:'DevOps Engineering',             cu:'ICT2503C — Agile Development, DevOps & Lean UX',matched:false},
+      {code:'IT306',name:'Secure Application Development', cu:'ICT2504C — Full Stack Secured Development',     matched:true},
+      {code:'CS401',name:'Machine Learning Fundamentals',  cu:'ICT2503C — Agile Development, DevOps & Lean UX',matched:true}
+    ],
+    semesters:[
+      {label:'Year 1 — Semester 1',modules:[
+        {code:'CS101',name:'Programming Fundamentals',     credits:4,grade:'A', pil:null},
+        {code:'IT101',name:'Web Development Basics',       credits:4,grade:'A', pil:null},
+        {code:'MA101',name:'Mathematics 1',                credits:3,grade:'B+',pil:null},
+        {code:'CM101',name:'Communication Skills',         credits:2,grade:'A', pil:null}
+      ]},
+      {label:'Year 1 — Semester 2',modules:[
+        {code:'CS102',name:'Data Structures',              credits:4,grade:'B+',pil:null},
+        {code:'IT102',name:'Database Systems',             credits:4,grade:'A', pil:null},
+        {code:'MA102',name:'Mathematics 2',                credits:3,grade:'B+',pil:null},
+        {code:'GS101',name:'Innovation & Entrepreneurship',credits:2,grade:'A', pil:null}
+      ]},
+      {label:'Year 2 — Semester 1',modules:[
+        {code:'IT201',name:'Object-Oriented Programming',  credits:4,grade:'A', pil:null},
+        {code:'IT205',name:'IT Project Management',        credits:3,grade:'A', pil:'ICT2503C'},
+        {code:'ST201',name:'Statistics',                   credits:3,grade:'B+',pil:null},
+        {code:'CM201',name:'Professional Communication',   credits:2,grade:'A', pil:null}
+      ]},
+      {label:'Year 2 — Semester 2',modules:[
+        {code:'IT206',name:'Agile Software Development',   credits:3,grade:'B+',pil:null},
+        {code:'IT302',name:'Cloud Computing',              credits:4,grade:'A', pil:'ICT2503C'},
+        {code:'IT306',name:'Secure Application Development',credits:4,grade:'A', pil:'ICT2504C'},
+        {code:'GS201',name:'Critical Thinking & Ethics',   credits:2,grade:'A', pil:null}
+      ]},
+      {label:'Year 3 — Semester 1',modules:[
+        {code:'IT301',name:'Software Engineering',         credits:4,grade:'A', pil:'ICT2503C'},
+        {code:'IT305',name:'DevOps Engineering',           credits:4,grade:'B+',pil:null},
+        {code:'IT303',name:'Machine Learning Basics',      credits:4,grade:'B+',pil:null},
+        {code:'MA203',name:'Discrete Mathematics',         credits:3,grade:'B+',pil:null}
+      ]},
+      {label:'Year 3 — Final Semester',modules:[
+        {code:'CS401',name:'Machine Learning Fundamentals',credits:4,grade:'A', pil:'ICT2503C'},
+        {code:'IT401',name:'Capstone Project',             credits:8,grade:'A-',pil:null}
+      ]}
+    ]
+  }
+};
+
+/* ════════════════════════════════════
+   APP DATA
+════════════════════════════════════ */
+
+const EQUIV_ROUTES = {
+  721: [
+    {type:'Formal Learning',typeCls:'ett-formal',status:'partial',statusLabel:'Partial',desc:'Successful completion of a prior degree, diploma, or equivalent programme from a recognised institution in Computer Networking, Network Engineering, or related IT disciplines.',reason:'Applicant holds a Bachelor of Engineering (Computer Engineering) from NTU, a recognised formal qualification in a relevant discipline. However, the programme networking modules cover foundational content only and do not fully correspond to the enterprise-level competencies required by this CU.',partial:'Condition partially met: academic programme is relevant but coverage of enterprise networking competencies is incomplete at the required level.'},
+    {type:'Non-formal Learning',typeCls:'ett-nonformal',status:'partial',statusLabel:'Partial',desc:'Relevant industry certifications or structured training programmes in Computer Networking or Network Security from a recognised body (e.g. Cisco, CompTIA, Juniper).',reason:'Applicant holds a CCNA (Cisco Certified Network Associate) certification, a recognised non-formal credential. However, the certificate was issued in 2018 and has exceeded the 5-year validity period required under SIT RPL policy. An expired certification cannot be treated as current evidence of competency.',partial:'Condition partially met: certification is relevant but outside the 5-year validity window as of application date (Oct 2024).'},
+    {type:'Informal Learning',typeCls:'ett-informal',status:'partial',statusLabel:'Partial',desc:'Relevant work experience (minimum 2 years) in a networking or IT infrastructure role, supported by employer verification, demonstrating practical application of network configuration, security protocols, and troubleshooting.',reason:'Applicant has professional experience as a Network Associate at Starhub, a relevant telco environment. However, submitted evidence is largely descriptive and lacks documentation of specific hands-on tasks such as router/switch configurations or firewall rule implementation. The employment letter confirms the role but does not substantiate the depth of competency required.',partial:'Condition partially met: work experience is relevant but evidence does not sufficiently demonstrate hands-on competency at the required enterprise level.'}
+  ],
+  2344: [
+    {type:'Formal Learning',typeCls:'ett-formal',status:'match',statusLabel:'Match',desc:'Successful completion of a degree or diploma from a recognised institution in Computer Science, Information Technology, Data Engineering, or related disciplines.',reason:'Applicant holds a Bachelor of Engineering (Computer Science) from NTU, a directly relevant formal qualification. The programme covers data systems, algorithms, and software engineering topics that map to the CU learning outcomes. Credential is within the validity window.',partial:null},
+    {type:'Non-formal Learning',typeCls:'ett-nonformal',status:'match',statusLabel:'Match',desc:'Relevant industry certifications in cloud computing, data analytics, or data engineering from recognised bodies (e.g. AWS, GCP, Azure, Databricks).',reason:'Applicant holds the AWS Certified Data Analytics Specialty certification (issued Jan 2024, valid until Jan 2027). This is a current, relevant non-formal credential directly aligned with the cloud-native data infrastructure component (LO3) of the CU. The digital certificate was verified with the AWS issuer.',partial:null},
+    {type:'Informal Learning',typeCls:'ett-informal',status:'match',statusLabel:'Match',desc:'Relevant work experience (minimum 2 years) as a data engineer or in a data infrastructure role, supported by employer verification, demonstrating practical application of pipeline design, data quality, and cloud infrastructure.',reason:'Applicant has been employed as a Senior Data Engineer at Grab since June 2021, over 3 years of directly relevant professional experience at production scale. The resume and employment letter substantiate hands-on application of Kafka/Spark pipelines (LO1), Great Expectations data quality frameworks (LO2), and AWS Redshift migration (LO3). All three CU learning outcomes are concretely evidenced.',partial:null}
+  ],
+  2224: [
+    {type:'Formal Learning',typeCls:'ett-formal',status:'match',statusLabel:'Match',desc:'Successful completion of a degree or diploma from a recognised institution in Software Engineering, Information Technology, or related disciplines covering Agile, DevOps, or UX practices.',reason:'Applicant holds a Bachelor of Engineering (Information Technology) from NTU. The programme includes Agile Software Development (Grade A) and Human-Computer Interaction (Grade B+), which directly correspond to LO1 (Agile/Scrum) and LO3 (Lean UX) of this CU. The formal qualification is from a recognised institution and is within the validity window.',partial:null},
+    {type:'Non-formal Learning',typeCls:'ett-nonformal',status:'partial',statusLabel:'Partial',desc:'Relevant industry certifications in Agile, DevOps, cloud computing, or UX design from recognised bodies (e.g. AWS, Scrum Alliance, PMI, Google).',reason:'Applicant submitted an AWS Developer Certificate, a relevant non-formal credential covering DevOps and cloud deployment (LO2). However, the certificate was submitted as a JPEG image and could only be partially verified via OCR. Furthermore, the credential does not address Agile project management (LO1) or Lean UX methodologies (LO3).',partial:'Condition partially met: certification is relevant to LO2 (DevOps) only; LO1 and LO3 are not covered. Document verification is also incomplete due to file format.'},
+    {type:'Informal Learning',typeCls:'ett-informal',status:'match',statusLabel:'Match',desc:'Relevant work or project experience demonstrating practical application of Agile methodologies, DevOps tooling, and UX research practices, supported by employer verification or project artefacts.',reason:'Applicant has active professional experience as a Data Engineer using JIRA for Agile sprint management, Git and Ansible for DevOps automation, and completed a UX-focused final year project with iterative prototype cycles and client feedback sessions. The experience is corroborated across resume, academic transcript, and applicant remarks.',partial:null}
+  ]
+};
+
+const APP_DATA={
+  721:{
+    remarks:[
+      {comp:'Configure and manage network infrastructure including routers, switches, and VLANs in enterprise environments.',text:'I have hands-on experience with network infrastructure during my studies at NTU and at Starhub. As a Network Associate at Starhub, I worked with Cisco network equipment and assisted in managing VLAN configurations across multiple access points in our operations centre.'},
+      {comp:'Implement network security protocols and demonstrate knowledge of cybersecurity best practices within a networked environment.',text:'During my CCNA studies, I learned about network security protocols including ACLs, firewall configurations, and VPN setups. At Starhub, I assisted with security patch implementation and monitored network traffic for anomalies using our SIEM tooling.'}
+    ],
+    docs:[
+      {ref:'Doc 1',file:'Resume_AshwinDinesh.pdf',icon:'📄',cls:'',meta:'PDF · 287 KB · 15 Oct 2024',badges:[{lbl:'✓ All checks passed',cls:'bp'}]},
+      {ref:'Doc 2',file:'StarHub_Employment_Letter.pdf',icon:'📄',cls:'',meta:'PDF · 145 KB · 15 Oct 2024',badges:[{lbl:'✓ All checks passed',cls:'bp'}]},
+      {ref:'Doc 3',file:'CCNA_Certificate.png',icon:'🖼️',cls:'dr-warn',meta:'PNG · 92 KB · 15 Oct 2024',badges:[{lbl:'⚠ Corruption: Extension mismatch',cls:'bw'},{lbl:'⚠ Identity: Partial match',cls:'bw'}]},
+      {ref:'Doc 4',file:'NTU_Transcript_AshwinDinesh.pdf',icon:'📄',cls:'',meta:'PDF · 443 KB · 15 Oct 2024',badges:[{lbl:'✓ All checks passed',cls:'bp'}]}
+    ],
+    checks:{
+      ct:{rows:[
+        {ref:'Doc 1',file:'Resume_AshwinDinesh.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ Genuine PDF. No corruption or tampering detected.</span>'},
+        {ref:'Doc 2',file:'StarHub_Employment_Letter.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ Genuine PDF. No corruption or tampering detected.</span>'},
+        {ref:'Doc 3',file:'CCNA_Certificate.png',b1:'warn',cls:'vw',msg:'<strong>Extension mismatch:</strong> Labelled <code>.png</code> but content is a scanned certificate image. Recommend manual verification.'},
+        {ref:'Doc 4',file:'NTU_Transcript_AshwinDinesh.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ Genuine PDF. No corruption or tampering detected.</span>'}
+      ]},
+      rl:{compPass:true,compMsg:'All 4 documents returned readable content. Completeness: PASS.',rows:[
+        {ref:'Doc 1',file:'Resume_AshwinDinesh.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ 623 words extracted across 2 pages.</span>'},
+        {ref:'Doc 2',file:'StarHub_Employment_Letter.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ 412 words extracted across 1 page.</span>'},
+        {ref:'Doc 3',file:'CCNA_Certificate.png',b1:'warn',cls:'vw',msg:'<strong>OCR scan — partial extraction only.</strong> 48 words extracted. Included with reduced confidence.'},
+        {ref:'Doc 4',file:'NTU_Transcript_AshwinDinesh.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ 1,087 words extracted across 3 pages.</span>'}
+      ]},
+      id:{name:'Ashwin Dinesh',rows:[
+        {ref:'Doc 1',file:'Resume_AshwinDinesh.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ Full name "Ashwin Dinesh" confirmed on page 1. Identity matches system record.</span>'},
+        {ref:'Doc 2',file:'StarHub_Employment_Letter.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ Full name "Ashwin Dinesh" confirmed in letter salutation. Identity matches system record.</span>'},
+        {ref:'Doc 3',file:'CCNA_Certificate.png',b1:'warn',cls:'vw',msg:'<strong>"A. Dinesh" extracted via OCR — initials only.</strong> Full first name not confirmed. Verify manually.'},
+        {ref:'Doc 4',file:'NTU_Transcript_AshwinDinesh.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ Full name "Ashwin Dinesh" confirmed in transcript header and every page footer.</span>'}
+      ]}
+    },
+    aiEval:{
+      recCls:'rec-reject',recLabel:'Not Supported',conf:58,rubric:'V1.1_2026-08-11',hasTranscript:true,
+      narrative:'The available evidence does not sufficiently demonstrate the required competencies for the Computer Networking module. While the applicant holds a CCNA certification and has professional experience at Starhub, key gaps exist in hands-on documentation of enterprise-level network configuration, security protocol implementation, and structured network troubleshooting. Evidence is largely descriptive rather than demonstrative and does not specifically map to the CU learning outcomes.',
+      criteria:[
+        {name:'Relevance',desc:'The documentation is relevant to the learner\'s claims and provides clear evidence.',level:2,lvlCls:'lvl-warn',conf:65,barCls:'cb-warn',expl:'Submitted documents provide some evidence of networking exposure. However, evidence is largely descriptive — specific technical tasks are mentioned broadly without supporting artefacts.',sources:[
+          {doc:'Resume_AshwinDinesh.pdf',pg:2,pct:65,pctCls:'src-rel-med',quote:'"Network administration responsibilities including monitoring and maintaining network infrastructure at Starhub operations centre."'},
+          {doc:'StarHub_Employment_Letter.pdf',pg:1,pct:55,pctCls:'src-rel-med',quote:'"Ashwin has contributed to our network operations team, assisting with day-to-day infrastructure management and level-1 support resolution."'}
+        ]},
+        {name:'Comparison with Competency Unit',desc:'The level allows for comparison with the competency unit\'s learning outcomes.',level:1,lvlCls:'lvl-fail',conf:48,barCls:'cb-fail',expl:'The submitted documents do not clearly show that the applicant can do what this module requires at the expected level. The CCNA certificate confirms that the applicant passed a networking exam, but a certificate on its own does not show how the skills were actually applied on the job. The employment letter from Starhub mentions network operations work in general terms, but does not describe specific tasks such as configuring routers or switches, setting up VLANs, or troubleshooting network faults. Without concrete examples of what the applicant actually did — step by step, in a real work setting — it is not possible to confirm that their experience matches what students learn and practise in this module. The gap is not about whether they have experience, but whether the evidence submitted is specific enough to make that comparison.',sources:[
+          {doc:'CCNA_Certificate.png',pg:1,pct:70,pctCls:'src-rel-med',quote:'"Cisco Certified Network Associate — validates the ability to install, configure, operate and troubleshoot medium-size routed and switched networks."'},
+          {doc:'NTU_Transcript_AshwinDinesh.pdf',pg:2,pct:45,pctCls:'src-rel-low',quote:'"Computer Networks (ICT2401) — B+ ... Network Administration (ICT3201) — A-"'}
+        ]},
+        {name:'Completeness',desc:'The documentation is sufficiently complete to assess the learner\'s competency claims.',level:1,lvlCls:'lvl-fail',conf:52,barCls:'cb-fail',expl:'The set of documents submitted covers only some of what is needed to make a full assessment. A resume and an employment letter describe what the applicant did, but both are written in broad, general language. There are no supporting documents that show the actual work — for example, a network diagram, a configuration script, a project report, or a log of tasks completed. The CCNA certificate (Doc 3) was also flagged as expired and could only be partially read due to file format issues. This means a significant portion of the claimed competency cannot be verified from the submitted documents alone. To reach a higher level, the applicant would need to provide evidence that is specific, traceable, and directly tied to the learning outcomes of this module.',sources:[
+          {doc:'Resume_AshwinDinesh.pdf',pg:2,pct:50,pctCls:'src-rel-low',quote:'"Experience: Assisted in network monitoring and helped resolve tier-1 support tickets related to connectivity issues."'}
+        ]}
+      ],
+      strengths:[
+        'Valid CCNA certification demonstrating foundational networking knowledge',
+        'Professional experience at Starhub (major telco) in a network operations capacity',
+        'Academic transcript confirms networking modules completed with above-average grades',
+        'Resume demonstrates familiarity with TCP/IP protocols and network monitoring'
+      ],
+      gaps:[
+        {title:'No hands-on documentation of enterprise router/switch configuration',gap:'No configuration files, topology diagrams, or lab evidence submitted to substantiate the competency claim.',comp:'ICT-Net-01',src:'Resume_AshwinDinesh.pdf p.2 — "network infrastructure management" mentioned broadly; no specific router/switch config tasks documented.'},
+        {title:'Missing evidence of network security protocol implementation in production',gap:'No documentation of practical application of ACLs, firewall rules, VPN configuration, or intrusion detection in a real environment.',comp:'ICT-Net-02',src:'CCNA_Certificate.png — theoretical only; StarHub_Employment_Letter.pdf does not confirm specific security tasks performed.'},
+        {title:'CCNA Certificate is outside the 5-year validity period',gap:'The submitted CCNA certification (CCNA_Certificate.png) was issued in 2018 and has exceeded the acceptable validity window. Cisco CCNA certifications expire after 3 years and require recertification to remain valid. As of the application date (Oct 2024), the certificate has been expired for approximately 3 years. An expired certification cannot be accepted as evidence of current competency.',comp:'ICT-Net-Cert',src:'CCNA_Certificate.png — issue date extracted via OCR indicates 2018; per SIT RPL policy, professional certifications must be within 5 years of application date to be considered as supporting evidence.'}
+      ]
+    },
+    loComps:[
+      {name:'Configure and Manage Network Infrastructure (Routers, Switches, VLANs)',aiResult:'Not Supported',aiCls:'bf',conf:45},
+      {name:'Implement Network Security Protocols and Cybersecurity Best Practices',aiResult:'Partially Supported',aiCls:'bw',conf:62}
+    ],
+    wf:{apa:{name:'Sarah Tan Wei Lin',status:'Pending Review',remarks:'',date:'—'},ml:null,mcl:null,pl:null}
+  },
+
+  /* ─── DAVID LIM KAH WAI — Full faculty decisions ─── */
+  2344:{
+    remarks:[
+      {comp:'Design and build scalable data pipeline architectures for batch and real-time ingestion use cases.',text:'At my current role as a Senior Data Engineer at Grab, I designed and implemented a multi-source data ingestion pipeline using Apache Kafka and Apache Spark. The pipeline processes approximately 2 million events per minute at peak load and feeds our real-time analytics dashboard used by operations teams across Southeast Asia.'},
+      {comp:'Apply data engineering best practices including data quality checks, lineage tracking, and schema management.',text:'I introduced a data quality framework using Great Expectations to validate incoming data from 14 upstream systems. I also implemented schema registry with Confluent Schema Registry to enforce schema governance across all Kafka topics, reducing downstream data issues by over 60% within 3 months of deployment.'},
+      {comp:'Implement and manage cloud-native data infrastructure on major cloud platforms (AWS, GCP, or Azure).',text:'I hold an AWS Certified Data Analytics Specialty certification and have hands-on production experience with Amazon Redshift, AWS Glue, S3, and Lambda. I led the migration of our legacy on-premises data warehouse to Redshift, cutting query latency from 4–6 hours to under 15 minutes for 90% of standard analytical queries.'}
+    ],
+    docs:[
+      {ref:'Doc 1',file:'Resume_DavidLimKahWai.pdf',icon:'📄',cls:'',meta:'PDF · 312 KB · 3 Jan 2025',badges:[{lbl:'✓ All checks passed',cls:'bp'}]},
+      {ref:'Doc 2',file:'AWS_DataAnalytics_Certificate.pdf',icon:'📄',cls:'',meta:'PDF · 210 KB · 3 Jan 2025',badges:[{lbl:'✓ All checks passed',cls:'bp'}]},
+      {ref:'Doc 3',file:'Grab_Employment_Verification.pdf',icon:'📄',cls:'',meta:'PDF · 98 KB · 3 Jan 2025',badges:[{lbl:'✓ All checks passed',cls:'bp'}]},
+      {ref:'Doc 4',file:'NTU_CompSci_Transcript.pdf',icon:'📄',cls:'',meta:'PDF · 504 KB · 3 Jan 2025',badges:[{lbl:'✓ All checks passed',cls:'bp'}]}
+    ],
+    checks:{
+      ct:{rows:[
+        {ref:'Doc 1',file:'Resume_DavidLimKahWai.pdf',   b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ Genuine PDF. No corruption or tampering detected.</span>'},
+        {ref:'Doc 2',file:'AWS_DataAnalytics_Certificate.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ Genuine PDF. Digital certificate verified with AWS issuer. Issued Jan 2024, valid until Jan 2027.</span>'},
+        {ref:'Doc 3',file:'Grab_Employment_Verification.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ Genuine PDF. No corruption or tampering detected.</span>'},
+        {ref:'Doc 4',file:'NTU_CompSci_Transcript.pdf',  b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ Genuine PDF. No corruption or tampering detected.</span>'}
+      ]},
+      rl:{compPass:true,compMsg:'All 4 documents returned readable content. Completeness: PASS.',rows:[
+        {ref:'Doc 1',file:'Resume_DavidLimKahWai.pdf',   b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ 784 words extracted across 2 pages. Fully readable and ready for AI evaluation.</span>'},
+        {ref:'Doc 2',file:'AWS_DataAnalytics_Certificate.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ 312 words extracted across 2 pages. Certificate details and competency scope clearly readable.</span>'},
+        {ref:'Doc 3',file:'Grab_Employment_Verification.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ 221 words extracted across 1 page. Employment dates and role confirmed.</span>'},
+        {ref:'Doc 4',file:'NTU_CompSci_Transcript.pdf',  b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ 1,341 words extracted across 4 pages. Fully readable and ready for AI evaluation.</span>'}
+      ]},
+      id:{name:'David Lim Kah Wai',rows:[
+        {ref:'Doc 1',file:'Resume_DavidLimKahWai.pdf',   b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ Full name "David Lim Kah Wai" confirmed on page 1 header and contact section. Identity matches system record.</span>'},
+        {ref:'Doc 2',file:'AWS_DataAnalytics_Certificate.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ Full name "David Lim Kah Wai" on certificate name field. Identity matches system record.</span>'},
+        {ref:'Doc 3',file:'Grab_Employment_Verification.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ Full name "David Lim Kah Wai" confirmed in letter header. Identity matches system record.</span>'},
+        {ref:'Doc 4',file:'NTU_CompSci_Transcript.pdf',  b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ Full name "David Lim Kah Wai" confirmed in transcript header and every page. Identity matches system record.</span>'}
+      ]}
+    },
+    aiEval:{
+      recCls:'rec-approve',recLabel:'Approve',conf:91,rubric:'V1.1_2026-08-11',hasTranscript:false,
+      narrative:'Strongly recommend approval for the Data Pipeline Design module. David Lim Kah Wai presents an exceptionally well-evidenced application. His professional experience as a Senior Data Engineer at Grab, combined with a valid AWS Certified Data Analytics Specialty certification and a relevant Computer Science degree from NTU, collectively provide comprehensive coverage of all three CU learning outcomes. The specificity and scale of the pipeline work (2 million events/minute, 14 upstream systems) goes well beyond the threshold required for exemption. All documents passed integrity and identity checks. No material gaps identified.',
+      criteria:[
+        {name:'Relevance',desc:'The documentation is relevant to the learner\'s claims and provides clear evidence.',level:3,lvlCls:'lvl-pass',conf:95,barCls:'cb-pass',expl:'All submitted documents directly support the competency claims. Resume provides specific technical detail on pipeline architecture (Kafka, Spark), data quality frameworks (Great Expectations, Confluent Schema Registry), and cloud migration outcomes. AWS certification validates cloud competency. Employment letter confirms tenure and seniority at Grab.',sources:[
+          {doc:'Resume_DavidLimKahWai.pdf',pg:1,pct:95,pctCls:'src-rel-high',quote:'"Senior Data Engineer — Grab Technology Pte Ltd (2021 – present). Led design and implementation of real-time ingestion pipeline processing 2M+ events/minute using Apache Kafka and Apache Spark Streaming."'},
+          {doc:'AWS_DataAnalytics_Certificate.pdf',pg:1,pct:90,pctCls:'src-rel-high',quote:'"AWS Certified Data Analytics – Specialty. Validates technical expertise in designing and building BI solutions using AWS services. Issued: Jan 2024. Valid until: Jan 2027."'}
+        ]},
+        {name:'Comparison with Competency Unit',desc:'The level allows for comparison with the competency unit\'s learning outcomes.',level:3,lvlCls:'lvl-pass',conf:89,barCls:'cb-pass',expl:'Evidence maps cleanly to all three CU learning outcomes. LO1 (pipeline design) is strongly evidenced by the Kafka/Spark implementation. LO2 (data quality and governance) is directly addressed by the Great Expectations framework and schema registry implementation. LO3 (cloud infrastructure) is evidenced by the Redshift migration project and AWS certification.',sources:[
+          {doc:'Resume_DavidLimKahWai.pdf',pg:2,pct:88,pctCls:'src-rel-high',quote:'"Introduced Great Expectations data quality framework across 14 upstream data sources. Implemented Confluent Schema Registry for all Kafka topics, reducing data issues by 60% in Q1 2024."'},
+          {doc:'Resume_DavidLimKahWai.pdf',pg:2,pct:85,pctCls:'src-rel-high',quote:'"Led AWS Redshift migration from legacy on-premises DWH. Reduced query latency from 4–6 hours to <15 minutes for 90% of standard analytical queries."'}
+        ]},
+        {name:'Completeness',desc:'The documentation is sufficiently complete to assess the learner\'s competency claims.',level:3,lvlCls:'lvl-pass',conf:90,barCls:'cb-pass',expl:'Four documents submitted, all intact, readable, and identity-verified. Coverage across all LOs is thorough with quantified outcomes provided for each major competency claim. No material gaps identified.',sources:[
+          {doc:'Grab_Employment_Verification.pdf',pg:1,pct:82,pctCls:'src-rel-high',quote:'"This is to certify that David Lim Kah Wai has been employed with Grab Technology Pte Ltd as Senior Data Engineer since 15 June 2021 to present. His role involves designing, building and maintaining data infrastructure at enterprise scale."'}
+        ]}
+      ],
+      strengths:[
+        'Production-scale pipeline experience (2M events/min) at Grab — strong, quantified evidence for LO1 (pipeline design)',
+        'Great Expectations and Confluent Schema Registry implementation directly evidences LO2 (data quality & schema management)',
+        'AWS Redshift migration with measurable outcome (query latency 4h → 15min) directly evidences LO3 (cloud infrastructure)',
+        'Valid AWS Certified Data Analytics Specialty certification — issued Jan 2024, within 5-year validity window',
+        'Strong academic foundation — Computer Science degree from NTU with relevant data and systems modules'
+      ],
+      gaps:[
+        {title:'Real-time vs batch pipeline balance not explicitly evidenced',gap:'The CU learning outcome specifies both batch and real-time ingestion patterns. While the Kafka/Spark pipeline clearly covers real-time, no explicit batch pipeline example (e.g., Airflow DAG, Glue ETL job) is documented.',comp:'ICT-DE-01',src:'Resume_DavidLimKahWai.pdf p.1 — only real-time pipeline described in detail; AWS Glue mentioned in skills list but no specific batch use-case documented.'}
+      ]
+    },
+    loComps:[
+      {name:'Design and Build Scalable Data Pipeline Architectures',aiResult:'Supported',aiCls:'bp',conf:95},
+      {name:'Apply Data Engineering Best Practices (Quality, Lineage, Schema Management)',aiResult:'Supported',aiCls:'bp',conf:91},
+      {name:'Implement Cloud-Native Data Infrastructure',aiResult:'Supported',aiCls:'bp',conf:90}
+    ],
+    /* Complete faculty workflow decisions */
+    wf:{
+      apa:{
+        name:'Sarah Tan Wei Lin',
+        status:'Approve (APA Verified)',
+        remarks:'All 4 documents verified — genuine, readable, and identity-confirmed across all checks. AI pre-assessment returned Pass with 91% confidence. No integrity issues or identity discrepancies detected. Application approved and routed to Module Lead.',
+        date:'5 Jan 2025 · 2:14 PM'
+      },
+      ml:{
+        name:'Tan Beng Chong',
+        status:'Supported',
+        basis:'Direct Industry Experience',
+        remarks:'The applicant demonstrates clear and well-evidenced competency in data pipeline design. The Kafka and Spark implementation at production scale (2M events/minute) is directly relevant to LO1. The Great Expectations framework and schema registry work maps strongly to LO2. I am satisfied that the evidence meets the threshold for this CU. Recommend proceeding to MCL review.',
+        date:'7 Jan 2025 · 11:05 AM'
+      },
+      mcl:{
+        name:'Leong Kai Xiang',
+        status:'Supported',
+        basis:'Portfolio / Project Evidence',
+        remarks:'Concur with Module Lead assessment. The AWS migration project is a strong practical demonstration of cloud-native data infrastructure management. AWS certification (Jan 2024) is current and valid. The minor gap on batch pipeline evidence is not material to the overall assessment — the resume mentions AWS Glue which covers batch ETL. Application is well above the competency threshold. Supporting approval.',
+        date:'9 Jan 2025 · 3:47 PM'
+      },
+      pl:{
+        name:'Ho Mei Ling',
+        status:'Approve (PL Approved Application)',
+        basis:'Agreed with MCL Recommendation',
+        remarks:'Reviewed all faculty recommendations and supporting evidence. Both Module Lead and MC Lead have independently assessed and supported this application. The applicant\'s professional background at Grab, combined with a valid AWS certification and strong academic credentials, provides comprehensive and well-evidenced coverage of all CU learning outcomes. RPL exemption granted for Data Pipeline Design. Well done to the applicant.',
+        date:'11 Jan 2025 · 9:22 AM'
+      }
+    }
+  },
+
+  /* ─── CHEN JUN HAO ─── */
+  2224:{
+    remarks:[
+      {comp:'Explain the concepts of Software Engineering by illustrating different software development methodologies (Kanban and Scrum) and project management best practices.',text:'I have experience with Kanban and Scrum methodologies in academic and professional contexts. As a data engineer at [Company Name] Analytics Team, I followed a bi-weekly Agile process using JIRA to track tasks, set sprint goals, and manage deliverables.'},
+      {comp:'Summarize key concepts, core values, and tools of DevOps by identifying key industry best practices and business benefits.',text:'I first gained hands-on experience with DevOps practices during my bootcamp projects, using Git for version control and Mocha for automated testing. At work as a Data Engineer, I actively use Ansible for deploying environments on virtual machines.'},
+      {comp:'Apply Lean UX principles and methodologies through research activities within Agile environments.',text:'I applied Lean UX principles during my final year diploma project, where my team developed a rewards programme for sustainable efforts. Working in an Agile environment, we conducted quick iterations to design low-fidelity prototypes.'}
+    ],
+    docs:[
+      {ref:'Doc 1',file:'Resume_ChenJunHao.pdf',icon:'📄',cls:'',meta:'PDF · 342 KB · 10 Nov 2024',badges:[{lbl:'✓ All checks passed',cls:'bp'}]},
+      {ref:'Doc 2',file:'AWS_Developer_Certificate.jpeg',icon:'🖼️',cls:'dr-warn',meta:'JPEG · 188 KB · 10 Nov 2024',badges:[{lbl:'⚠ Corruption: Extension mismatch',cls:'bw'},{lbl:'⚠ Identity: Partial match',cls:'bw'}]},
+      {ref:'Doc 3',file:'NTU_Academic_Transcript_2023.pdf',icon:'📄',cls:'',meta:'PDF · 521 KB · 10 Nov 2024',badges:[{lbl:'✓ All checks passed',cls:'bp'}]},
+      {ref:'Doc 4',file:'Reference_Letter_Manager.pdf',icon:'⛔',cls:'dr-fail',meta:'PDF · Unknown size · 10 Nov 2024',badges:[{lbl:'✕ Corruption: File unreadable',cls:'bf'},{lbl:'⚠ Identity: Blocked',cls:'bw'}]}
+    ],
+    checks:{
+      ct:{rows:[
+        {ref:'Doc 1',file:'Resume_ChenJunHao.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ Genuine PDF. No corruption detected.</span>'},
+        {ref:'Doc 2',file:'AWS_Developer_Certificate.jpeg',b1:'warn',cls:'vw',msg:'<strong>Extension mismatch:</strong> Labelled <code>.jpeg</code> but content is a scanned image. Recommend manual verification.'},
+        {ref:'Doc 3',file:'NTU_Academic_Transcript_2023.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ Genuine PDF. No corruption detected.</span>'},
+        {ref:'Doc 4',file:'<span style="color:#DC3545">Reference_Letter_Manager.pdf</span>',b1:'fail',cls:'vf',msg:'<strong style="color:#6E1219">✕ File corrupted — cannot be opened.</strong> Contact applicant S20221005 to re-upload Doc 4 immediately.'}
+      ]},
+      rl:{compPass:false,compMsg:'2 of 4 documents fully readable. Doc 2 partial OCR only; Doc 4 entirely unreadable. Completeness passes only when ALL documents return readable content.',rows:[
+        {ref:'Doc 1',file:'Resume_ChenJunHao.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ 847 words extracted across 2 pages.</span>'},
+        {ref:'Doc 2',file:'AWS_Developer_Certificate.jpeg',b1:'warn',cls:'vw',msg:'<strong>OCR scan — partial extraction only.</strong> 62 words extracted. Included with reduced confidence.'},
+        {ref:'Doc 3',file:'NTU_Academic_Transcript_2023.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ 1,243 words extracted across 4 pages.</span>'},
+        {ref:'Doc 4',file:'<span style="color:#DC3545">Reference_Letter_Manager.pdf</span>',b1:'fail',cls:'vf',msg:'<strong style="color:#6E1219">✕ Zero content extracted — file unreadable.</strong> Excluded from AI evaluation.'}
+      ]},
+      id:{name:'Chen Jun Hao',rows:[
+        {ref:'Doc 1',file:'Resume_ChenJunHao.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ Full name "Chen Jun Hao" confirmed on page 1. Identity matches system record.</span>'},
+        {ref:'Doc 2',file:'AWS_Developer_Certificate.jpeg',b1:'warn',cls:'vw',msg:'<strong>"C. J. Hao" extracted via OCR — initials only.</strong> Full name not confirmed. Verify manually.'},
+        {ref:'Doc 3',file:'NTU_Academic_Transcript_2023.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ Full name "Chen Jun Hao" confirmed in transcript header and every page footer.</span>'},
+        {ref:'Doc 4',file:'<span style="color:#DC3545">Reference_Letter_Manager.pdf</span>',b1:'warn',cls:'vw',msg:'<strong>Blocked — file unreadable.</strong> Identity check will re-run once a valid file is uploaded.'}
+      ]}
+    },
+    aiEval:{
+      recCls:'rec-approve',recLabel:'Approve',conf:82,rubric:'V1.1_2026-08-11',hasTranscript:true,
+      narrative:'Recommend approval for the Agile Development, DevOps &amp; Lean UX module. The student\'s work experience as a Data Engineer demonstrates strong alignment with Agile and DevOps practices. Evidence of JIRA usage, Git workflows, Ansible deployments, and iterative MVP development provides concrete support. Note: Doc 4 was unreadable and excluded.',
+      criteria:[
+        {name:'Relevance',desc:'The documentation is relevant to the learner\'s claims and provides clear evidence.',level:3,lvlCls:'lvl-pass',conf:87,barCls:'cb-pass',expl:'Evidence clearly maps to Agile and DevOps learning outcomes with specific tools (JIRA, Git, Ansible, Trello) referenced with contextual industry detail.',sources:[
+          {doc:'Resume_ChenJunHao.pdf',pg:1,pct:90,pctCls:'src-rel-high',quote:'"Agile Development: Participate in bi-weekly sprint planning using JIRA; manage backlog, track deliverables, and facilitate retrospectives with the engineering team."'},
+          {doc:'Resume_ChenJunHao.pdf',pg:2,pct:85,pctCls:'src-rel-high',quote:'"DevOps &amp; Automation: Deploy environments using Ansible playbooks on VM infrastructure; automate Python script pipelines using UV internal tooling for CI/CD workflows."'}
+        ]},
+        {name:'Comparison with Competency Unit',desc:'The level allows for comparison with the competency unit\'s learning outcomes.',level:2,lvlCls:'lvl-warn',conf:75,barCls:'cb-warn',expl:'Strong alignment for LO1 (Kanban/Scrum) and LO2 (DevOps). LO3 (Lean UX) is partially supported — iterative prototyping described but no formal UX research methodology documented.',sources:[
+          {doc:'NTU_Academic_Transcript_2023.pdf',pg:1,pct:80,pctCls:'src-rel-high',quote:'"Agile Software Development (CSC3201) — A &nbsp;·&nbsp; Human-Computer Interaction (CSC2301) — B+"'}
+        ]},
+        {name:'Completeness',desc:'Documentation is sufficiently complete to assess competency claims.',level:2,lvlCls:'lvl-warn',conf:61,barCls:'cb-warn',expl:'Documentation covers LO1 and LO2 comprehensively. LO3 evidence is present but thin. Doc 4 unreadable and excluded.',sources:[
+          {doc:'Resume_ChenJunHao.pdf',pg:1,pct:75,pctCls:'src-rel-med',quote:'"Lean UX: Applied iterative design thinking in diploma final year project; developed MVP through rapid prototype-feedback cycles with external client."'}
+        ]}
+      ],
+      strengths:[
+        'Active JIRA usage for Agile sprint management in professional data engineering role — directly evidences LO1',
+        'Ansible and UV deployment automation documented in resume — directly evidences LO2 DevOps practice',
+        'Academic grades: A in Agile Software Development, B+ in HCI',
+        'Iterative MVP development with client feedback cycles supports LO3 Lean UX claim'
+      ],
+      gaps:[
+        {title:'No formal Lean UX research methodology documentation (LO3)',gap:'LO3 requires explicit evidence of user research activities such as personas, discovery workshops, or usability testing sessions.',comp:'ICT-Agile-03',src:'Remarks 3 — describes "quick iterations to design low-fidelity prototypes" but no UX research artefacts submitted.'},
+        {title:'Missing test automation framework evidence (LO2)',gap:'Applicant mentions Mocha for automated testing but no test suites, test coverage reports, or CI/CD pipeline configurations submitted.',comp:'ICT-Agile-02',src:'Remarks 2 — "using Mocha for automated testing" mentioned but no test files or CI/CD configs provided.'}
+      ]
+    },
+    loComps:[
+      {name:'Kanban, Scrum &amp; Project Management Best Practices',aiResult:'Supported',aiCls:'bp',conf:87},
+      {name:'DevOps Concepts, Tools &amp; Industry Best Practices',aiResult:'Supported',aiCls:'bp',conf:72},
+      {name:'Lean UX Principles &amp; Agile Research Methodologies',aiResult:'Partially Supported',aiCls:'bw',conf:61}
+    ],
+    wf:{apa:{name:'Sarah Tan Wei Lin',status:'Pending Review',remarks:'',date:'—'},ml:null,mcl:null,pl:null}
+  }
+};
+
+function getAppData(app){
+  if(APP_DATA[app.id])return APP_DATA[app.id];
+  const nm=app.name;
+  return{
+    remarks:[{comp:'Core learning outcome for '+app.mc+'.',text:'Applicant remarks submitted via RPL portal.'}],
+    docs:[{ref:'Doc 1',file:'Resume_'+nm.replace(/ /g,'')+'.pdf',icon:'📄',cls:'',meta:'PDF · ~350 KB',badges:[{lbl:'✓ All checks passed',cls:'bp'}]}],
+    checks:{
+      ct:{rows:[{ref:'Doc 1',file:'Resume.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ No corruption detected.</span>'}]},
+      rl:{compPass:true,compMsg:'All documents readable. Completeness: PASS.',rows:[{ref:'Doc 1',file:'Resume.pdf',b1:'pass',cls:'vp',msg:'<span style="color:#2E7D4F">✓ Fully readable.</span>'}]},
+      id:{name:nm,rows:[{ref:'Doc 1',file:'Resume.pdf',b1:'pass',cls:'vp',msg:`<span style="color:#2E7D4F">✓ Identity confirmed.</span>`}]}
+    },
+    aiEval:{
+      recCls:'rec-approve',recLabel:'Approve',conf:78,rubric:'V1.1_2026-08-11',hasTranscript:false,
+      narrative:'AI evaluation completed for the '+app.mc+' module.',
+      criteria:[
+        {name:'Relevance',desc:'Documentation relevant to claims.',level:3,lvlCls:'lvl-pass',conf:80,barCls:'cb-pass',expl:'Evidence demonstrates clear relevance.',sources:[]},
+        {name:'Comparison with Competency Unit',desc:'Allows comparison with CU.',level:2,lvlCls:'lvl-warn',conf:72,barCls:'cb-warn',expl:'Good alignment with most CU outcomes.',sources:[]},
+        {name:'Completeness',desc:'Documentation is sufficiently complete.',level:2,lvlCls:'lvl-warn',conf:75,barCls:'cb-warn',expl:'Majority of competency areas covered.',sources:[]}
+      ],
+      strengths:['Professional experience relevant to the module'],
+      gaps:[{title:'Competency-to-evidence mapping not provided',gap:'Direct mapping between work experience and CU learning outcomes would strengthen the application.',comp:'Module-specific',src:'Across all submitted documents.'}]
+    },
+    loComps:[{name:app.mc+' — Core Competency',aiResult:'Supported',aiCls:'bp',conf:78}],
+    wf:{apa:{name:'Sarah Tan Wei Lin',status:'Pending Review',remarks:'',date:'—'},ml:null,mcl:null,pl:null}
+  };
+}
+
+/* ════════════════════════════════════
+   STATE
+════════════════════════════════════ */
+let activeFilter='all', rejectTargetIdx=null, selectedSet=new Set();
+let apaFbState={ct:null,rl:null,id:null}, facFbState={};
+
+/* ════════════════════════════════════
+   NAVIGATION
+════════════════════════════════════ */
+function showListing(){
+  document.getElementById('listingView').style.display='block';
+  document.getElementById('reviewView').style.display='none';
+  window.scrollTo(0,0);
+}
+
+function viewApp(idx){
+  const app=APPS[idx];const d=getAppData(app);
+
+  /* Basic fields */
+  document.getElementById('reviewBreadcrumb').textContent=`RPL #${app.id} — ${app.name}`;
+  document.getElementById('rv-sid').textContent=app.sid;
+  document.getElementById('rv-name').textContent=app.name;
+  document.getElementById('rv-prog').textContent=app.prog;
+  document.getElementById('rv-cu').textContent=app.mc;
+
+  /* Credit — text only, no bar */
+  const pd=PROG_DATA[app.prog]||{total:180,exemptionCap:90};
+  const used=app.progUsed,total=pd.total;
+  const pct=((used/total)*100).toFixed(1);
+  const mcPct=Math.round((app.mcUsed/app.mcMax)*100);
+  document.getElementById('rv-cr-main').textContent=`${used}/${total} cr (${pct}%)`;
+  document.getElementById('rv-mc').textContent=`${app.mcUsed}/${app.mcMax} cr (${mcPct}%)`;
+  document.getElementById('rv-mc').style.color=app.mcUsed>=app.mcMax?'#DC3545':'#1a1a2e';
+
+  /* Remarks & docs */
+  document.getElementById('rvRemarksTbody').innerHTML=d.remarks.map(r=>`<tr><td>${r.comp}</td><td>${r.text}</td></tr>`).join('');
+  document.getElementById('rvDocList').innerHTML='<div class="doc-dl-wrap">'+d.docs.map(doc=>{const mp=(doc.meta||'').split(' \xb7 ');const dt=mp.length>=2?mp[mp.length-1]:'\u2014';const sf=doc.file.replace(/"/g,'&quot;');return`<div class="doc-dl-row"><a class="doc-dl-link" href="#" onclick="event.preventDefault();downloadDoc(this.getAttribute('data-f'))" data-f="${sf}">${doc.icon||'\uD83D\uDCC4'} ${doc.file} <span style="font-size:10px;color:#bbb">\u2193</span></a><span class="doc-dl-date">Submitted: ${dt}</span></div>`;}).join('')+'</div>';
+
+  /* AI placeholder vs full content */
+  const aiNotReady=app.aiStatus!=='Completed';
+  const aiPlaceholder=`<div style="background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:44px 24px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.05)">
+    <div style="font-size:36px;margin-bottom:12px">${app.aiStatus==='Error'?'⚠️':'⏳'}</div>
+    <div style="font-size:14px;font-weight:700;color:#888;margin-bottom:8px">${app.aiStatus==='Error'?'AI Processing Error':'AI Still Processing'}</div>
+    <div style="font-size:12.5px;color:#bbb;max-width:400px;margin:0 auto;line-height:1.7">Oops — the AI ${app.aiStatus==='Error'?'encountered an error while processing':'is still processing'} this application. The pre-assessment validation checks and evaluation results will appear here once AI processing is complete.</div>
+    ${app.aiStatus==='Error'?'<div style="margin-top:16px;font-size:11.5px;color:#E8A000;font-weight:600">You may retry AI processing from the Applications Listing page.</div>':''}
+  </div>`;
+
+  if(aiNotReady){
+    document.getElementById('validationSection').innerHTML=aiPlaceholder;
+    document.getElementById('aiEvalSection').innerHTML=aiPlaceholder;
+  } else {
+    // Inject validity data, historical outcomes, and strength sources
+    if(!d.checks.dv)d.checks.dv=VALIDITY_DATA[app.id]||{rows:d.docs.map((doc,di)=>({ref:'Doc '+(di+1),file:doc.file,b1:'warn',cls:'vw',msg:'<strong>Validity check pending.</strong> Date information unavailable.'}))};
+    if(!d.aiEval.historicalOutcomes)d.aiEval.historicalOutcomes=HISTORICAL_OUTCOMES[app.id]||[];
+    if(STRENGTHS_SOURCES[app.id])d.aiEval.strengths=STRENGTHS_SOURCES[app.id];
+    buildVTbl('ct',d.checks.ct.rows,false);
+    buildVTbl('rl',d.checks.rl.rows,false);
+    buildVTbl('id',d.checks.id.rows,true);
+    if(d.checks.dv)buildVTbl('dv',d.checks.dv.rows,false);
+    const idNameEl=document.getElementById('rv-id-name');if(idNameEl)idNameEl.textContent=d.checks.id.name;
+    const idSidEl=document.getElementById('rv-id-sid');if(idSidEl)idSidEl.textContent=app.sid;
+    const bmap={pass:`<span class="bd bp" style="font-size:10px;margin-left:4px">✓ Pass</span>`,warn:`<span class="bd bw" style="font-size:10px;margin-left:4px">⚠ Warning</span>`,fail:`<span class="bd bf" style="font-size:10px;margin-left:4px">✕ Fail</span>`};
+    const ctR=d.checks.ct.rows.some(r=>r.b1==='fail')?'fail':d.checks.ct.rows.some(r=>r.b1==='warn')?'warn':'pass';
+    const rlR=d.checks.rl.rows.some(r=>r.b1==='fail')?'fail':d.checks.rl.rows.some(r=>r.b1==='warn')?'warn':'pass';
+    const idR=d.checks.id.rows.some(r=>r.b1==='fail')?'fail':d.checks.id.rows.some(r=>r.b1==='warn')?'warn':'pass';
+    const dvR=d.checks.dv?(d.checks.dv.rows.some(r=>r.b1==='fail')?'fail':d.checks.dv.rows.some(r=>r.b1==='warn')?'warn':'pass'):'pass';
+    const ctBtn=document.getElementById('tab-ct-btn');if(ctBtn)ctBtn.innerHTML=`E1 — File Corruption &amp; Tampering ${bmap[ctR]}`;
+    const rlBtn=document.getElementById('tab-rl-btn');if(rlBtn)rlBtn.innerHTML=`E2 — Readability ${bmap[rlR]}`;
+    const idBtn=document.getElementById('tab-id-btn');if(idBtn)idBtn.innerHTML=`E3 — Identity Match ${bmap[idR]}`;
+    const dvBtn=document.getElementById('tab-dv-btn');if(dvBtn)dvBtn.innerHTML=`E4 — Document Validity ${bmap[dvR]}`;
+    const vcounts=computeValidationCounts(d.checks);
+    const vcRow=document.getElementById('validationCountsRow');
+    if(vcRow){vcRow.style.display='';vcRow.innerHTML=`<div class="val-count-box" style="background:#EDFAF1;border-color:#A8DDB6"><div class="val-count-num" style="color:#145523">${vcounts.pass}</div><div class="val-count-lbl" style="color:#27A845">Pass</div></div><div class="val-count-box" style="background:#FFF8E6;border-color:#FFD166"><div class="val-count-num" style="color:#7A4800">${vcounts.warn}</div><div class="val-count-lbl" style="color:#E8A000">Warning</div></div><div class="val-count-box" style="background:#FFF0F0;border-color:#F5A8AF"><div class="val-count-num" style="color:#6E1219">${vcounts.fail}</div><div class="val-count-lbl" style="color:#DC3545">Fail</div></div>`;}
+    apaFbState={ct:null,rl:null,id:null,dv:null};
+    ['ct','rl','id','dv'].forEach(t=>{
+      ['up','dn'].forEach(dir=>{const el=document.getElementById(`fbtb-${t}-${dir}`);if(el)el.classList.remove('tup-on','tdn-on');});
+      const f=document.getElementById(`fbform-${t}`);if(f)f.classList.remove('open');
+      const n=document.getElementById(`fbnote-${t}`);if(n)n.value='';
+      const s=document.getElementById(`fbsaved-${t}`);if(s)s.textContent='';
+      resetMS(t);
+    });
+    switchTab('ct',document.getElementById('tab-ct-btn'));
+    document.getElementById('aiEvalSection').innerHTML=buildAIEvalHTML(d.aiEval,d.loComps,idx,app.id);
+  }
+
+  /* APA approval override */
+  if(app._apaApproved){
+    d.wf.apa={name:'Sarah Tan Wei Lin',status:'Approve (APA Verified)',remarks:app._apaRemarksOverride||'Documents verified by AI pre-assessment system for File Corruption & Tampering, Readability & Completeness, and Identity Match. Application approved and routed to faculty for evaluation.',date:app._apaDate};
+    if(!APP_DATA[app.id]){d.wf.ml=null;d.wf.mcl=null;d.wf.pl=null;}
+  }
+
+  document.getElementById('workflowSection').innerHTML=buildWorkflowHTML(d.wf,app);
+  facFbState={};
+  document.getElementById('listingView').style.display='none';
+  document.getElementById('reviewView').style.display='block';
+  window.scrollTo(0,0);
+}
+
+/* ════════════════════════════════════
+   TRANSCRIPT MODAL
+════════════════════════════════════ */
+function showTranscriptModal(appId){
+  const td=TRANSCRIPT_DATA[appId];if(!td){toast('No transcript data available.','warn');return;}
+  document.getElementById('trSrc').textContent=`Source: ${td.file} · ${td.institution} · ${td.qualification} · ${td.period} · ${td.totalModules} modules`;
+  const banner=document.getElementById('trMatchBanner');if(banner)banner.style.display='none';
+  const pilSec=document.getElementById('trPILSection');if(pilSec)pilSec.style.display='none';
+  let gtHtml='';
+  td.semesters.forEach(sem=>{
+    gtHtml+=`<tr class="sem-hdr"><td colspan="4">${sem.label}</td></tr>`;
+    sem.modules.forEach(m=>{gtHtml+=`<tr><td><span class="g-code">${m.code}</span></td><td style="font-size:12px">${m.name}</td><td style="text-align:center;font-size:12px">${m.credits}</td><td style="text-align:center;font-size:12px;font-weight:600">${m.grade}</td></tr>`;});
+  });
+  document.getElementById('trGradeTbody').innerHTML=gtHtml;
+  document.getElementById('transcriptModal').classList.add('open');
+}
+function closeTranscriptModal(ev){if(ev&&ev.target!==document.getElementById('transcriptModal'))return;document.getElementById('transcriptModal').classList.remove('open');}
+function togglePIL(){const sec=document.getElementById('trPILSection'),arr=document.getElementById('trMatchArrow');const open=sec.classList.toggle('open');arr.classList.toggle('up',open);}
+
+/* ════════════════════════════════════
+   VALIDATION TABLE BUILDER
+   Single check column per tab
+════════════════════════════════════ */
+function buildVTbl(tabId,rows,isId){
+  const checkLabel=tabId==='ct'?'File Corruption & Tampering':tabId==='rl'?'Document Readability':tabId==='dv'?'Document Validity':'Identity Match';
+  const hs=isId?['Document','Identity Match','Finding']:['Document',checkLabel,'Finding'];
+  let h='<thead><tr>';
+  hs.forEach((x,i)=>{const w=i===0?' style="width:200px"':i===hs.length-1?' style="min-width:280px"':' style="width:150px"';h+=`<th${w}>${x}</th>`;});
+  h+='</tr></thead><tbody>';
+  rows.forEach(r=>{h+=`<tr class="vdata ${r.cls}"><td><span class="vref">${r.ref}</span><div class="vdoc">${r.file}</div></td><td>${BDG[r.b1]||''}</td><td class="vmsg">${r.msg}</td></tr>`;});
+  h+='</tbody>';
+  const el=document.getElementById('tbl-'+tabId);if(el)el.innerHTML=h;
+}
+function switchTab(id,btn){document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('top'));document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('ton'));const t=document.getElementById('tab-'+id);if(t)t.classList.add('top');if(btn)btn.classList.add('ton');}
+
+/* ════════════════════════════════════
+   MULTI-SELECT
+════════════════════════════════════ */
+function toggleMS(wrapId,ev){
+  if(ev)ev.stopPropagation();
+  const wrap=document.getElementById(wrapId);if(!wrap)return;
+  const trig=wrap.querySelector('.ms-trigger'),dd=wrap.querySelector('.ms-dropdown'),arr=wrap.querySelector('.ms-arrow');
+  const isOpen=dd.classList.contains('open');
+  document.querySelectorAll('.ms-dropdown.open').forEach(el=>{if(el!==dd){el.classList.remove('open');const pw=el.closest('.ms-wrap');if(pw){pw.querySelector('.ms-trigger').classList.remove('open');pw.querySelector('.ms-arrow').classList.remove('up');}}});
+  if(isOpen){dd.classList.remove('open');trig.classList.remove('open');arr.classList.remove('up');}
+  else{
+    const rect=trig.getBoundingClientRect();dd.style.top=(rect.bottom+2)+'px';dd.style.left=rect.left+'px';dd.style.width=rect.width+'px';
+    dd.classList.add('open');trig.classList.add('open');arr.classList.add('up');
+    requestAnimationFrame(()=>{const r=dd.getBoundingClientRect();if(r.bottom>window.innerHeight-10)dd.style.top=(rect.top-r.height-2)+'px';});
+    setTimeout(()=>{document.addEventListener('click',function closeMS(e){if(!wrap.contains(e.target)&&!dd.contains(e.target)){dd.classList.remove('open');trig.classList.remove('open');arr.classList.remove('up');document.removeEventListener('click',closeMS);}},true);},0);
+  }
+}
+function msChanged(tabId){const dd=document.getElementById(`msd-${tabId}`);if(!dd)return;const checks=dd.querySelectorAll('input[type=checkbox]:checked'),count=checks.length;const cntEl=document.getElementById(`mstc-${tabId}`),lblEl=document.getElementById(`mstl-${tabId}`),tagsEl=document.getElementById(`mstags-${tabId}`);if(cntEl){cntEl.style.display=count>0?'inline':'none';cntEl.textContent=count;}if(lblEl){lblEl.textContent=count>0?(count===1?'1 category selected':`${count} categories selected`):'— Select categories —';lblEl.style.color=count>0?'#333':'#888';}if(tagsEl)tagsEl.innerHTML=[...checks].map(cb=>`<span class="ms-tag">${cb.value}<span class="ms-tag-x" onclick="removeTag('${tabId}','${encodeURIComponent(cb.value)}')">×</span></span>`).join('');}
+function removeTag(tabId,val){const cb=document.querySelector(`#msd-${tabId} input[value="${decodeURIComponent(val)}"]`);if(cb){cb.checked=false;msChanged(tabId);}}
+function resetMS(tabId){const dd=document.getElementById(`msd-${tabId}`);if(!dd)return;dd.querySelectorAll('input[type=checkbox]').forEach(cb=>cb.checked=false);msChanged(tabId);}
+function facMsChanged(key){const dd=document.getElementById(`facmsd${key}`);if(!dd)return;const checks=dd.querySelectorAll('input[type=checkbox]:checked'),count=checks.length;const cntEl=document.getElementById(`facmstc${key}`),lblEl=document.getElementById(`facmstl${key}`),tagsEl=document.getElementById(`facmstags${key}`);if(cntEl){cntEl.style.display=count>0?'inline':'none';cntEl.textContent=count;}if(lblEl){lblEl.textContent=count>0?(count===1?'1 category selected':`${count} categories selected`):'— Select categories —';lblEl.style.color=count>0?'#333':'#888';}if(tagsEl)tagsEl.innerHTML=[...checks].map(cb=>`<span class="ms-tag">${cb.value}<span class="ms-tag-x" onclick="removeFacTag('${key}','${encodeURIComponent(cb.value)}')">×</span></span>`).join('');}
+function removeFacTag(key,val){const cb=document.querySelector(`#facmsd${key} input[value="${decodeURIComponent(val)}"]`);if(cb){cb.checked=false;facMsChanged(key);}}
+
+/* ════════════════════════════════════
+   APA FEEDBACK
+════════════════════════════════════ */
+function setApaThumb(tab,type){const up=document.getElementById(`fbtb-${tab}-up`),dn=document.getElementById(`fbtb-${tab}-dn`),fm=document.getElementById(`fbform-${tab}`),lbl=document.getElementById(`fblabel-${tab}`);const prev=apaFbState[tab];if(prev===type){apaFbState[tab]=null;if(up)up.classList.remove('tup-on');if(dn)dn.classList.remove('tdn-on');if(fm)fm.classList.remove('open');}else{apaFbState[tab]=type;if(up)up.classList.toggle('tup-on',type==='up');if(dn)dn.classList.toggle('tdn-on',type==='down');if(fm)fm.classList.add('open');if(lbl)lbl.innerHTML=type==='up'?'<span class="fb-thumb-label">👍 Agreed — optionally select categories and notes, then save.</span>':'<span class="fb-thumb-label neg">👎 Flagged — select categories, add notes and save.</span>';if(type==='up')toast('Agreed — add confirming notes if needed, then save.','ok');else toast('Flagged — select categories, add notes and save.','info');}}
+function saveApafb(tab){if(!apaFbState[tab]){toast('Please select 👍 or 👎 first.','warn');return;}const now=new Date();const ts=now.toLocaleDateString('en-SG',{day:'2-digit',month:'short',year:'numeric'})+' · '+now.toLocaleTimeString('en-SG',{hour:'2-digit',minute:'2-digit'})+' SGT';const el=document.getElementById(`fbsaved-${tab}`);if(el)el.textContent=`✓ Feedback saved · ${ts}`;toast(`✓ E${tab==='ct'?1:tab==='rl'?2:tab==='id'?3:4} APA feedback saved.`,'ok');}
+
+/* ════════════════════════════════════
+   AI EVAL HTML BUILDER
+   buildAIEvalHTML(ev, loComps, arrayIdx, appId)
+════════════════════════════════════ */
+function buildAIEvalHTML(ev,loComps,arrayIdx,appId){
+  if(!ev)return'<div style="padding:20px;color:#aaa;text-align:center">AI evaluation not yet available.</div>';
+  const trData=TRANSCRIPT_DATA[appId],trHasData=trData&&ev.hasTranscript;
+  const trBtn=trHasData?`<button class="tr-btn" onclick="showTranscriptModal(${appId})">&#x1F4C4; View Transcript</button>`:`<span class="tr-btn-na" title="No transcript submitted">&#x1F4C4; Transcript \u2014 Not Submitted</span>`;
+  const confTip='This score tells you how much of the submitted evidence clearly supported the same conclusion. A high score (e.g. 90%) means the documents were detailed, consistent, and left little room for doubt. A mid-range score (e.g. 60–70%) means the evidence was there but patchy — some things were clear, others were vague or missing, so the AI is highlighting that a reviewer should take a closer look. A low score (below 60%) means there was not enough clear evidence for the AI to be sure either way, and the case really needs human judgement.';
+  const narrId=`narr_${arrayIdx}`;
+  const expNarr=buildExpandedNarrative(ev,(typeof EQUIV_ROUTES!=='undefined'&&EQUIV_ROUTES[appId])||[]);
+  let html=`<div class="ai-sum-card"><div class="ai-sum-meta"><div><div class="ai-meta-lbl">Recommendation</div><span class="rec-badge ${ev.recCls}">${ev.recLabel}</span></div><div><div class="ai-meta-lbl" style="display:flex;align-items:center">Overall Confidence<span class="tooltip-info" data-tip="${confTip}">?</span></div><div class="conf-big">${ev.conf}%</div></div><div style="display:flex;flex-direction:column;gap:6px;justify-content:flex-end"><div class="ai-meta-lbl">Transcript</div>${trBtn}</div></div><div class="ai-narr-lbl">AI Narrative <button class="narr-expand-btn" id="narr-btn-${narrId}" onclick="toggleNarr('${narrId}')">&#x2295; Expand</button></div><div class="ai-narr">${ev.narrative}</div><div class="narr-expanded" id="${narrId}">${expNarr}</div></div>`;
+  const equivRoutes=(typeof EQUIV_ROUTES!=="undefined"&&EQUIV_ROUTES[appId])||[];
+  if(equivRoutes.length>0){
+    html+=`<div class="equiv-section"><div class="equiv-title">Equivalent Demonstration of Competency</div>`;
+    equivRoutes.forEach((er,i)=>{
+      const sCls=er.status==="match"?"es-match":er.status==="partial"?"es-partial":"es-nomatch";
+      const rCls=er.status==="match"?"er-match":er.status==="partial"?"er-partial":"er-nomatch";
+      html+=`<div class="equiv-route ${rCls}">
+        <div class="equiv-route-hdr">
+          <span class="equiv-route-num">Route ${i+1}</span>
+          <span class="equiv-type-tag ${er.typeCls}">${er.type}</span>
+          <span class="equiv-status ${sCls}">${er.statusLabel}</span>
+        </div>
+        <div class="equiv-criteria">${er.desc}</div>
+        <div class="equiv-reason">${er.reason}</div>
+        ${er.partial?`<div class="equiv-partial-reason">&#9888; ${er.partial}</div>`:""}
+      </div>`;
+    });
+    html+=`</div>`;
+  }
+  const rubricTip='This score shows how clearly the applicant\'s documents backed up the score given for this area. High (e.g. 90%) means the AI found specific, relevant statements or records that directly matched what this criterion is looking for. Mid-range (e.g. 60–75%) means something relevant was found, but it was vague, incomplete, or only indirectly related. Low (below 60%) means very little was found — the score is the AI\'s best guess and you should check the evidence yourself before deciding.';
+  html+=`<div class="rubric-card"><div class="rubric-card-title">Rubric Criteria <a href="#" onclick="event.preventDefault();downloadDoc('${ev.rubric}.pdf')" style="font-size:11px;font-weight:400;color:#1a5ca8;margin-left:8px;text-decoration:none">&#x1F4C4; ${ev.rubric}</a></div>`;
+  ev.criteria.forEach((cr,i)=>{const srcHtml=cr.sources.length?cr.sources.map(s=>`<div class="src-evid-item"><div class="src-hdr"><a class="src-doc" href="#" onclick="event.preventDefault();downloadDoc(this.getAttribute('data-f'))" data-f="${s.doc.replace(/"/g,'&quot;')}" style="cursor:pointer">${s.doc}</a><span class="src-page">p.${s.pg}</span><span class="src-rel ${s.pctCls}">${s.pct}% relevant</span></div><div class="src-quote">${s.quote}</div></div>`).join(''):'<div style="font-size:11.5px;color:#ccc;font-style:italic;padding:4px 0">No source evidence extracted for this criterion.</div>';
+
+    html+=`<div class="crit-item"><div class="crit-header" onclick="toggleCrit('cr${arrayIdx}_${i}')"><div class="crit-name-wrap"><div class="crit-name">${cr.name}</div><div class="crit-desc">${cr.desc}</div></div><div class="crit-right"><span class="${cr.lvlCls}">Level ${cr.level}</span><span class="crit-conf" style="display:inline-flex;align-items:center;gap:2px">${cr.conf}%<span class="tooltip-info" data-tip="${rubricTip}">?</span></span><span class="crit-arrow" id="arr_cr${arrayIdx}_${i}">\u25bc</span></div></div><div class="crit-body" id="cr${arrayIdx}_${i}"><div class="conf-bar-wrap"><div class="conf-bar-fill ${cr.barCls}" style="width:${cr.conf}%"></div></div><div class="conf-bar-lbl">${cr.conf}% confidence</div><div class="ai-expl-lbl">AI Explanation</div><div class="ai-expl-text">${cr.expl}</div>${cr.sources.length?`<div class="src-evid-lbl">Source Evidence</div>${srcHtml}`:''}</div></div>`;});html+=`</div>`;
+  const strHtml=ev.strengths.map(s=>{const txt=typeof s==='object'?s.text:s;const src=typeof s==='object'&&s.src?s.src:null;return`<div class="str-item"><span class="str-chk">\u2713</span><div><div>${txt}</div>${src?`<div class="str-src">&#x1F4CE; ${src}</div>`:''}</div></div>`;}).join('');
+  const gapHtml=ev.gaps.map(g=>`<div class="gap-item"><div class="gap-title"><span class="gap-x">\u2715</span><span>${g.title}</span></div><div class="gap-fields"><div class="gap-fld"><strong>What is missing:</strong> ${g.gap}</div><div class="gap-fld"><strong>Competency:</strong> ${g.comp}</div><div class="gap-fld"><strong>Source / Extract:</strong> ${g.src}</div></div></div>`).join('');
+  html+=`<div class="sg-grid"><div class="sg-card"><div class="sg-title">Key Strengths</div>${strHtml}</div><div class="sg-card"><div class="sg-title">Gap Analysis</div>${gapHtml}</div></div>`;
+  if(ev.historicalOutcomes&&ev.historicalOutcomes.length>0){
+    html+=`<div class="hist-rpl-section"><div class="hist-rpl-title">Historical RPL Outcomes</div>`;
+    ev.historicalOutcomes.forEach(h=>{const outCls=h.outcome==='Approved'?'hist-outcome-approved':'hist-outcome-rejected';html+=`<div class="hist-rpl-card"><div class="hist-rpl-hdr"><a class="hist-rpl-id" href="#" onclick="event.preventDefault();toast('Loading App #'+${h.id}+'...','info')">App #${h.id}</a><span class="hist-rpl-mod">${h.module}</span><span class="${outCls}">${h.outcome}</span></div><div class="hist-rpl-remarks">"${h.remarks}"</div><div class="hist-rpl-date">Decided ${h.date}</div></div>`;});
+    html+=`</div>`;
+  }
+  const facCats=['AI Output Confirmed \u2014 Accurate','Confirmed with Minor Note','Hallucination','Inaccurate Assessment','Incomplete Evidence Considered','Rubric Mismatch','Overconfident Score','Underconfident Score','Flagged for Clarification','Other'];
+  html+=`<div style="margin-top:14px"><div style="font-size:13px;font-weight:700;color:#1a1a2e;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #e4e4e4">Faculty Reviewer Feedback</div><div class="note-box note-blue" style="margin-bottom:10px"><strong>&#x1F4A1; Feedback Guidance:</strong> Rate each component individually. Both &#x1F44D; and &#x1F44E; open the form \u2014 select multiple categories, add notes, then save.</div>`;
+  loComps.forEach((lc,i)=>{const key=`${arrayIdx}_${i}`;const msHtml=facCats.map(c=>`<label class="ms-opt"><input type="checkbox" value="${c}" onchange="facMsChanged('${key}')"><span class="ms-opt-lbl">${c}</span></label>`).join('');html+=`<div class="fac-fb-card"><div class="fac-fb-card-hdr"><div class="fac-comp-title">Component: ${lc.name}</div><div class="fac-ai-row"><span class="bd ${lc.aiCls}" style="font-size:10.5px">AI: ${lc.aiResult}</span><span style="font-size:11px;color:#aaa">Confidence ${lc.conf}%</span></div></div><div class="fac-fb-body"><div class="fac-thumb-row"><span style="font-size:12px;color:#666;flex:1">Do you agree with the AI assessment for this component?</span><div class="fac-tg"><div class="ftb" id="ftbu${key}" onclick="setFacThumb('${key}','up')">&#x1F44D;</div><div class="ftb" id="ftbd${key}" onclick="setFacThumb('${key}','down')">&#x1F44E;</div></div></div><div class="fac-fb-form" id="facfb${key}"><div id="faclbl${key}" style="margin-bottom:8px"></div><div class="fac-fb-grid"><div><div class="fac-fb-lbl">Feedback Categories <span style="font-size:9.5px;font-weight:400;color:#bbb">(select one or more)</span></div><div class="ms-wrap" id="facmsw${key}"><div class="ms-trigger" onclick="toggleMS('facmsw${key}',event)"><span class="ms-trigger-lbl" id="facmstl${key}">\u2014 Select categories \u2014</span><div style="display:flex;align-items:center;gap:6px"><span class="ms-trigger-count" id="facmstc${key}" style="display:none">0</span><span class="ms-arrow" id="facmsarr${key}">\u25bc</span></div></div><div class="ms-dropdown" id="facmsd${key}">${msHtml}</div></div><div class="ms-tags" id="facmstags${key}"></div></div><div><div class="fac-fb-lbl">Notes</div><textarea class="fac-fbt" id="facnote${key}" placeholder="e.g. 'AI correctly identified pipeline experience' OR 'AI missed batch pipeline gap'\u2026"></textarea></div></div><div class="fac-save-row"><button class="btn btn-primary btn-sm" onclick="saveFacFb('${key}')">&#x1F4BE; Save Feedback</button><span class="fac-saved-msg" id="facas${key}"></span></div></div></div></div>`;});html+=`</div>`;return html;
+}
+
+function toggleNarr(id){const el=document.getElementById(id);if(!el)return;const btn=document.getElementById('narr-btn-'+id);const isOpen=el.style.display!==''&&el.style.display!=='none';el.style.display=isOpen?'none':'block';if(btn)btn.innerHTML=isOpen?'&#x2295; Expand':'&#x2296; Collapse';}
+function downloadDoc(filename){if(!filename)return;toast('\uD83D\uDCE5 Downloading '+filename+'...','info');}
+function computeValidationCounts(checks){let p=0,w=0,f=0;['ct','rl','id','dv'].forEach(k=>{if(checks[k]&&checks[k].rows)checks[k].rows.forEach(r=>{if(r.b1==='pass')p++;else if(r.b1==='warn')w++;else if(r.b1==='fail')f++;});});return{pass:p,warn:w,fail:f};}
+function buildExpandedNarrative(ev,equivRoutes){
+  let s='<div style="font-size:11px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.4px;margin-bottom:12px">\uD83D\uDD0D How this recommendation was derived</div>';
+  if(equivRoutes&&equivRoutes.length){
+    s+='<div style="margin-bottom:12px"><div style="font-size:12px;font-weight:700;color:#1a1a2e;margin-bottom:6px">Equivalent Demonstration of Competency:</div>';
+    equivRoutes.forEach(er=>{const sum=er.partial||er.reason;s+=`<div style="margin-top:4px;padding:6px 9px;background:#f8f9fb;border-radius:5px;font-size:11.5px;line-height:1.55"><span style="font-weight:600">${er.type}:</span> <span style="${er.status==='match'?'color:#27A845;font-weight:600':er.status==='partial'?'color:#E8A000;font-weight:600':'color:#DC3545;font-weight:600'}">${er.statusLabel}</span>. ${sum.substring(0,160)}${sum.length>160?'\u2026':''}</div>`;});
+    s+='</div>';
+  }
+  s+='<div style="margin-bottom:12px"><div style="font-size:12px;font-weight:700;color:#1a1a2e;margin-bottom:6px">Rubric Criteria Scores:</div>';
+  ev.criteria.forEach(cr=>{const lvlColor=cr.lvlCls.includes('pass')?'#27A845':cr.lvlCls.includes('warn')?'#E8A000':'#DC3545';s+=`<div style="margin-top:3px;font-size:11.5px;line-height:1.55">\u2022 <span style="font-weight:600">${cr.name}:</span> Level ${cr.level} \u2014 <span style="color:${lvlColor};font-weight:700">${cr.conf}%</span> confidence \u2014 ${cr.expl.substring(0,120)}${cr.expl.length>120?'\u2026':''}</div>`;});
+  s+='</div>';
+  if(ev.historicalOutcomes&&ev.historicalOutcomes.length){const app=ev.historicalOutcomes.filter(h=>h.outcome==='Approved').length,rej=ev.historicalOutcomes.filter(h=>h.outcome==='Rejected').length;s+=`<div style="margin-bottom:12px"><div style="font-size:12px;font-weight:700;color:#1a1a2e;margin-bottom:5px">Historical RPL Outcomes:</div><div style="font-size:11.5px;line-height:1.6">${ev.historicalOutcomes.length} similar past application${ev.historicalOutcomes.length!==1?'s':''} found for this module: <span style="color:#27A845;font-weight:700">${app} Approved</span>, <span style="color:#DC3545;font-weight:700">${rej} Rejected</span>. Historical decision patterns were factored into the confidence score.</div></div>`;}
+  s+='<div style="margin-bottom:12px"><div style="font-size:12px;font-weight:700;color:#1a1a2e;margin-bottom:5px">Key Strengths Considered ('+ev.strengths.length+'):</div><div style="font-size:11.5px;line-height:1.7">';
+  ev.strengths.forEach(str=>{const t=typeof str==='object'?str.text:str;s+=`<div style="margin-bottom:2px">\u2713 ${t}</div>`;});
+  s+='</div></div>';
+  s+=`<div><div style="font-size:12px;font-weight:700;color:#1a1a2e;margin-bottom:5px">Gaps Identified (${ev.gaps.length}):</div><div style="font-size:11.5px;line-height:1.7">`;
+  ev.gaps.forEach(g=>{s+=`<div style="margin-bottom:3px">\u2715 ${g.title}</div>`;});
+  s+=`</div><div style="font-size:11.5px;color:#666;margin-top:8px;line-height:1.55;padding-top:8px;border-top:1px solid #dde4ff">The cumulative weight of these gaps relative to the evidence strengths, aligned with historical patterns and rubric scores, informed the overall confidence score (${ev.conf}%) and final recommendation.</div></div>`;
+  return s;
+}
+function toggleCrit(id){const b=document.getElementById(id),a=document.getElementById('arr_'+id);if(!b)return;const o=b.classList.toggle('open');if(a)a.classList.toggle('open',o);}
+function setFacThumb(key,type){const up=document.getElementById(`ftbu${key}`),dn=document.getElementById(`ftbd${key}`),fm=document.getElementById(`facfb${key}`),lbl=document.getElementById(`faclbl${key}`);const prev=facFbState[key]||null;if(prev===type){facFbState[key]=null;if(up)up.classList.remove('fup-on');if(dn)dn.classList.remove('fdn-on');if(fm)fm.classList.remove('open');}else{facFbState[key]=type;if(up)up.classList.toggle('fup-on',type==='up');if(dn)dn.classList.toggle('fdn-on',type==='down');if(fm)fm.classList.add('open');if(lbl)lbl.innerHTML=type==='up'?'<span class="fb-thumb-label">👍 Agreed — optionally select categories and add notes before saving.</span>':'<span class="fb-thumb-label neg">👎 Flagged — select issue categories, add notes and save.</span>';if(type==='up')toast('Agreed — add confirming notes if needed, then save.','ok');else toast('Issue flagged — select categories, add notes and save.','info');}}
+function saveFacFb(key){if(!facFbState[key]){toast('Please select 👍 or 👎 first.','warn');return;}const now=new Date();const ts=now.toLocaleDateString('en-SG',{day:'2-digit',month:'short',year:'numeric'})+' · '+now.toLocaleTimeString('en-SG',{hour:'2-digit',minute:'2-digit'})+' SGT';const el=document.getElementById(`facas${key}`);if(el)el.textContent=`✓ Feedback saved · ${ts}`;toast('✓ Component feedback saved.','ok');}
+
+/* ════════════════════════════════════
+   WORKFLOW
+════════════════════════════════════ */
+const APA_OPTS=['Approve (APA Verified)','Not Supported (APA Verified)','Unlock to Student (Request Resubmission)'];
+const ML_OPTS=['Supported','Not Supported (ML)','Unlock to Student (Request Resubmission)'];
+const MCL_OPTS=['Supported','Not Supported (MCL)','Unlock to Student (Request Resubmission)'];
+const PL_OPTS=['Approve (PL Approved Application)','Reject (PL Rejected Application)','Unlock to Student (Request Resubmission)'];
+const BASIS_OPTS=['Portfolio / Project Evidence','Match — Pre-Identified List','Direct Industry Experience','Formal Academic Credential','Professional Certification','RPL Assessment','Direct Assessment of Evidence','Agreed with ML Recommendation','Agreed with MCL Recommendation','Final Review','Other'];
+function mkOpts(opts,sel){return opts.map(o=>`<option${o===sel?' selected':''}>${o}</option>`).join('');}
+function mkBasisOpts(sel){return BASIS_OPTS.map(o=>`<option${o===sel?' selected':''}>${o}</option>`).join('');}
+function buildWorkflowHTML(wf,app){
+  let html=`<div class="wf-section"><div class="wf-hdr">APA Approval</div>
+    <div style="display:grid;grid-template-columns:150px 200px 1fr 145px;gap:10px 14px;padding:8px 14px;background:#f9f9f9;border-bottom:1px solid #e8e8e8">
+      <div class="wf-col-lbl">Name</div><div class="wf-col-lbl">Approval Status</div><div class="wf-col-lbl">Remarks</div><div class="wf-col-lbl">Updated On</div>
+    </div>
+    <div style="display:grid;grid-template-columns:150px 200px 1fr 145px;gap:10px 14px;padding:12px 14px;align-items:start">
+      <div><div class="wf-name">Sarah Tan Wei Lin</div></div>
+      <div><select class="wf-sel" id="wf-apa-status" onchange="wfStatusChanged('apa')">${mkOpts(APA_OPTS,wf.apa.status)}</select></div>
+      <div><textarea class="wf-ta" id="wf-apa-remarks">${wf.apa.remarks}</textarea><div id="wfunlock-apa" style="display:${wf.apa.status==='Unlock to Student (Request Resubmission)'?'block':'none'};margin-top:6px"><div style="font-size:10.5px;font-weight:700;color:#7A4800;margin-bottom:4px">&#x1F513; Reason for returning to student:</div><textarea class="wf-ta" id="wf-apa-unlock-reason" placeholder="Describe what the student needs to address or resubmit…" style="min-height:52px;border-color:#FFD166">${wf.apa.unlockReason||''}</textarea></div></div>
+      <div><div class="wf-ts" id="wf-apa-date">${wf.apa.date}</div></div>
+    </div>
+    <div class="wf-save-row"><button class="btn btn-primary btn-sm" onclick="saveWf('apa')">💾 Save</button><span class="wf-saved-msg" id="wf-apa-saved"></span></div></div>`;
+  {
+    const mlHtml=buildEditWfSec('Module Lead Approval','ml',wf.ml,mkOpts(ML_OPTS,wf.ml?.status||''),'');
+    // Inject pending section before the save row
+    html+=mlHtml.replace('<div class="wf-save-row">',buildMLPendingSection(wf.ml)+'<div class="wf-save-row">');
+  }
+  html+=buildEditWfSec('Micro-Credential Lead Approval','mcl',wf.mcl,mkOpts(MCL_OPTS,wf.mcl?.status||''),'');
+  html+=buildEditWfSec('Programme Lead Approval','pl',wf.pl,mkOpts(PL_OPTS,wf.pl?.status||''),'');
+  return html;
+}
+function buildEditWfSec(title,key,data,statusOpts,basisOpts){
+  if(!data)return`<div class="wf-section"><div class="wf-hdr">${title}</div><div style="padding:18px 16px;color:#bbb;font-size:12.5px;font-style:italic">No decision recorded yet.</div></div>`;
+  // Build multi-select checkboxes for Basis of Decision
+  const existingBases = data.basis ? (Array.isArray(data.basis) ? data.basis : [data.basis]) : [];
+  const basisCheckboxes = BASIS_OPTS.map(o => {
+    const checked = existingBases.includes(o) ? 'checked' : '';
+    return `<label class="wf-ms-opt"><input type="checkbox" value="${o}" ${checked} onchange="wfBasisChanged('${key}')"><span class="wf-ms-opt-lbl">${o}</span></label>`;
+  }).join('');
+  const initCount = existingBases.length;
+  const initLbl = initCount > 0 ? (initCount === 1 ? existingBases[0] : `${initCount} selected`) : '— Select basis —';
+  const initTags = existingBases.map(b => `<span class="wf-ms-tag">${b}<span class="wf-ms-tag-x" onclick="wfBasisRemoveTag('${key}','${encodeURIComponent(b)}')">×</span></span>`).join('');
+  return`<div class="wf-section"><div class="wf-hdr">${title}</div>
+    <div class="wf-grid-hdr" id="wfgridhdr-${key}">
+      <div class="wf-col-lbl">Name</div>
+      <div class="wf-col-lbl">Approval Status</div>
+      <div class="wf-col-lbl" id="wfbasis-hdr-${key}">Basis of Decision</div>
+      <div class="wf-col-lbl">Remarks</div>
+      <div class="wf-col-lbl">Updated On</div>
+    </div>
+    <div class="wf-grid">
+      <div><div class="wf-name">${data.name||'—'}</div></div>
+      <div><select class="wf-sel" id="wf-${key}-status" onchange="wfStatusChanged('${key}')">${statusOpts}</select></div>
+      <div><div id="wfbasis-wrap-${key}">
+        <div class="wf-ms-wrap" id="wfmsw-${key}">
+          <div class="wf-ms-trigger" onclick="toggleWfBasis('${key}',event)">
+            <span class="wf-ms-trigger-lbl" id="wfmstl-${key}">${initLbl}</span>
+            <div style="display:flex;align-items:center;gap:5px">
+              <span class="wf-ms-count" id="wfmstc-${key}" ${initCount>0?'':'style="display:none"'}>${initCount||''}</span>
+              <span class="wf-ms-arrow" id="wfmsarr-${key}">▼</span>
+            </div>
+          </div>
+          <div class="wf-ms-dropdown" id="wfmsd-${key}">${basisCheckboxes}</div>
+        </div>
+        <div class="wf-ms-tags" id="wfmstags-${key}">${initTags}</div>
+        <div id="wfother-${key}" style="display:${existingBases.includes('Other')?'block':'none'};margin-top:6px"><div style="font-size:10.5px;font-weight:700;color:#7A4800;margin-bottom:4px">Please specify &ldquo;Other&rdquo;:</div><textarea class="wf-ta" id="wf-${key}-other" placeholder="Describe the basis of decision…" style="min-height:44px;border-color:#FFD166">${data.otherBasis||''}</textarea></div>
+      </div><div id="wfunlock-${key}" style="display:${(data.status||'')==='Unlock to Student (Request Resubmission)'?'block':'none'};margin-top:6px"><div style="font-size:10.5px;font-weight:700;color:#7A4800;margin-bottom:4px">&#x1F513; Reason for returning to student:</div><textarea class="wf-ta" id="wf-${key}-unlock-reason" placeholder="Describe what the student needs to address or resubmit…" style="min-height:52px;border-color:#FFD166">${data.unlockReason||''}</textarea></div></div>
+      <div><textarea class="wf-ta" id="wf-${key}-remarks">${data.remarks||''}</textarea></div>
+      <div><div class="wf-ts" id="wf-${key}-date">${data.date||'—'}</div></div>
+    </div>
+    <div class="wf-save-row"><button class="btn btn-primary btn-sm" onclick="saveWf('${key}')">💾 Save</button><span class="wf-saved-msg" id="wf-${key}-saved"></span></div>
+  </div>`;
+}
+
+/* Workflow status change — hide basis / show unlock reason when Unlock selected */
+function wfStatusChanged(key){
+  const sel=document.getElementById(`wf-${key}-status`);if(!sel)return;
+  const isUnlock=sel.value==='Unlock to Student (Request Resubmission)';
+  // APA section has no basis — just toggle the unlock reason box
+  const unlockBox=document.getElementById(`wfunlock-${key}`);
+  if(unlockBox)unlockBox.style.display=isUnlock?'block':'none';
+  // ML/MCL/PL — also hide/show basis column
+  const basisWrap=document.getElementById(`wfbasis-wrap-${key}`);
+  const basisHdr=document.getElementById(`wfbasis-hdr-${key}`);
+  if(basisWrap)basisWrap.style.visibility=isUnlock?'hidden':'visible';
+  if(basisHdr)basisHdr.style.visibility=isUnlock?'hidden':'visible';
+  if(isUnlock){
+    const dd=document.getElementById(`wfmsd-${key}`);
+    if(dd)dd.querySelectorAll('input[type=checkbox]:checked').forEach(cb=>cb.checked=false);
+    if(basisWrap)wfBasisChanged(key);
+    // Focus the unlock reason textarea
+    setTimeout(()=>{const ta=document.getElementById(`wf-${key}-unlock-reason`);if(ta)ta.focus();},80);
+  }
+}
+/* Workflow basis multi-select helpers */
+function toggleWfBasis(key, ev){
+  if(ev) ev.stopPropagation();
+  const wrap=document.getElementById(`wfmsw-${key}`);if(!wrap)return;
+  const trig=wrap.querySelector('.wf-ms-trigger'),dd=document.getElementById(`wfmsd-${key}`),arr=document.getElementById(`wfmsarr-${key}`);
+  const isOpen=dd.classList.contains('open');
+  document.querySelectorAll('.wf-ms-dropdown.open').forEach(el=>{
+    if(el!==dd){el.classList.remove('open');const pw=el.closest('.wf-ms-wrap');if(pw){pw.querySelector('.wf-ms-trigger').classList.remove('open');const a=pw.querySelector('.wf-ms-arrow');if(a)a.classList.remove('up');}}
+  });
+  if(isOpen){dd.classList.remove('open');trig.classList.remove('open');if(arr)arr.classList.remove('up');}
+  else{
+    const rect=trig.getBoundingClientRect();
+    dd.style.top=(rect.bottom+2)+'px';dd.style.left=rect.left+'px';dd.style.width=Math.max(rect.width,240)+'px';
+    dd.classList.add('open');trig.classList.add('open');if(arr)arr.classList.add('up');
+    requestAnimationFrame(()=>{const r=dd.getBoundingClientRect();if(r.bottom>window.innerHeight-10)dd.style.top=(rect.top-r.height-2)+'px';});
+    setTimeout(()=>{document.addEventListener('click',function closeWfMs(e){if(!wrap.contains(e.target)&&!dd.contains(e.target)){dd.classList.remove('open');trig.classList.remove('open');if(arr)arr.classList.remove('up');document.removeEventListener('click',closeWfMs);}},true);},0);
+  }
+}
+function wfBasisChanged(key){
+  const dd=document.getElementById(`wfmsd-${key}`);if(!dd)return;
+  const checks=[...dd.querySelectorAll('input[type=checkbox]:checked')];const count=checks.length;
+  const cntEl=document.getElementById(`wfmstc-${key}`),lblEl=document.getElementById(`wfmstl-${key}`),tagsEl=document.getElementById(`wfmstags-${key}`);
+  if(cntEl){cntEl.style.display=count>0?'inline':'none';cntEl.textContent=count;}
+  if(lblEl){lblEl.textContent=count===0?'— Select basis —':count===1?checks[0].value:`${count} selected`;lblEl.style.color=count>0?'#333':'#888';}
+  if(tagsEl)tagsEl.innerHTML=checks.map(cb=>`<span class="wf-ms-tag">${cb.value}<span class="wf-ms-tag-x" onclick="wfBasisRemoveTag('${key}','${encodeURIComponent(cb.value)}')">×</span></span>`).join('');
+  const otherSelected=checks.some(cb=>cb.value==='Other');
+  const otherBox=document.getElementById(`wfother-${key}`);
+  if(otherBox)otherBox.style.display=otherSelected?'block':'none';
+}
+function wfBasisRemoveTag(key,val){
+  const decoded=decodeURIComponent(val);
+  const cb=document.querySelector(`#wfmsd-${key} input[value="${decoded}"]`);
+  if(cb){cb.checked=false;wfBasisChanged(key);}
+  if(decoded==='Other'){const otherBox=document.getElementById(`wfother-${key}`);if(otherBox)otherBox.style.display='none';}
+}
+function getWfBasisSelected(key){
+  const dd=document.getElementById(`wfmsd-${key}`);if(!dd)return[];
+  return [...dd.querySelectorAll('input[type=checkbox]:checked')].map(cb=>cb.value);
+}
+function saveWf(key){const now=new Date();const ts=now.toLocaleDateString('en-SG',{day:'2-digit',month:'short',year:'numeric'})+' · '+now.toLocaleTimeString('en-SG',{hour:'2-digit',minute:'2-digit'})+' SGT';const de=document.getElementById(`wf-${key}-date`);if(de)de.textContent=ts;const sv=document.getElementById(`wf-${key}-saved`);if(sv)sv.textContent=`✓ Saved · ${ts}`;toast('✓ Decision saved.','ok');}
+
+/* ════════════════════════════════════
+   LISTING TABLE
+════════════════════════════════════ */
+function aiResult(app){if(app.aiStatus!=='Completed')return null;const p=PROG_DATA[app.prog];if(!p)return null;if(app.progUsed>=p.exemptionCap||app.mcUsed>=app.mcMax)return'Warning';return'Pass';}
+function isOverdue(app){return STAGE_DL[app.status]&&TODAY_SIM>STAGE_DL[app.status];}
+function needsIntervention(app){return app.status==='APA Review'||app.aiStatus==='Error'||aiResult(app)==='Warning';}
+
+
+/* ML Pending Review checkbox */
+function toggleMLPending(checked){const detail=document.getElementById('ml-pending-detail');if(detail)detail.classList.toggle('open',checked);if(!checked){const sel=document.getElementById('ml-pending-sel');if(sel)sel.value='';const oth=document.getElementById('ml-pending-other');if(oth)oth.classList.remove('open');const othTxt=document.getElementById('ml-pending-other-txt');if(othTxt)othTxt.value='';}}
+function toggleMLPendingOther(val){const oth=document.getElementById('ml-pending-other');if(oth)oth.classList.toggle('open',val==='Others');}
+function saveMLWf(){const now=new Date();const ts=now.toLocaleDateString('en-SG',{day:'2-digit',month:'short',year:'numeric'})+' · '+now.toLocaleTimeString('en-SG',{hour:'2-digit',minute:'2-digit'})+' SGT';const de=document.getElementById('wf-ml-date');if(de)de.textContent=ts;const sv=document.getElementById('wf-ml-saved');if(sv)sv.textContent=`✓ Saved · ${ts}`;const cb=document.getElementById('ml-pending-cb');const sel=document.getElementById('ml-pending-sel');const othTxt=document.getElementById('ml-pending-other-txt');if(cb&&cb.checked&&sel&&sel.value){const typ=sel.value==='Others'&&othTxt?othTxt.value||'Others':sel.value;toast(`✓ ML decision saved. Pending: ${typ}`,'ok');}else{toast('✓ ML decision saved.','ok');}}
+function buildMLPendingSection(data){
+  const pendingChecked=data&&data._pendingReview?'checked':'';
+  const pendingType=data&&data._pendingType||'';
+  const pendingOther=data&&data._pendingOther||'';
+  const showPending=data&&data._pendingReview?'open':'';
+  const showOther=pendingType==='Others'?'open':'';
+  return`<div class="ml-pending-wrap" style="padding:12px 14px"><div class="ml-pending-row"><input type="checkbox" class="ml-pending-cb" id="ml-pending-cb" ${pendingChecked} onchange="toggleMLPending(this.checked)"><label class="ml-pending-lbl" for="ml-pending-cb">Pending Review — Indicate RPL Assessment Type</label></div><div class="ml-pending-detail ${showPending}" id="ml-pending-detail"><div class="ml-pending-sub">📋 RPL Assessment Type</div><select class="ml-pending-sel" id="ml-pending-sel" onchange="toggleMLPendingOther(this.value)"><option value="">— Select assessment type —</option><option ${pendingType==='Viva Voce'?'selected':''}>Viva Voce</option><option ${pendingType==='Challenge Test'?'selected':''}>Challenge Test</option><option ${pendingType==='Written Assessment'?'selected':''}>Written Assessment</option><option ${pendingType==='Others'?'selected':''}>Others</option></select><div class="ml-pending-other ${showOther}" id="ml-pending-other"><div style="font-size:11px;font-weight:700;color:#7A4800;margin-bottom:6px">Please specify:</div><textarea class="ml-pending-ta" id="ml-pending-other-txt" placeholder="Describe the RPL assessment type…">${pendingOther}</textarea></div></div></div>`;
+}
+
+function renderTable(){
+  const tbody=document.getElementById('tBody');let rows=APPS.slice();
+  const cntR=APPS.filter(a=>['ML Review','MCL Review'].includes(a.status)).length;
+  const cntI=APPS.filter(a=>needsIntervention(a)).length;
+  const cntO=APPS.filter(a=>isOverdue(a)).length;
+  const cntP=APPS.filter(a=>aiResult(a)==='Pass').length;
+  document.getElementById('cnt-all').textContent=APPS.length;document.getElementById('cnt-routed').textContent=cntR;document.getElementById('cnt-intervention').textContent=cntI;document.getElementById('cnt-overdue').textContent=cntO;document.getElementById('cnt-aipass').textContent=cntP;
+  if(activeFilter==='routed')rows=rows.filter(a=>['ML Review','MCL Review'].includes(a.status));
+  else if(activeFilter==='intervention')rows=rows.filter(a=>needsIntervention(a));
+  else if(activeFilter==='overdue')rows=rows.filter(a=>isOverdue(a));
+  else if(activeFilter==='aipass')rows=rows.filter(a=>aiResult(a)==='Pass');
+  document.getElementById('showingCount').textContent=`Showing ${rows.length} of ${APPS.length}`;document.getElementById('pagerTot').textContent=`Total Applications: ${APPS.length}`;
+  tbody.innerHTML=rows.map(app=>{
+    const origIdx=APPS.indexOf(app),res=aiResult(app);
+    const p=PROG_DATA[app.prog]||{total:180,exemptionCap:90};
+    const used=app.progUsed,cap=p.exemptionCap,total=p.total;
+    const pct=((used/total)*100).toFixed(1),capPct=Math.min(100,Math.round((used/cap)*100)),capExceeded=used>=cap;
+    const mcPct=Math.min(100,Math.round((app.mcUsed/app.mcMax)*100)),mcOver=app.mcUsed>=app.mcMax;
+    const uFill=capExceeded?'mf-er':capPct>=70?'mf-wa':'mf-ok',uCl=capExceeded?'cr-er':capPct>=70?'cr-wa':'cr-ok';
+    const mFill=mcOver?'mf-er':mcPct>=70?'mf-wa':'mf-ok',mCl=mcOver?'cr-er':mcPct>=70?'cr-wa':'cr-ok';
+    const rowCl=isOverdue(app)?'r-overdue':'';
+    let aiProcHTML='';
+    if(app.aiStatus==='Completed')aiProcHTML=`<span class="ai-stat-row ais-done"><span class="ai-dot dot-done"></span>Completed</span>`;
+    else if(app.aiStatus==='Error'){const em=AI_ERRORS[app.id]||'Error — Unable to process application';aiProcHTML=`<span class="ai-stat-row ais-err"><span class="ai-dot dot-err"></span>Error</span><div class="ai-err-detail">${em}</div>`;}
+    else aiProcHTML=`<span class="ai-stat-row ais-prog"><span class="ai-dot dot-prog"></span>In-progress</span>`;
+    const aiResHTML=res===null?`<span class="ar-na">— Pending</span>`:res==='Pass'?`<span class="ai-res-badge ar-pass">🟢 Pass</span>`:res==='Warning'?`<span class="ai-res-badge ar-warn">🟡 Warning</span>`:`<span class="ai-res-badge ar-fail">🔴 Fail</span>`;
+    const finalised=['PL Approved','PL Rejected','ML Review','MCL Review'].includes(app.status);
+    const canApprove=(app.status==='APA Review')||(res==='Pass'&&!finalised);
+    const cbEnabled=canApprove&&res==='Pass';const cbChecked=selectedSet.has(origIdx)?'checked':'';
+    const crHTML=`<div class="cr-row"><div class="cr-hd"><span>Exemption Used</span><span class="${uCl}">${used}/${total} cr (${pct}%)</span></div><div class="mini-bar"><div class="mini-fill ${uFill}" style="width:${capPct}%"></div></div>${capExceeded?'<div style="font-size:9.5px;color:#DC3545;margin-top:2px">⚠ Exceeds 50% exemption cap</div>':''}</div><div class="cr-row"><div class="cr-hd"><span>MC Credits Used</span><span class="${mCl}">${app.mcUsed}/${app.mcMax} cr (${mcPct}%)</span></div><div class="mini-bar"><div class="mini-fill ${mFill}" style="width:${mcPct}%"></div></div></div>`;
+    return`<tr class="t-row ${rowCl}" onclick="viewApp(${origIdx})">
+      <td class="cb-col" onclick="event.stopPropagation()"><input type="checkbox" class="row-cb" id="cb-${origIdx}" ${cbEnabled?'':'disabled'} ${cbChecked} onchange="toggleRowSelect(${origIdx},this.checked)" title="${cbEnabled?'Select for mass approve':'Not eligible for mass approve'}"></td>
+      <td><div class="td-in"><div class="n-main">${app.name}</div><div class="n-sub">${app.sid}</div></div></td>
+      <td><div class="td-in" style="font-size:12.5px;font-weight:600;color:#333">#${app.id}</div></td>
+      <td><div class="td-in" style="font-size:12px;color:#333">${app.sid}</div></td>
+      <td><div class="td-in" style="font-size:12px;color:#555">${app.term}</div></td>
+      <td><div class="td-in" style="font-size:12px;color:#333;line-height:1.4">${app.prog.length>34?app.prog.substring(0,33)+'…':app.prog}</div></td>
+      <td><div class="td-in" style="font-size:12px;color:#333">${app.mc}</div></td>
+      <td><div class="td-in" style="font-size:12.5px;color:#444">${app.status}</div></td>
+      <td><div class="td-in">${aiProcHTML}</div></td>
+      <td><div class="td-in">${aiResHTML}</div></td>
+      <td><div class="td-in cr-cell">${crHTML}</div></td>
+      <td><div class="td-in" onclick="event.stopPropagation()" style="display:flex;gap:4px"><button class="btn btn-success btn-xs" onclick="approveApp(${origIdx})" ${canApprove?'':'disabled'} title="${canApprove?'Approve this application':'Only applications at APA Review stage can be approved here'}">✓ Approve</button></div></td>
+    </tr>`;
+  }).join('');
+}
+
+/* ════════════════════════════════════
+   ACTIONS
+════════════════════════════════════ */
+function approveApp(idx){
+  const app=APPS[idx];const res=aiResult(app);const finalised=['PL Approved','PL Rejected','ML Review','MCL Review'].includes(app.status);
+  if(app.status!=='APA Review'&&!(res==='Pass'&&!finalised)){toast('This application cannot be approved from this stage.','warn');return;}
+  const now=new Date();const ts=now.toLocaleDateString('en-SG',{day:'2-digit',month:'short',year:'numeric'})+' · '+now.toLocaleTimeString('en-SG',{hour:'2-digit',minute:'2-digit'})+' SGT';
+  app._apaApproved=true;app._apaDate=ts;app.status='ML Review';selectedSet.delete(idx);
+  toast(`✓ RPL #${app.id} approved — routed to Module Lead.`,'ok');renderTable();updateMassBar();
+}
+function toggleRowSelect(idx,checked){if(checked)selectedSet.add(idx);else selectedSet.delete(idx);updateMassBar();}
+function toggleSelectAll(el){APPS.forEach((a,i)=>{if(aiResult(a)==='Pass'){const cb=document.getElementById(`cb-${i}`);if(cb&&!cb.disabled){if(el.checked){selectedSet.add(i);cb.checked=true;}else{selectedSet.delete(i);cb.checked=false;}}}});updateMassBar();}
+function clearSelection(){selectedSet.clear();document.querySelectorAll('.row-cb').forEach(cb=>cb.checked=false);document.getElementById('selectAllCb').checked=false;updateMassBar();}
+function updateMassBar(){const n=selectedSet.size;const bar=document.getElementById('massBar');if(n>0){bar.classList.add('visible');document.getElementById('massBarTxt').textContent=`${n} application${n>1?'s':''} selected`;}else bar.classList.remove('visible');}
+function openMassApprove(){const items=[...selectedSet].map(i=>APPS[i]);document.getElementById('massModalSub').textContent=`${items.length} application${items.length>1?'s':''} selected`;document.getElementById('massModalList').innerHTML=items.map(a=>`<div class="mass-list-item"><span class="ml-name">${a.name}</span><span class="ml-id">${a.sid} · RPL #${a.id} · ${a.mc}</span></div>`).join('');document.getElementById('massRemarks').value='';document.getElementById('massModal').classList.add('open');}
+function confirmMassApprove(){const n=selectedSet.size;const now=new Date();const ts=now.toLocaleDateString('en-SG',{day:'2-digit',month:'short',year:'numeric'})+' · '+now.toLocaleTimeString('en-SG',{hour:'2-digit',minute:'2-digit'})+' SGT';const remarks=document.getElementById('massRemarks').value.trim();[...selectedSet].forEach(i=>{APPS[i].status='ML Review';APPS[i]._apaApproved=true;APPS[i]._apaDate=ts;if(remarks)APPS[i]._apaRemarksOverride=remarks;});clearSelection();closeModal('massModal');renderTable();toast(`✓ ${n} application${n>1?'s':''} approved and routed to faculty.`,'ok');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+function saveReject(){if(!document.getElementById('rejectReason').value){toast('Please select a rejection reason.','warn');return;}toast('✕ Application rejected.','warn');closeModal('rejectModal');renderTable();}
+function filterStat(type,el){activeFilter=type;document.querySelectorAll('.stat-card').forEach(c=>c.classList.remove('active'));el.classList.add('active');const labels={routed:'Routed to Faculty',intervention:'Needs Intervention',overdue:'Overdue',aipass:'AI Pre-Assessment Pass'};document.getElementById('filterTagWrap').innerHTML=type==='all'?'':`<span class="filter-tag">${labels[type]} <span class="filter-tag-x" onclick="event.stopPropagation();filterStat('all',document.querySelector('.stat-card'))">✕</span></span>`;renderTable();}
+
+/* ════════════════════════════════════
+   DEADLINE PANEL
+════════════════════════════════════ */
+function toggleDLPanel(){document.getElementById('dlPanel').classList.toggle('open');}
+function switchDLTab(id,btn){document.querySelectorAll('.dl-tab-pane').forEach(p=>p.classList.remove('dtp-open'));document.querySelectorAll('.dl-tab-btn').forEach(b=>b.classList.remove('don'));document.getElementById('dlp-'+id).classList.add('dtp-open');btn.classList.add('don');if(id==='list')renderNotifTable();}
+function recalcReminders(){const days=parseInt(document.getElementById('reminderDays').value,10);if(isNaN(days)||days<1)return;[['dlAPA','dispAPArem','subAPArem'],['dlML','dispMLrem','subMLrem'],['dlMCL','dispMCLrem','subMCLrem'],['dlPL','dispPLrem','subPLrem']].forEach(([dlId,dId,sId])=>{const v=document.getElementById(dlId).value;if(!v)return;const dl=new Date(v+'T00:00:00'),rem=new Date(dl);rem.setDate(dl.getDate()-days);document.getElementById(dId).textContent=rem.toLocaleDateString('en-SG',{day:'2-digit',month:'short',year:'numeric'});document.getElementById(sId).textContent=`${days} day${days!==1?'s':''} before ${dl.toLocaleDateString('en-SG',{day:'2-digit',month:'short'})}`;});}
+function fmtDate(d){if(!d)return'—';try{return new Date(d+'T00:00:00').toLocaleDateString('en-SG',{day:'2-digit',month:'short',year:'numeric'});}catch{return d;}}
+function saveDL(){const year=document.getElementById('scopeYear').value,tri=document.getElementById('scopeTri').value;const progVal=document.getElementById('scopeProg').value;const progLabels={'all':'All Programmes','CNNS':'Comp. Networking & Network Security','CAS':'Cloud Architecting & Security','DE':'Data Engineering','CS':'Cybersecurity'};const prog=progLabels[progVal]||progVal;const days=parseInt(document.getElementById('reminderDays').value,10)||3;[{stage:'APA Pre-Assessment',role:'APA',dlId:'dlAPA',togId:'togAPA'},{stage:'Module Lead Review',role:'Module Lead',dlId:'dlML',togId:'togML'},{stage:'MC Lead Review',role:'MC Lead',dlId:'dlMCL',togId:'togMCL'},{stage:'Programme Lead Decision',role:'Programme Lead',dlId:'dlPL',togId:'togPL'}].forEach(s=>{const enabled=document.getElementById(s.togId).checked;const dlVal=document.getElementById(s.dlId).value;if(!dlVal)return;const dl=new Date(dlVal+'T00:00:00'),rem=new Date(dl);rem.setDate(dl.getDate()-days);const exists=NOTIF_CONFIGS.findIndex(n=>n.year===year&&n.tri===tri&&n.prog===prog&&n.stage===s.stage);const entry={id:exists>=0?NOTIF_CONFIGS[exists].id:Date.now()+Math.random(),year,tri,prog,stage:s.stage,role:s.role,reminderDate:rem.toISOString().split('T')[0],deadline:dlVal,enabled};if(exists>=0)NOTIF_CONFIGS[exists]=entry;else NOTIF_CONFIGS.push(entry);});document.getElementById('notifCountBadge').textContent=NOTIF_CONFIGS.length;const saved=document.getElementById('dlSaved');saved.style.display='inline';saved.textContent='✓ Saved and scheduled';toast('✓ Deadline settings saved. Notifications scheduled.','ok');renderNotifTable();}
+function renderNotifTable(){const tbody=document.getElementById('notifTbody'),empty=document.getElementById('notifEmpty');if(!NOTIF_CONFIGS.length){tbody.innerHTML='';empty.style.display='block';document.getElementById('notifCountBadge').textContent=0;return;}empty.style.display='none';document.getElementById('notifCountBadge').textContent=NOTIF_CONFIGS.length;tbody.innerHTML=NOTIF_CONFIGS.map((n,i)=>{const swId=`notif-sw-${i}`;return`<tr><td>${n.year}</td><td>${n.tri}</td><td><span class="notif-prog-tag" title="${n.prog}">${n.prog.length>28?n.prog.substring(0,27)+'…':n.prog}</span></td><td><span class="notif-stage-tag">${n.stage}</span></td><td>${n.role}</td><td>${fmtDate(n.reminderDate)}</td><td>${fmtDate(n.deadline)}</td><td><div class="tgl-cell"><label class="sw" for="${swId}"><input type="checkbox" id="${swId}" ${n.enabled?'checked':''} onchange="toggleNotif(${i},this.checked)"><div class="sw-track"><div class="sw-thumb"></div></div></label><span id="${swId}-lbl" class="${n.enabled?'tgl-on-lbl':'tgl-off-lbl'}">${n.enabled?'On':'Off'}</span></div></td><td><button class="notif-del-btn" onclick="deleteNotif(${i})" title="Remove">✕</button></td></tr>`;}).join('');}
+function toggleNotif(idx,val){NOTIF_CONFIGS[idx].enabled=val;const lbl=document.getElementById(`notif-sw-${idx}-lbl`);if(lbl){lbl.textContent=val?'On':'Off';lbl.className=val?'tgl-on-lbl':'tgl-off-lbl';}toast(val?'✓ Notification enabled.':'Notification disabled.','info');}
+function deleteNotif(idx){NOTIF_CONFIGS.splice(idx,1);renderNotifTable();toast('Notification removed.','info');}
+
+/* ════════════════════════════════════
+   TOAST
+════════════════════════════════════ */
+let toastT;
+function toast(msg,type='info'){clearTimeout(toastT);const el=document.getElementById('toast');el.textContent=msg;el.className=`toast t-${type} tshow`;toastT=setTimeout(()=>el.className='toast',3600);}
+
+/* ════════════════════════════════════
+   INIT
+════════════════════════════════════ */
+renderTable();recalcReminders();renderNotifTable();
+window.addEventListener('scroll',(e)=>{if(e.target&&typeof e.target.closest==='function'&&(e.target.closest('.ms-dropdown')||e.target.closest('.wf-ms-dropdown')))return;document.querySelectorAll('.wf-ms-dropdown.open').forEach(dd=>{dd.classList.remove('open');const pw=dd.closest('.wf-ms-wrap');if(pw){pw.querySelector('.wf-ms-trigger').classList.remove('open');const ar=pw.querySelector('.wf-ms-arrow');if(ar)ar.classList.remove('up');}});
+  document.querySelectorAll('.ms-dropdown.open').forEach(dd=>{dd.classList.remove('open');const pw=dd.closest('.ms-wrap');if(pw){const tr=pw.querySelector('.ms-trigger'),ar=pw.querySelector('.ms-arrow');if(tr)tr.classList.remove('open');if(ar)ar.classList.remove('up');}});},true);
+</script>
+</body>
+</html>
